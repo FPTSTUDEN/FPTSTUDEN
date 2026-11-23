@@ -9,6 +9,11 @@ Status lifecycle (derived from the issue itself):
   open, no staff reply  -> LANDED
   open, staff replied   -> CLEARED
   closed                -> AT BELT n
+An open issue labelled "delayed" shows as DELAYED (flag messages that are waiting on you).
+Themes (BOARD_THEME): "digital" (default, black/yellow board with avatars, stamps and
+barcodes), "retro" (70s brown and orange split-flap board), "retro-airport" (the same
+70s board in airport black and yellow) and "airport-board" (flap board with airport
+typography and a hazard strip).
 Moderation: issues labelled "hidden" never show. Set REQUIRE_APPROVAL=true to
 show only issues labelled "approved".
 """
@@ -32,8 +37,9 @@ ROWS = 6
 TOP = 94            # y of the first row
 ROW_H = 52
 PREFIXES = ("[hello]", "[message]")
-MAX_MSG_PX = 245    # message column width before truncating with an ellipsis
+MAX_MSG_PX = 232    # message column width before truncating with an ellipsis
 STAFF = ("OWNER", "MEMBER", "COLLABORATOR")
+BOARD_THEME = os.environ.get("BOARD_THEME", "digital").strip().lower()
 
 STYLE_DEFS = r"""<style>
     .sans{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
@@ -64,6 +70,7 @@ STATUS = {  # colour, plane angle, chip outline
     "LANDED": ("#2FD27A", 28, "#2FD27A"),
     "CLEARED": ("#38BDF8", -28, "#38BDF8"),
     "AT BELT": ("#8A95A3", 0, "#3A4452"),
+    "DELAYED": ("#FF5D5D", 0, "#FF5D5D"),
 }
 AVATAR_TINTS = ["#F0A35E", "#5EC4A8", "#8AA4F0", "#C79BF0", "#F08A9B", "#9BB0C4"]
 
@@ -210,7 +217,7 @@ def parse_issue(it):
         msg = "Stopped by to say hello." if hello else "Left a message."
     return {
         "number": it["number"], "login": it["user"]["login"], "avatar_url": it["user"].get("avatar_url", ""),
-        "city": city, "cc": cc, "message": fit(re.sub(r"\s+", " ", msg), MAX_MSG_PX),
+        "city": city, "cc": cc, "full": re.sub(r"\s+", " ", msg), "message": fit(re.sub(r"\s+", " ", msg), MAX_MSG_PX), "labels": labels,
         "created": dt.datetime.strptime(it["created_at"], "%Y-%m-%dT%H:%M:%SZ"),
         "state": it["state"], "comments": it.get("comments", 0),
     }
@@ -219,6 +226,8 @@ def parse_issue(it):
 def status_of(e):
     if e["state"] == "closed":
         return f"AT BELT {e['number'] % 4 + 1}"
+    if "delayed" in e["labels"]:
+        return "DELAYED"
     if e["comments"] and any(c.get("author_association") in STAFF for c in fetch_comments(e["number"])):
         return "CLEARED"
     return "LANDED"
@@ -277,7 +286,7 @@ def row(i, e):
     handle = e["login"] if len(e["login"]) <= 14 else e["login"][:13] + "…"
     o.append(f'<text class="nm sans" x="62" y="{y + 25}" fill="{"#F2F5F8" if new else "#B4BDC8"}">@{esc(handle)}</text>'
              f'<text class="meta sans" x="62" y="{y + 39}">{esc(meta_of(e))}</text>')
-    if not new:
+    if st == "CLEARED" or st.startswith("AT BELT"):
         o.append(f'<use href="#stamp" color="{"#38BDF8" if st == "CLEARED" else "#8A95A3"}" opacity=".42" filter="url(#rough)" '
                  f'transform="translate(392 {y + 40}) rotate(-4) scale(.78)"/>')
     o.append(f'<text class="msg sans" x="186" y="{y + 27}" fill="{"#F2F5F8" if new else "#7C8794"}" '
@@ -308,7 +317,7 @@ def render(rows, stats):
          '    <rect x="26" y="28" width="24" height="16" rx="2.5" fill="none" stroke="#FFC82C" stroke-width="1.8"/>',
          '    <path d="M27 30 L38 38 L49 30" fill="none" stroke="#FFC82C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
          '    <text class="title sans" x="66" y="34">Traveler mail</text>',
-         '    <text class="sub sans" x="66" y="52">ARRIVALS HALL · LEAVE A MESSAGE BEFORE YOU GO</text>',
+         '    <text class="sub sans" x="66" y="52">POST OFFICE · LEAVE A MESSAGE BEFORE YOU GO</text>',
          '    <!-- terminal stats -->',
          tiles("TRAVELERS", stats["travelers"], 416),
          tiles("COUNTRIES", stats["countries"], 490),
@@ -334,7 +343,104 @@ def render(rows, stats):
     return "\n".join(o)
 
 
+# ---------------------------------------------------------------- retro boards
+PLANE = ('<path d="M-14 0Q-14-3-10-3L8-3Q16-3 16 0Q16 3 8 3L-10 3Q-14 3-14 0Z"/><path d="M-2-3L-8-15L-4-15L6-3Z"/>'
+         '<path d="M-2 3L-8 15L-4 15L6 3Z"/><path d="M-12-3L-15-8L-12-8L-8-3Z"/><path d="M-12 3L-15 8L-12 8L-8 3Z"/>')
+RETRO_COLS = [(24, 54), (84, 54), (144, 124), (274, 216), (496, 108)]  # time, from, traveler, message, status
+WARM = '<feColorMatrix type="matrix" values=".788 .269 .066 0 0  .122 .89 .059 0 0  .095 .187 .696 0 0  0 0 0 1 0"/>'
+CALM = '<feColorMatrix type="saturate" values=".85"/>'
+COOPER = 'font-family="\'Cooper Black\',Georgia,serif" font-style="italic" font-size="38" font-weight="900"'
+HELV = 'font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="-.3"'
+_AIRPORT_STATUS = {"LANDED": ("#2FD27A", 28), "CLEARED": ("#38BDF8", -28), "DELAYED": ("#FF5D5D", 0), "AT BELT": ("#8A95A3", 0)}
+_AIRPORT = dict(house="#0B0B0C", frame="#161618", rule="#FFC82C", header="#FFC82C", tile="#232326", hair="#0B0B0C",
+                time="#F2F2F3", origin="#FFC82C", strip="#FFC82C", striptxt="#0B0B0C", ring="#F2F2F3", rivet="#FFC82C",
+                label="#FFC82C", fx=CALM, status=_AIRPORT_STATUS,
+                tints=["#FFC82C", "#2FD27A", "#38BDF8", "#FF8A5C", "#8A95A3", "#F2F2F3"])
+RETRO_THEMES = {
+    "retro": dict(
+        name="70s", house="#5B3A29", frame="#3A2A22", rule="#E8A33D", header="#D0541F", tile="#4A3426", hair="#2E2018",
+        title="#F3E3B8", title_text="traveler mail", title_attrs=COOPER, title_y=64,
+        time="#F3E3B8", origin="#E8A33D", handle="#F6C95B", msg="#F3E3B8", strip="#E8A33D", striptxt="#5B3A29",
+        ring="#F3E3B8", disc="#F3E3B8", disc_stroke="#5B3A29", mark="#5B3A29", dash_r=18, rivet="#E8A33D", label="#E8A33D",
+        label_attrs='font-family="system-ui,-apple-system,sans-serif" font-size="11" letter-spacing="2"',
+        shadow=".15", hazard=False, fx=WARM,
+        status={"LANDED": ("#7BC4A8", 28), "CLEARED": ("#F6C95B", -28), "DELAYED": ("#FF8A5C", 0), "AT BELT": ("#C9B58A", 0)},
+        tints=["#E8A33D", "#7BC4A8", "#FF8A5C", "#F6C95B", "#C9B58A", "#F3E3B8"]),
+    "retro-airport": dict(
+        _AIRPORT, name="airport-coloured 70s", title="#0B0B0C", title_text="traveler mail", title_attrs=COOPER, title_y=64,
+        handle="#FFE27A", msg="#F2F2F3", disc="#F7F5EE", disc_stroke="#0B0B0C", mark="#0B0B0C", dash_r=18,
+        label_attrs='font-family="system-ui,-apple-system,sans-serif" font-size="11" letter-spacing="2"',
+        shadow=".15", hazard=False),
+    "airport-board": dict(
+        _AIRPORT, name="airport flap", title="#0B0B0C", title_text="Traveler mail", title_attrs=HELV, title_y=63,
+        handle="#FFFFFF", msg="#C9CCD1", disc="#0B0B0C", disc_stroke="#0B0B0C", mark="#FFC82C", dash_r=19,
+        label_attrs='font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" font-weight="700" font-size="10" letter-spacing="2"',
+        shadow=".2", hazard=True),
+}
+
+
+def fit_chars(text, n):
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
+def render_retro(rows, t):
+    tiles = "".join(f'<rect x="{x}" y="0" width="{w}" height="30" rx="3" fill="{t["tile"]}"/>' for x, w in RETRO_COLS)
+    split = "".join(f"M{x} 15h{w}" for x, w in RETRO_COLS)
+    mono = 'font-family="ui-monospace,Menlo,Consolas,monospace"'
+    who = ", ".join(f"@{r['login']}" for r in rows) or "no arrivals yet"
+    aria = esc(f"Traveler mail inbox as a {t['name']} departures board. Latest arrivals: {who}.")
+    haz = ('<pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<rect width="6" height="12" fill="#FFC82C"/><rect x="6" width="6" height="12" fill="#0B0B0C"/></pattern>') if t["hazard"] else ""
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 396" width="640" height="396" role="img" aria-label="{aria}">',
+         f'<defs><g id="plane">{PLANE}</g><g id="tiles">{tiles}<path d="{split}" stroke="{t["hair"]}" stroke-width="1.5" fill="none"/></g>'
+         '<clipPath id="avc"><circle r="10"/></clipPath>'
+         f'<filter id="fx" color-interpolation-filters="sRGB">{t["fx"]}</filter>'
+         '<g id="pfp"><circle r="10" fill="currentColor" fill-opacity=".3"/><g clip-path="url(#avc)" fill="currentColor">'
+         '<circle cy="-3" r="3.6"/><ellipse cy="10" rx="8" ry="7"/></g></g>' + haz + '</defs>',
+         f'<rect x="6" y="8" width="628" height="384" rx="16" fill="#000" fill-opacity="{t["shadow"]}"/>',
+         f'<rect width="628" height="384" rx="16" fill="{t["house"]}"/>',
+         f'<rect x="12" y="12" width="604" height="360" rx="10" fill="{t["frame"]}" stroke="{t["rule"]}" stroke-width="2"/>',
+         f'<rect x="24" y="24" width="580" height="56" rx="6" fill="{t["header"]}"/>',
+         f'<text x="42" y="{t["title_y"]}" {t["title_attrs"]} fill="{t["title"]}">{t["title_text"]}</text>',
+         f'<g transform="translate(572 52)"><circle r="24" fill="{t["disc"]}" stroke="{t["disc_stroke"]}" stroke-width="3"/>'
+         f'<circle r="{t["dash_r"]}" fill="none" stroke="{t["mark"]}" stroke-width="1.5" stroke-dasharray="2 3"/>'
+         f'<g fill="none" stroke="{t["mark"]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'
+         '<rect x="-11" y="-7.5" width="22" height="15" rx="2"/><path d="M-10 -6L0 2L10 -6"/></g></g>',
+         f'<g {t["label_attrs"]} fill="{t["label"]}"><text x="26" y="102">TIME</text><text x="86" y="102">FROM</text>'
+         '<text x="146" y="102">TRAVELER</text><text x="276" y="102">MESSAGE</text><text x="498" y="102">STATUS</text></g>']
+    for i, e in enumerate(rows):
+        y, st = 110 + 38 * i, e["status"]
+        col, rot = t["status"]["AT BELT" if st.startswith("AT BELT") else st]
+        tint = t["tints"][zlib.crc32(e["login"].encode()) % len(t["tints"])]
+        pic = (f'<image href="{e["avatar"]}" x="-10" y="-10" width="20" height="20" preserveAspectRatio="xMidYMid slice" '
+               f'clip-path="url(#avc)" filter="url(#fx)"/>' if e.get("avatar") else f'<use href="#pfp" color="{tint}"/>')
+        login = e["login"]
+        handle = "@" + (login if len(login) <= 10 else login[:9] + "…")
+        code = airport(e["city"]) if e["city"] else "---"
+        o.append(f'<use href="#tiles" y="{y}"/>')
+        o.append(f'<g transform="translate(160 {y + 15})"><circle r="11.8" fill="{t["frame"]}" stroke="{t["ring"]}" stroke-width="1.4"/>{pic}</g>')
+        o.append(f'<g {mono} font-weight="700"><text x="30" y="{y + 20}" font-size="14" fill="{t["time"]}">{e["created"].strftime("%H:%M")}</text>'
+                 f'<text x="90" y="{y + 20}" font-size="14" fill="{t["origin"]}">{esc(code)}</text>'
+                 f'<text x="178" y="{y + 20}" font-size="12.5" fill="{t["handle"]}">{esc(handle)}</text>'
+                 f'<text x="280" y="{y + 20}" font-size="12" fill="{t["msg"]}">{esc(fit_chars(e["full"], 28))}</text>'
+                 f'<text x="522" y="{y + 20}" font-size="12" fill="{col}">{st}</text></g>')
+        o.append(f'<use href="#plane" fill="{col}" transform="translate(509 {y + 15}) rotate({rot}) scale(.46)"/>')
+    if not rows:
+        o.append(f'<text x="314" y="226" text-anchor="middle" {mono} font-size="15" font-weight="700" letter-spacing="3" fill="{t["origin"]}">NO ARRIVALS YET</text>'
+                 f'<text x="314" y="248" text-anchor="middle" {t["label_attrs"]} fill="{t["time"]}" fill-opacity=".6">BE THE FIRST · TAP A BUTTON BELOW</text>')
+    o += [f'<rect x="24" y="342" width="580" height="26" rx="4" fill="{t["strip"]}"/>',
+          f'<text x="314" y="360" text-anchor="middle" {mono} font-size="12" font-weight="700" letter-spacing="1" fill="{t["striptxt"]}">'
+          'WELCOME TO HARRY INTERNATIONAL · PLEASE LEAVE A MESSAGE BEFORE YOU GO</text>']
+    if t["hazard"]:
+        o.append('<rect x="24" y="376" width="580" height="4" fill="url(#haz)"/>')
+    o.append(f'<g fill="{t["rivet"]}"><circle cx="18" cy="18" r="3.5"/><circle cx="610" cy="18" r="3.5"/>'
+             '<circle cx="18" cy="366" r="3.5"/><circle cx="610" cy="366" r="3.5"/></g></svg>')
+    return "\n".join(o) + "\n"
+
+
 def main():
+    if BOARD_THEME != "digital" and BOARD_THEME not in RETRO_THEMES:
+        sys.exit(f"Unknown BOARD_THEME {BOARD_THEME!r}. Use: digital, " + ", ".join(RETRO_THEMES))
     if not REPO:
         sys.exit("GITHUB_REPOSITORY is not set")
     entries = [e for e in map(parse_issue, fetch_issues()) if e]  # newest first
@@ -348,10 +454,10 @@ def main():
     for e in rows:
         e["status"] = status_of(e)
         e["avatar"] = fetch_avatar(e["avatar_url"]) if e["avatar_url"] else None
-    svg = render(rows, stats)
+    svg = render(rows, stats) if BOARD_THEME == "digital" else render_retro(rows, RETRO_THEMES[BOARD_THEME])
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(svg)
-    print(f"board: {len(rows)} rows, stats {stats}")
+    print(f"board ({BOARD_THEME}): {len(rows)} rows, stats {stats}")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ env:
   # "true" = only issues labelled "approved" appear (you moderate first).
   # Issues labelled "hidden" never appear either way.
   REQUIRE_APPROVAL: "false"
+  # Board style: digital | retro | retro-airport | airport-board
+  BOARD_THEME: "retro-airport"
 
 jobs:
   rebuild:
