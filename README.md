@@ -1,4 +1,4 @@
-<!-- # ✈️ Dinh-Dinh INTERNATIONAL AIRPORT -->
+<!-- # ✈️ Harry INTERNATIONAL AIRPORT -->
 
 <!-- ## 01 — Arrival Detected -->
 
@@ -20,6 +20,17 @@
 
 <table> <tr> <!-- LEFT: staff placeholders. Swap each src for your own character image. --> <td width="150" valign="top" align="center"> <img src="./public/staff2.png" width="150" alt="Immigration officer 2(placeholder)"> </td> <!-- RIGHT: arrivals sign, welcome, post office (inbox + buttons) --> <td valign="top" align="center"> <img src="terminal-a-message.svg" width="600" alt="Terminal welcome">  <br> <img src="jewel-airport-newcat.svg" width="600" alt="Traveler mail inbox: recent messages from visitors"> </td> </tr> </table>
 
+Check out my repos here:
+
+<table>
+<tr><th>Floor</th><th>Left</th><th>Right</th></tr>
+<tr><td>L4</td><td><a href="https://github.com/FPTSTUDEN/NarraLink">NarraLink</a></td><td><a href="https://github.com/FPTSTUDEN/Terra-at-Home">terra@home</a></td></tr>
+<tr><td>L3</td><td><a href="https://github.com/FPTSTUDEN/BeepBlocks">beepblocks</a></td><td><a href="https://github.com/starkeep-notes/starkeep-notes.github.io">starkeep-notes</a></td></tr>
+<tr><td>L2</td><td><a href="https://github.com/FPTSTUDEN/osm-ai-journey">osm-ai-journey</a></td><td><a href="https://github.com/FPTSTUDEN/twinbot">twinbot</a></td></tr>
+<tr><td>L1</td><td><a href="https://github.com/FPTSTUDEN/FPTSTUDEN">README.md</a></td><td><a href="https://github.com/FPTSTUDEN/devops-capstone">devops-capstone</a></td></tr>
+<tr><td>B1</td><td><a href="https://github.com/FPTSTUDEN/az-opencode-serverless">az-opencode-serverless</a></td><td><a href="https://github.com/FPTSTUDEN/gcp-journey">gcp-journey</a></td></tr>
+</table>
+
 
 <img src="./sign-information.svg" alt="International arrivals display" width="70%"/>
 
@@ -37,7 +48,7 @@
 
 ### What is this place, you may ask?
 
-Terminal 404 contains a selection of Dinh-Dinh's technical projects, infra experiments, and investigations into the inner workings of computers. Some exhibits are complete, others are under construction. 
+Terminal 404 contains a selection of Harry's technical projects, infra experiments, and investigations into the inner workings of computers. Some exhibits are complete, others are under construction. 
 
 If you find something interesting, consider it an authorized detour.
 
@@ -81,7 +92,7 @@ If you find something interesting, consider it an authorized detour.
 
 ### You are free to proceed.
 
-Thank you for choosing Dinh-Dinh International.
+Thank you for choosing Harry International.
 
 We wish you a productive visit and a pleasant browsing experience.
 
@@ -96,7 +107,7 @@ We wish you a productive visit and a pleasant browsing experience.
 
 <div align="center">
 
-<sub>Dinh-Dinh INTERNATIONAL · DEPARTMENT OF UNNECESSARY FORMALITIES · EST. SOME TIME AGO</sub>
+<sub>Harry INTERNATIONAL · DEPARTMENT OF UNNECESSARY FORMALITIES · EST. SOME TIME AGO</sub>
 
 ⬇️ **PLEASE PROCEED TO THE REST OF THE PROFILE** ⬇️
 
