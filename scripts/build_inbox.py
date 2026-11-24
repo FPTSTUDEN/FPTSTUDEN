@@ -162,7 +162,12 @@ def message_of(body):
     m = re.search(r"^[ \t]*Message:[ \t]*(.*)$", body, flags=re.I | re.M)
     if not m:
         return ""
-    for line in body[m.start(1):].splitlines():
+    inline = m.group(1).strip()
+    if inline:
+        return inline
+    for line in body[m.end():].splitlines():
+        if re.match(r"^[ \t]*[A-Za-z][A-Za-z0-9 _-]*:[ \t]*", line):
+            break
         if line.strip():
             return line.strip()
     return ""
@@ -175,6 +180,13 @@ def split_city(raw):
         if re.fullmatch(r"[A-Za-z]{2}", last.strip()):
             return city.strip(), last.strip().upper()
     return raw, ""
+
+
+def title_message(title):
+    for prefix in PREFIXES:
+        if title.lower().startswith(prefix):
+            return re.sub(r"\s+", " ", title[len(prefix):]).strip()
+    return ""
 
 
 def airport(city):
@@ -213,6 +225,8 @@ def parse_issue(it):
     city, cc = split_city(field(body, "City"))
     msg = message_of(body)
     hello = title.lower().startswith("[hello]")
+    if not msg:
+        msg = title_message(title)
     if not msg:
         msg = "Stopped by to say hello." if hello else "Left a message."
     return {
