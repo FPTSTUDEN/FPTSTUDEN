@@ -20,37 +20,7 @@
 
 <table> <tr> <!-- LEFT: staff placeholders. Swap each src for your own character image. --> <td width="150" valign="top" align="center"> <img src="./public/staff2.png" width="150" alt="Immigration officer 2(placeholder)"> </td> <!-- RIGHT: arrivals sign, welcome, post office (inbox + buttons) --> <td valign="top" align="center"> <img src="terminal-a-message.svg" width="600" alt="Terminal welcome">  <br> <img src="jewel-airport-newcat.svg" width="600" alt="Traveler mail inbox: recent messages from visitors"> </td> </tr> </table>
 
-Check out my repos here:
-
-<table>
-<tr><th>Floor</th><th>Left</th><th>Right</th></tr>
-<tr><td>L4</td><td><a href="https://github.com/FPTSTUDEN/NarraLink">NarraLink</a></td><td><a href="https://github.com/FPTSTUDEN/Terra-at-Home">terra@home</a></td></tr>
-<tr><td>L3</td><td><a href="https://github.com/FPTSTUDEN/BeepBlocks">beepblocks</a></td><td><a href="https://github.com/starkeep-notes/starkeep-notes.github.io">starkeep-notes</a></td></tr>
-<tr><td>L2</td><td><a href="https://github.com/FPTSTUDEN/osm-ai-journey">osm-ai-journey</a></td><td><a href="https://github.com/FPTSTUDEN/twinbot">twinbot</a></td></tr>
-<tr><td>L1</td><td><a href="https://github.com/FPTSTUDEN/FPTSTUDEN">README.md</a></td><td><a href="https://github.com/FPTSTUDEN/devops-capstone">devops-capstone</a></td></tr>
-<tr><td>B1</td><td><a href="https://github.com/FPTSTUDEN/az-opencode-serverless">az-opencode-serverless</a></td><td><a href="https://github.com/FPTSTUDEN/gcp-journey">gcp-journey</a></td></tr>
-</table>
-
-
-<img src="./sign-information.svg" alt="International arrivals display" width="70%"/>
-
-
-<table>
-<tr>
-<td valign="top" align="center">
-
-<img src="./public/reading.png" alt="Immigration officer pointing toward the directory" width="140"/>
-
-**INFORMATION DESK**
-
-</td>
-<td valign="top">
-
-### What is this place, you may ask?
-
-Terminal 404 contains a selection of Harry's technical projects, infra experiments, and investigations into the inner workings of computers. Some exhibits are complete, others are under construction. 
-
-If you find something interesting, consider it an authorized detour.
+Check out the full repo list here:
 
 | Floor | Exhibits | Left | Right |
 |---|---|---|---|
@@ -59,15 +29,24 @@ If you find something interesting, consider it an authorized detour.
 | **L2 — Marketplace** | Things I built for fun | [osm-ai-journey](https://github.com/FPTSTUDEN/osm-ai-journey) | [twinbot](https://github.com/FPTSTUDEN/twinbot) |
 | **L1 — Arrival** | Where you are now lol | [README.md](https://github.com/FPTSTUDEN/FPTSTUDEN) | [devops-capstone](https://github.com/FPTSTUDEN/devops-capstone) |
 | **B1 — Infra** | Cloud, DevOps, containers, and self-hosting | [az-opencode-serverless](https://github.com/FPTSTUDEN/az-opencode-serverless) | [gcp-journey](https://github.com/FPTSTUDEN/gcp-journey) |
-<!-- AIRPORT ASSET: /assets/directory-board.svg -->
 
-<!-- <img src="./public/directory-board.svg" alt="Airport-style profile directory" width="100%"/> -->
 
-*Please note that some exhibits remain under construction. This is not grounds for a refund.*
+<!-- <table>
+<tr><th>Floor</th><th>Left</th><th>Right</th></tr>
+<tr><td>L4</td><td><a href="https://github.com/FPTSTUDEN/NarraLink">NarraLink</a></td><td><a href="https://github.com/FPTSTUDEN/Terra-at-Home">terra@home</a></td></tr>
+<tr><td>L3</td><td><a href="https://github.com/FPTSTUDEN/BeepBlocks">beepblocks</a></td><td><a href="https://github.com/starkeep-notes/starkeep-notes.github.io">starkeep-notes</a></td></tr>
+<tr><td>L2</td><td><a href="https://github.com/FPTSTUDEN/osm-ai-journey">osm-ai-journey</a></td><td><a href="https://github.com/FPTSTUDEN/twinbot">twinbot</a></td></tr>
+<tr><td>L1</td><td><a href="https://github.com/FPTSTUDEN/FPTSTUDEN">README.md</a></td><td><a href="https://github.com/FPTSTUDEN/devops-capstone">devops-capstone</a></td></tr>
+<tr><td>B1</td><td><a href="https://github.com/FPTSTUDEN/az-opencode-serverless">az-opencode-serverless</a></td><td><a href="https://github.com/FPTSTUDEN/gcp-journey">gcp-journey</a></td></tr>
+</table> -->
 
-</td>
-</tr>
-</table>
+
+<img src="./notice-under-construction.svg" alt="Funny-notice-under-construction" width="70%"/>
+
+
+<!-- <img src="./sign-information.svg" alt="International arrivals display" width="70%"/> -->
+
+
 
 ---
 
