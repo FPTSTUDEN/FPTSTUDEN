@@ -753,14 +753,17 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="556" cy="197" r="2.4" fill="#2f8f4a"/>
     <circle cx="578" cy="197" r="2.4" fill="#3fae5a"/>
     <circle cx="600" cy="197" r="2.4" fill="#2f8f4a"/>
-    <text class="m" x="486" y="209" font-size="12" fill="#e8e0c0">agent-lab</text>
+    <svg x="486" y="199" width="12" height="12" viewBox="0 0 24 24"><image href="icons/python.svg" width="24" height="24"/></svg>
+    <text class="m" x="503" y="209" font-size="12" fill="#e8e0c0">agent-lab</text>
   </g>
   <g class="lit" style="animation-delay:1.33s">
     <rect x="468" y="226" width="150" height="24" rx="2" fill="#151515"/>
     <rect x="468" y="226" width="150" height="24" rx="2" fill="#c9a27a" fill-opacity=".13" stroke="#c9a27a" stroke-opacity=".55"/>
     <rect x="468" y="226" width="150" height="2.5" fill="#c9a27a"/>
     <rect x="471" y="229" width="144" height="18" rx="1" fill="none" stroke="#c9a27a" stroke-opacity=".6"/>
-    <text class="m" x="478" y="243" font-size="12" fill="#e8e0c0">terra@home</text>
+    <svg x="478" y="233" width="12" height="12" viewBox="0 0 24 24"><image href="icons/terraform.svg" width="24" height="24"/></svg>
+    <svg x="492" y="233" width="12" height="12" viewBox="0 0 24 24"><image href="icons/ansible.svg" width="24" height="24"/></svg>
+    <text class="m" x="510" y="243" font-size="12" fill="#e8e0c0">terra@home</text>
   </g>
   <g class="lit" style="animation-delay:1.11s">
     <rect x="460" y="260" width="158" height="24" rx="2" fill="#151515"/>
@@ -779,7 +782,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="578" cy="264" r="1.7" fill="#ffd27a"/>
     <circle cx="589" cy="264" r="1.7" fill="#ff9f43"/>
     <circle cx="600" cy="264" r="1.7" fill="#ffd27a"/>
-    <text class="m" x="470" y="277" font-size="12" fill="#e8e0c0">starkeep-notes</text>
+    <svg x="470" y="267" width="12" height="12" viewBox="0 0 24 24"><image href="icons/react.svg" width="24" height="24"/></svg>
+    <text class="m" x="487" y="277" font-size="12" fill="#e8e0c0">starkeep-notes</text>
   </g>
   <g class="lit" style="animation-delay:0.89s">
     <rect x="452" y="294" width="166" height="24" rx="2" fill="#151515"/>
@@ -805,7 +809,9 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <rect x="596" y="294" width="8" height="7" fill="#e0568f"/>
     <rect x="604" y="294" width="8" height="7" fill="#f3f3f3"/>
     <rect x="612" y="294" width="6" height="7" fill="#e0568f"/>
-    <text class="m" x="462" y="311" font-size="12" fill="#e8e0c0">twinbot</text>
+    <svg x="462" y="301" width="12" height="12" viewBox="0 0 24 24"><image href="icons/discord-js.svg" width="24" height="24"/></svg>
+    <svg x="478" y="301" width="12" height="12" viewBox="0 0 24 24"><image href="icons/cloudflare.svg" width="24" height="24"/></svg>
+    <text class="m" x="495" y="311" font-size="12" fill="#e8e0c0">twinbot</text>
   </g>
   <g class="lit" style="animation-delay:0.67s">
     <rect x="444" y="328" width="174" height="24" rx="2" fill="#151515"/>
@@ -814,7 +820,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <rect x="594" y="333" width="20" height="8" fill="#05111c" stroke="#4da3ff"/>
     <rect x="597" y="335" width="7" height="1.3" fill="#FFD200"/>
     <rect x="597" y="338" width="13" height="1.3" fill="#FFD200"/>
-    <text class="m" x="454" y="345" font-size="12" fill="#e8e0c0">devops-capstone</text>
+    <svg x="454" y="335" width="12" height="12" viewBox="0 0 24 24"><image href="icons/kubernetes.svg" width="24" height="24"/></svg>
+    <text class="m" x="471" y="345" font-size="12" fill="#e8e0c0">devops-capstone</text>
   </g>
   <g class="lit" style="animation-delay:0.45s">
     <rect x="444" y="362" width="174" height="24" rx="2" fill="#151515"/>
@@ -824,7 +831,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="603" cy="371" r="1.6" fill="#e8a317"/>
     <circle cx="611" cy="371" r="1.6" fill="#3ba55c"/>
     <path d="M452 383H610" stroke="#4fc1c9" stroke-opacity=".35"/>
-    <text class="m" x="454" y="379" font-size="12" fill="#e8e0c0">gcp-journey</text>
+    <svg x="454" y="369" width="12" height="12" viewBox="0 0 24 24"><image href="icons/gcp.svg" width="24" height="24"/></svg>
+    <text class="m" x="471" y="379" font-size="12" fill="#e8e0c0">gcp-journey</text>
   </g>
   <g class="lit" style="animation-delay:1.50s">
     <rect x="83" y="192" width="185" height="24" rx="2" fill="#151515"/>
@@ -838,14 +846,16 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="207" cy="197" r="2.4" fill="#2f8f4a"/>
     <circle cx="229" cy="197" r="2.4" fill="#3fae5a"/>
     <circle cx="251" cy="197" r="2.4" fill="#2f8f4a"/>
-    <text class="m" x="93" y="209" font-size="12" fill="#e8e0c0">ha-config</text>
+    <svg x="93" y="199" width="12" height="12" viewBox="0 0 24 24"><image href="icons/typescript.svg" width="24" height="24"/></svg>
+    <text class="m" x="110" y="209" font-size="12" fill="#e8e0c0">ha-config</text>
   </g>
   <g class="lit" style="animation-delay:1.28s">
     <rect x="83" y="226" width="193" height="24" rx="2" fill="#151515"/>
     <rect x="83" y="226" width="193" height="24" rx="2" fill="#c9a27a" fill-opacity=".13" stroke="#c9a27a" stroke-opacity=".55"/>
     <rect x="83" y="226" width="193" height="2.5" fill="#c9a27a"/>
     <rect x="86" y="229" width="187" height="18" rx="1" fill="none" stroke="#c9a27a" stroke-opacity=".6"/>
-    <text class="m" x="93" y="243" font-size="12" fill="#e8e0c0">NarraLink</text>
+    <svg x="93" y="233" width="12" height="12" viewBox="0 0 24 24"><image href="icons/aws.svg" width="24" height="24"/></svg>
+    <text class="m" x="110" y="243" font-size="12" fill="#e8e0c0">NarraLink</text>
   </g>
   <g class="lit" style="animation-delay:1.06s">
     <rect x="83" y="260" width="201" height="24" rx="2" fill="#151515"/>
@@ -868,7 +878,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="245" cy="264" r="1.7" fill="#ffd27a"/>
     <circle cx="256" cy="264" r="1.7" fill="#ff9f43"/>
     <circle cx="267" cy="264" r="1.7" fill="#ffd27a"/>
-    <text class="m" x="93" y="277" font-size="12" fill="#e8e0c0">beepblocks</text>
+    <svg x="93" y="267" width="12" height="12" viewBox="0 0 24 24"><image href="icons/react.svg" width="24" height="24"/></svg>
+    <text class="m" x="110" y="277" font-size="12" fill="#e8e0c0">beepblocks</text>
   </g>
   <g class="lit" style="animation-delay:0.84s">
     <rect x="83" y="294" width="209" height="24" rx="2" fill="#151515"/>
@@ -900,7 +911,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <rect x="275" y="294" width="8" height="7" fill="#e0568f"/>
     <rect x="283" y="294" width="8" height="7" fill="#f3f3f3"/>
     <rect x="291" y="294" width="1" height="7" fill="#e0568f"/>
-    <text class="m" x="93" y="311" font-size="12" fill="#e8e0c0">osm-ai-journey</text>
+    <svg x="93" y="301" width="12" height="12" viewBox="0 0 24 24"><image href="icons/react.svg" width="24" height="24"/></svg>
+    <text class="m" x="110" y="311" font-size="12" fill="#e8e0c0">osm-ai-journey</text>
   </g>
   <g class="lit" style="animation-delay:0.62s">
     <rect x="83" y="328" width="217" height="24" rx="2" fill="#151515"/>
@@ -909,7 +921,8 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <rect x="276" y="333" width="20" height="8" fill="#05111c" stroke="#4da3ff"/>
     <rect x="279" y="335" width="7" height="1.3" fill="#FFD200"/>
     <rect x="279" y="338" width="13" height="1.3" fill="#FFD200"/>
-    <text class="m" x="93" y="345" font-size="12" fill="#e8e0c0">README.md</text>
+    <svg x="93" y="335" width="12" height="12" viewBox="0 0 24 24"><image href="icons/github-actions.svg" width="24" height="24"/></svg>
+    <text class="m" x="110" y="345" font-size="12" fill="#e8e0c0">README.md</text>
   </g>
   <g class="lit" style="animation-delay:0.40s">
     <rect x="83" y="362" width="217" height="24" rx="2" fill="#151515"/>
@@ -919,7 +932,9 @@ rect[fill="#0a0a0a"][stroke="#FFD200"]{fill:#ffffff!important}
     <circle cx="285" cy="371" r="1.6" fill="#e8a317"/>
     <circle cx="293" cy="371" r="1.6" fill="#3ba55c"/>
     <path d="M91 383H292" stroke="#4fc1c9" stroke-opacity=".35"/>
-    <text class="m" x="93" y="379" font-size="12" fill="#e8e0c0">az-opencode-serverless</text>
+    <svg x="93" y="369" width="12" height="12" viewBox="0 0 24 24"><image href="icons/azure.svg" width="24" height="24"/></svg>
+    <svg x="109" y="369" width="12" height="12" viewBox="0 0 24 24"><image href="icons/docker.svg" width="24" height="24"/></svg>
+    <text class="m" x="126" y="379" font-size="12" fill="#e8e0c0">az-opencode-serverless</text>
   </g>
   <rect x="326" y="366" width="92" height="14" rx="2" fill="#0a0a0a" stroke="#4fc1c9" stroke-opacity=".7"/>
   <text class="m" x="372" y="376" font-size="7.5" font-weight="700" letter-spacing=".6" text-anchor="middle" fill="#4fc1c9">STAFF ONLY · B1</text>
