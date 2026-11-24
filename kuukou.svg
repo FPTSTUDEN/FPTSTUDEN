@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 140 170" width="200" height="200">
+  <defs>
+    <linearGradient id="tag4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2A6F"/>
+      <stop offset="0.5" stop-color="#1F5FBF"/>
+      <stop offset="1" stop-color="#5FA3E8"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-5 100 100)">
+    <!-- <rect x="18" y="26" width="164" height="148" rx="30" fill="#FFFFFF"/> -->
+    <rect x="34" y="50" width="132" height="100" rx="24" fill="url(#tag4)" stroke="#0B2A6F" stroke-width="3"/>
+    <text x="103" y="109" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif" font-size="52" font-weight="700" fill="#061A4A">空港</text>
+    <text x="100" y="106" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">空港</text>
+    <text x="100" y="134" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="12" letter-spacing="2" fill="#FFFFFF">ＡＩＲＰＯＲＴ</text>
+    <path d="M153 60 Q155 68 163 70 Q155 72 153 80 Q151 72 143 70 Q151 68 153 60 Z" fill="#FFC800"/>
+  </g>
+</svg>

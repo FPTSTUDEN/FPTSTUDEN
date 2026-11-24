@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 70 160 80" width="200" height="160">
+  <defs>
+    <mask id="imagine-text-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect x="0" y="0" width="200" height="200" fill="white"/>
+      <rect x="44" y="78" width="112" height="50" fill="black" rx="2"/>
+    </mask>
+  </defs>
+  <g transform="rotate(4 100 100)">
+    <!-- <rect x="18" y="48" width="164" height="108" rx="22" fill="#FFFFFF"/> -->
+    <rect x="34" y="68" width="132" height="70" rx="4" fill="#FFFFFF" stroke="#0B2A6F" stroke-width="2.5"/>
+    <rect x="38" y="72" width="124" height="62" fill="none" stroke="#1F5FBF" stroke-width="6" stroke-dasharray="10 10"/>
+    <rect x="38" y="72" width="124" height="62" fill="none" stroke="#FFC800" stroke-width="6" stroke-dasharray="10 10" stroke-dashoffset="10"/>
+    <rect x="44" y="78" width="112" height="50" fill="#FFFFFF"/>
+    <path d="M44 78 L100 112 L156 78" fill="none" stroke="#0B2A6F" stroke-width="2" stroke-linejoin="round" mask="url(#imagine-text-gaps)"/>
+    <rect x="127" y="82" width="22" height="26" fill="#FFC800" stroke="#0B2A6F" stroke-width="1.5"/>
+    <circle cx="138" cy="95" r="6" fill="#0B2A6F"/>
+    <text x="51" y="123" font-family="'Cooper Black', Georgia, serif" font-style="italic" font-size="14" font-weight="900" fill="#0B2A6F">air mail</text>
+  </g>
+</svg>

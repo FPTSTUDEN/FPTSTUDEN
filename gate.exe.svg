@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="tb4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B2A6F"/>
+      <stop offset="1" stop-color="#1F5FBF"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(3 100 100)">
+    <!-- <rect x="28" y="30" width="144" height="140" rx="20" fill="#FFFFFF"/> -->
+    <rect x="38" y="46" width="124" height="108" fill="#C0C0C0"/>
+    <path d="M38 154 V46 H162" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M38 154 H162 V46" fill="none" stroke="#404040" stroke-width="2"/>
+    <rect x="41" y="49" width="118" height="16" fill="url(#tb4)"/>
+    <text x="46" y="61" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">gate.exe</text>
+    <rect x="145" y="51" width="11" height="12" fill="#C0C0C0" stroke="#404040" stroke-width="1"/>
+    <rect x="44" y="70" width="112" height="60" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>
+    <rect x="58" y="78" width="84" height="20" fill="#FFC800"/>
+    <text x="100" y="93" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#0B2A6F">GATE B12</text>
+    <text x="100" y="109" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#000000">now boarding</text>
+    <rect x="52" y="116" width="96" height="8" fill="#FFFFFF" stroke="#0B2A6F" stroke-width="1"/>
+    <rect x="53" y="117" width="64" height="6" fill="#1F5FBF"/>
+    <rect x="108" y="134" width="46" height="16" fill="#C0C0C0" stroke="#404040" stroke-width="1"/>
+    <text x="131" y="146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">ok</text>
+  </g>
+</svg>
