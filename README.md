@@ -7,7 +7,7 @@
 <div align="center">
 
 <!-- <img src="https://placehold.co/800x100/101827/9CCBFA?text=INTERNATIONAL+ARRIVALS+%2F+WELCOME" alt="International arrivals display" width="100%"/> -->
-<img src="./public/welcome.svg" alt="International arrivals display" width="100%"/>
+<img src="./hry_long.svg" alt="International arrivals display" width="100%"/>
 
 </div>
 
@@ -52,13 +52,13 @@ Terminal 404 contains a selection of Harry's technical projects, infra experimen
 
 If you find something interesting, consider it an authorized detour.
 
-| Floor | Exhibits |
-|---|---|
-| **L4 — Museum** | The start of my programming journey |
-| **L3 — Brewery** | Experimental projects |
-| **L2 — Marketplace** | Things I built for fun |
-| **L1 — Arrival** | Where you are now lol |
-| **B1 — Infra** | Cloud, DevOps, containers, and self-hosting |
+| Floor | Exhibits | Left | Right |
+|---|---|---|---|
+| **L4 — Museum** | The start of my programming journey | [NarraLink](https://github.com/FPTSTUDEN/NarraLink) | [terra@home](https://github.com/FPTSTUDEN/Terra-at-Home) |
+| **L3 — Brewery** | Experimental projects | [beepblocks](https://github.com/FPTSTUDEN/BeepBlocks) | [starkeep-notes](https://github.com/starkeep-notes/starkeep-notes.github.io) |
+| **L2 — Marketplace** | Things I built for fun | [osm-ai-journey](https://github.com/FPTSTUDEN/osm-ai-journey) | [twinbot](https://github.com/FPTSTUDEN/twinbot) |
+| **L1 — Arrival** | Where you are now lol | [README.md](https://github.com/FPTSTUDEN/FPTSTUDEN) | [devops-capstone](https://github.com/FPTSTUDEN/devops-capstone) |
+| **B1 — Infra** | Cloud, DevOps, containers, and self-hosting | [az-opencode-serverless](https://github.com/FPTSTUDEN/az-opencode-serverless) | [gcp-journey](https://github.com/FPTSTUDEN/gcp-journey) |
 <!-- AIRPORT ASSET: /assets/directory-board.svg -->
 
 <!-- <img src="./public/directory-board.svg" alt="Airport-style profile directory" width="100%"/> -->
