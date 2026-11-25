@@ -1,8 +1,8 @@
 name: Traveler mail
 
-# Redraws traveler-mail.svg from the repo's issues whenever a "[hello]" or
-# "[message]" issue is opened, edited, replied to by staff, closed, labelled
-# or deleted. Run it by hand from the Actions tab to rebuild on demand.
+# Redraws traveler-mail.svg from the repo's issues whenever a "[hello]",
+# "[message]" or "message: " issue is opened, edited, replied to by staff,
+# closed, labelled or deleted. Run it by hand from the Actions tab to rebuild on demand.
 on:
   issues:
     types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
@@ -31,12 +31,13 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     # does not run for every issue comment, only those that are relevant to the board
-    # issues made by the bot itself are ignored, as are comments by non-staff on issues that are not "[hello]" or "[message]"
+    # issues made by the bot itself are ignored, as are comments by non-staff on unrelated issues
     # owners and collaborators can comment on any issue to trigger a rebuild, but only if the issue is relevant to the board (?)
     if: >-
       github.event_name == 'workflow_dispatch' ||
       ((startsWith(github.event.issue.title, '[hello]') ||
-        startsWith(github.event.issue.title, '[message]')) &&
+        startsWith(github.event.issue.title, '[message]') ||
+        startsWith(github.event.issue.title, 'message: ')) &&
        (github.event_name != 'issue_comment' ||
         github.event.comment.author_association == 'MEMBER' ||
         github.event.comment.author_association == 'COLLABORATOR'))

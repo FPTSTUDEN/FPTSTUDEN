@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild traveler-mail.svg from GitHub issues.
 
-Stateless on purpose: every run reads all issues titled "[hello] ..." or
-"[message] ..." and redraws the whole board, so a dropped, re-ordered or
-repeated workflow run can never corrupt it. Standard library only.
+Stateless on purpose: every run reads all issues titled "[hello] ...",
+"[message] ..." or "message: ..." and redraws the whole board, so a dropped,
+re-ordered or repeated workflow run can never corrupt it. Standard library only.
 
 Status lifecycle (derived from the issue itself):
   open, no staff reply  -> LANDED
@@ -36,7 +36,7 @@ REQUIRE_APPROVAL = os.environ.get("REQUIRE_APPROVAL", "false").lower() == "true"
 ROWS = 6
 TOP = 94            # y of the first row
 ROW_H = 52
-PREFIXES = ("[hello]", "[message]")
+PREFIXES = ("[hello]", "[message]", "message: ")
 MAX_MSG_PX = 232    # message column width before truncating with an ellipsis
 STAFF = ("OWNER", "MEMBER", "COLLABORATOR")
 BOARD_THEME = os.environ.get("BOARD_THEME", "digital").strip().lower()
