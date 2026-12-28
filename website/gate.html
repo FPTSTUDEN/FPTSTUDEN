@@ -119,7 +119,7 @@ const bar=e.firstChild;bar.onpointerdown=v=>{if(v.target.closest('button'))retur
 if(a.r)a.r();e.tabIndex=-1;front(e);if(!document.querySelector('.full'))(e.querySelector('#ti')||e).focus({preventScroll:true})};
 const proj=n=>{const x=[...PROJECTS,README].find(p=>p.n===n);open('p:'+n,{t:n,w:360,h:()=>`<h2>${n}</h2><p>${x.d}</p><p>${x.l}, filed under ${x.f} ${FLOORS[x.f]}${x.p?`, last pushed ${when(x.p)}`:''}.</p><div class="rw">${x.live?`<a class="b" href="${x.live}">Try it live</a>`:''}<a class="b" href="${x.u}">Open the repo</a></div>`})};
 $('icons').innerHTML=Object.entries(apps).map(([k,a])=>`<button data-o="${k}">${px(a.i)}${a.t}</button>`).join('');
-$('menu').innerHTML=Object.entries(apps).map(([k,a])=>`<button class="b" data-o="${k}">${a.t}</button>`).join('')+'<a class="b" href="index.html">Leave the computer</a><button class="b" data-shut>Close all windows</button><button class="b" data-fly>Screensaver</button><button class="b" data-off>Shut down</button>';
+$('menu').innerHTML=Object.entries(apps).map(([k,a])=>`<button class="b" data-o="${k}">${a.t}</button>`).join('')+'<a class="b" href="station.html">Leave the computer</a><button class="b" data-shut>Close all windows</button><button class="b" data-fly>Screensaver</button><button class="b" data-off>Shut down</button>';
 const menu=v=>{$('menu').hidden=!v;$('start').setAttribute('aria-expanded',v)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-o],[data-p],[data-q],[data-a],[data-t],[data-shut],[data-f],[data-s],[data-peel],[data-th],[data-next],[data-fly],[data-off],#start');if(!t||t.id!=='start')menu(false);if(!t)return;const d=t.dataset;
 if(t.id==='start')menu($('menu').hidden);else if(d.o)open(d.o,apps[d.o]);else if(d.p)proj(d.p);else if(d.q)ask(+d.q);
