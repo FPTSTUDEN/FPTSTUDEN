@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Harry Orbital</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Albert+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#1d0b06;--hot:#ff5427;--co:#1b2cdb;--pw:340px}
+html,body{height:100%}body{margin:0;overflow:hidden;background:linear-gradient(#ff4a22,#ff8748 78%);color:var(--ink);font:16px/1.45 'Albert Sans','Segoe UI',sans-serif;touch-action:none}
+#sky,#ring,#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#space{position:fixed;inset:0;cursor:grab}#space.drag{cursor:grabbing}
+#ringb{z-index:1}#hub{z-index:20;position:absolute;width:var(--hw);transform:translate(-50%,-62%);pointer-events:none}#ringf{z-index:21}
+#space svg.r{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ship{position:absolute;left:0;top:0;border:0;background:none;padding:0;width:120px;color:var(--ink);font:700 14px 'Albert Sans','Segoe UI',sans-serif;cursor:pointer;display:grid;justify-items:center;gap:2px}
+.ship svg{width:100px;height:62px;overflow:visible;transform:scale(var(--k));transition:transform .2s}.ship:hover svg{transform:scale(calc(var(--k)*1.15))}
+.ship span{padding:2px 9px;border-radius:12px;white-space:nowrap}.ship.near span{background:#fff}.ship.on span{background:var(--co);color:#fff}.ship.far{opacity:.9}.ship.far span{order:-1;margin-bottom:-6px}
+#lines{z-index:3}#panes{position:fixed;inset:0;z-index:4;pointer-events:none;perspective:1300px}
+.pane{position:absolute;left:0;top:0;width:var(--pw);max-width:calc(100vw - 24px);pointer-events:auto;cursor:grab;touch-action:none;background:linear-gradient(150deg,#ffffffee,#ffffffc4);backdrop-filter:blur(14px);border-radius:30px 30px 30px 8px;box-shadow:inset 0 0 0 2px #fff,0 26px 50px -18px #7a1c0599;padding:20px 22px 22px}
+.pane.hit{cursor:grabbing}.pane:focus{outline:none}.in{animation:in .35s cubic-bezier(.2,.9,.3,1.2)}@keyframes in{from{opacity:0;scale:.7}}
+.pane header{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#6b3a2c;font-weight:600}.pane header span{flex:1}
+.x{width:40px;height:40px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:#1d0b0612;color:var(--ink);font:600 20px/1 'Albert Sans',sans-serif;cursor:pointer}.x:hover{background:var(--ink);color:#fff}
+h1,h2{font-family:Unbounded,'Arial Black',sans-serif;font-weight:500;line-height:1.12;margin:0 0 10px;letter-spacing:-.02em;overflow-wrap:anywhere}h1{font-size:28px}h2{font-size:22px}p{margin:0 0 14px}
+.rw{display:flex;flex-wrap:wrap;gap:8px}.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:#fff;font:700 15px 'Albert Sans','Segoe UI',sans-serif;text-decoration:none;cursor:pointer}.b.p{background:var(--co)}.b.o{background:#1d0b0614;color:var(--ink)}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.me{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}.me i{height:176px;border-radius:46px;overflow:hidden;background:linear-gradient(#ffcf5c,#ff8748);display:block}.me img{width:190%;margin:14px 0 0 -48%;max-width:none}
+.bars{display:flex;gap:4px;margin:0 0 6px}.bars i{flex:1;height:9px;border-radius:5px;background:#1d0b061c}.bars .f{background:var(--co)}.sm{font-size:14px;color:#6b3a2c}
+.holo{position:relative;height:190px;border-radius:20px;overflow:hidden;background:var(--co);margin-bottom:14px;display:grid;place-items:start center}.holo img{height:470px;margin-top:10px;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;opacity:.95}.holo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#1b2cdb66 3px 5px)}.holo.go::before{content:"";position:absolute;z-index:2;left:0;right:0;height:5px;background:#ffcf5c;animation:sc 1.4s ease-in-out}@keyframes sc{from{top:0}50%{top:97%}to{top:0}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}dt{color:#6b3a2c}dd{margin:0;font-weight:700}
+#top{position:fixed;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:18px max(2.4vw,16px);font:500 17px Unbounded,'Arial Black',sans-serif;pointer-events:none}
+#dock{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;padding:8px;background:#fff;border-radius:34px;box-shadow:0 18px 36px -14px #7a1c05aa;width:max-content;max-width:calc(100vw - 20px)}
+#dock form{display:flex}#cmd{width:220px;min-height:44px;border:0;border-radius:22px;background:#1d0b0610;padding:0 18px;font:600 16px 'Albert Sans','Segoe UI',sans-serif;color:var(--ink)}#cmd::placeholder{color:#6b3a2c}
+.ch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ch .b{flex:none}
+#say{position:fixed;z-index:9;top:12px;width:max-content;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:18px;padding:8px 18px;font-weight:600;max-width:90vw}#say:empty{display:none}
+#cat{position:fixed;z-index:3;border:0;background:none;padding:0;cursor:pointer;width:118px;height:118px;border-radius:50%;animation:fl 14s ease-in-out infinite alternate}#cat img{width:64%;image-rendering:pixelated;rotate:var(--r,-18deg);transition:rotate .8s}@keyframes fl{to{translate:34px 26px}}
+#cat::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#fff5 8% 40%,#fff2 70%);box-shadow:inset 0 0 0 3px #fff}
+@media(max-width:720px){#dock{flex-direction:column;border-radius:28px;width:calc(100vw - 20px);bottom:10px}#dock form,#cmd{width:100%}.ch [data-g=tidy]{display:none}.ch{justify-content:space-between}.ch .b{padding:0 15px}#cat{display:none}.ship{font-size:13px}h1{font-size:23px}#top{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="sky" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="pl" x1=".2" x2=".8" y2="1"><stop stop-color="#fff6e6"/><stop offset="1" stop-color="#ffc794"/></linearGradient><clipPath id="pc"><circle cx="640" cy="1330" r="790"/></clipPath></defs>
+<g id="stars" fill="#ffe2c4"></g><circle cx="1010" cy="170" r="250" fill="#ff6c3a"/><circle cx="1010" cy="170" r="190" fill="#ff7d47"/><circle cx="1010" cy="170" r="126" fill="#ffcf5c"/>
+<circle cx="640" cy="1330" r="830" fill="#ff9c63"/><circle cx="640" cy="1330" r="808" fill="#ffb27c"/><circle cx="640" cy="1330" r="790" fill="url(#pl)"/>
+<g clip-path="url(#pc)"><g fill="#ffdcb4"><path d="M-160 720q300-90 560-40t420-20 600 60v50q-300-60-560-20t-480 0-540 30z"/><path d="M-160 810q400-50 700-10t900-20v80H-160z"/></g><g fill="#f6b27c"><ellipse cx="250" cy="668" rx="66" ry="17"/><ellipse cx="1080" cy="705" rx="90" ry="22"/><ellipse cx="820" cy="592" rx="36" ry="8"/></g><g fill="#ffe9cd"><ellipse cx="256" cy="672" rx="56" ry="12"/><ellipse cx="1088" cy="710" rx="78" ry="16"/><ellipse cx="823" cy="594" rx="30" ry="5"/></g></g></svg>
+<div id="space"><svg class="r" id="ringb" aria-hidden="true"></svg>
+<svg id="hub" viewBox="0 0 300 260" aria-hidden="true"><defs><linearGradient id="w" x2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f4ece6"/><stop offset="1" stop-color="#cdb8ae"/></linearGradient></defs><path d="M147 0h6v60h-6z" fill="#1d0b06"/><circle cx="150" cy="6" r="6" fill="#1b2cdb"/><path d="M112 62q38-20 76 0v34h-76z" fill="url(#w)"/><path d="M118 70q32-13 64 0v15h-64z" fill="#1d0b06"/><path d="M60 96h180l24 34H36z" fill="url(#w)"/><path d="M36 130h228v40H36z" fill="#1d0b06"/><g fill="#ffcf5c"><path d="M50 140h22v20H50zM82 140h22v20H82zM114 140h22v20h-22zM146 140h22v20h-22zM178 140h22v20h-22zM210 140h22v20h-22z"/></g><path d="M36 170h228l-34 40H70z" fill="url(#w)"/><path d="M116 210h68l-14 40h-40z" fill="#1b2cdb"/><path d="M96 183h108" stroke="#ff5427" stroke-width="8"/></svg>
+<svg class="r" id="ringf" aria-hidden="true"></svg></div>
+<div id="top"><span>Harry Orbital</span><span id="clk"></span></div>
+<svg id="lines" aria-hidden="true"></svg><button id="cat" aria-label="Boop the cat drifting past in a bubble"><img src="../site/cat.gif" alt=""></button><div id="panes"></div>
+<div id="say" role="status"></div>
+<div id="dock"><form id="f"><input id="cmd" list="ls" placeholder="Where to?" aria-label="Type a project, a deck or a command" autocomplete="off"><datalist id="ls"></datalist></form><div class="ch"><button class="b o" data-g="me">About me</button><button class="b o" data-g="scan">Scan in</button><button class="b o" data-g="comms">Comms</button><button class="b o" data-g="tidy">Tidy up</button><button class="b o" data-g="clear">Clear</button></div></div>
+<script src="projects.js"></script><script>{
+const ALL=[...PROJECTS,README].reverse(),TAU=Math.PI*2,small=()=>innerWidth<=720,age=x=>x.p?(Date.now()-new Date(x.p+'T00:00'))/864e5:0;
+$('stars').innerHTML=N(70,i=>`<circle cx="${i*197%1280}" cy="${i*89%520}" r="${1+i%3*.6}"/>`);
+$('ls').innerHTML=[...ALL.map(x=>x.n),...Object.values(FLOORS),'About me','Scan in','Comms'].map(v=>`<option value="${v}">`).join('');
+// Four ship types, 100 x 62, tinted per project.
+const tint=['#1b2cdb','#ffcf5c','#1d0b06','#ff9c63','#7fd3e6'];
+const hull=['<path d="M4 34q22-20 56-20 26 0 38 18-14 14-40 14H18z" fill="#fff"/><path d="M58 46q26 0 40-14H8l10 14z" fill="#e5d5cb"/><path d="M70 18q14 3 21 11H70z" fill="#1d0b06"/><path d="M12 32L2 8h16l20 12z" fill="C"/><path d="M34 42L18 60h16l28-16z" fill="C"/>',
+'<ellipse cx="50" cy="38" rx="48" ry="13" fill="#fff"/><path d="M2 38q48 24 96 0-6 14-48 14T2 38z" fill="#e5d5cb"/><path d="M26 30q0-24 24-24t24 24q-24 8-48 0z" fill="C"/><path d="M36 20q3-9 11-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#1d0b06"><circle cx="18" cy="39" r="3"/><circle cx="50" cy="44" r="3"/><circle cx="82" cy="39" r="3"/></g>',
+'<path d="M8 16h22v32H8zM34 16h22v32H34z" fill="C"/><path d="M8 38h22v10H8zM34 38h22v10H34z" fill="#1d0b06" opacity=".25"/><path d="M60 12h20q16 6 18 22-2 12-10 16H60z" fill="#fff"/><path d="M74 18h7q9 5 11 13H74z" fill="#1d0b06"/><path d="M4 48h90v7H4z" fill="#fff"/><path d="M0 24h8v16H0z" fill="#ffcf5c"/>',
+'<circle cx="54" cy="31" r="25" fill="#fff"/><path d="M34 46a25 25 0 0 0 45-15q-14 18-45 15z" fill="#e5d5cb"/><circle cx="61" cy="28" r="12" fill="#1d0b06"/><circle cx="65" cy="24" r="4" fill="#fff"/><path d="M4 12h20v14H4zM4 36h20v14H4z" fill="C"/><path d="M24 19l10 5M24 43l10-5" stroke="#1d0b06" stroke-width="4"/>'];
+const ship=i=>`<svg viewBox="0 0 100 62" aria-hidden="true">${hull[i%4].replaceAll('fill="C"',`fill="${tint[i%5]}"`)}</svg>`;
+const R={a:0},L={};const ships=ALL.map((x,i)=>{const b=document.createElement('button');b.className='ship';b.innerHTML=ship(i)+`<span>${x.n}</span>`;b.setAttribute('aria-label',`${x.n}, docked at ${x.f}`);$('space').append(b);b.addEventListener('click',()=>{if(!moved)visit(i)});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))spin(i)});return {b,x}});
+const measure=()=>{const w=innerWidth,h=innerHeight;L.cx=w/2;L.cy=small()?h-242:h*.69;L.rx=small()?w*.4:Math.min(w*.41,680);L.ry=small()?48:Math.min(h*.125,120);
+$('hub').style.cssText=`left:${L.cx}px;top:${L.cy}px;--hw:${small()?110:Math.min(210,h*.25)}px`;
+const arc=(s,c,wd,o=0)=>`<path d="M${L.cx-L.rx} ${L.cy+o}A${L.rx} ${L.ry} 0 0 ${s} ${L.cx+L.rx} ${L.cy+o}" fill="none" stroke="${c}" stroke-width="${wd}"/>`;
+$('ringb').innerHTML=arc(1,'#c9a596',13,5)+arc(1,'#fff',9);$('ringf').innerHTML=arc(0,'#c9a596',18,7)+arc(0,'#fff',13)+arc(0,'#ff5427',2);draw()};
+const pos=i=>{const t=R.a+i/ALL.length*TAU+Math.PI/2;return {x:L.cx+Math.cos(t)*L.rx,y:L.cy+Math.sin(t)*L.ry,d:(Math.sin(t)+1)/2}};
+const P=new Map();let zt=5;
+const draw=()=>{ships.forEach((s,i)=>{const p=pos(i),k=(small()?.5:.62)+p.d*(small()?.35:.55);s.p=p;s.b.style.transform=`translate(${p.x-60}px,${p.y-46}px)`;s.b.style.setProperty('--k',k);s.b.style.zIndex=p.d>.5?30+Math.round(p.d*20):2+Math.round(p.d*20);s.b.classList.toggle('near',p.d>.5);s.b.classList.toggle('far',p.d<=.5);s.b.classList.toggle('on',P.has(s.x.n));s.b.lastChild.style.visibility=small()&&p.d<.93&&!P.has(s.x.n)?'hidden':''});lines()};
+const lines=()=>{$('lines').innerHTML=[...P.values()].filter(o=>o.i!=null).map(o=>{const s=ships[o.i].p,x=o.x+o.e.offsetWidth/2,y=o.y+o.e.offsetHeight-3,sy=s.y-30;return `<path d="M${x} ${y}C${x} ${y+70} ${s.x} ${sy-80} ${s.x} ${sy}" fill="none" stroke="#1b2cdb" stroke-width="3"/><circle cx="${s.x}" cy="${sy}" r="6" fill="#1b2cdb"/><circle cx="${x}" cy="${y}" r="7" fill="#1b2cdb" stroke="#fff" stroke-width="3"/>`}).join('')};
+let raf;const glide=to=>{cancelAnimationFrame(raf);to=R.a+((to-R.a+Math.PI)%TAU+TAU)%TAU-Math.PI;if(CALM){R.a=to;return draw()}const from=R.a,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-k)**3;R.a=from+(to-from)*e;draw();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const spin=i=>glide(-i/ALL.length*TAU);
+// Panes curve towards you, so the angle depends on where they float.
+const put=o=>{const w=o.e.offsetWidth,h=o.e.offsetHeight;o.x=Math.max(60-w,Math.min(innerWidth-60,o.x));o.y=Math.max(8,Math.min(innerHeight-90,o.y));const t=small()?0:((innerWidth-w)/2-o.x)/innerWidth;o.e.style.transform=`translate(${o.x}px,${o.y}px) rotateY(${(t*30).toFixed(1)}deg)`;lines()};
+const slots=()=>{if(small())return [[12,58]];const w=innerWidth,p=340,g=Math.max(16,w*.03),r=w-p-g,m=(w-p)/2;return [[g,68],[r,68],[m,54],[g+46,150],[r-46,150],[m+40,130]]};
+const place=o=>{const s=slots(),used=[...P.values()].filter(q=>q!==o).map(q=>q.s);let k=s.findIndex((_,j)=>!used.includes(j));if(k<0)k=0;o.s=k;[o.x,o.y]=s[k];put(o)};
+const close=k=>{const o=P.get(k);if(!o)return;o.e.remove();P.delete(k);draw()};
+const front=o=>{o.e.style.zIndex=++zt};
+const open=(k,label,html,i)=>{let o=P.get(k);if(o){front(o);return o}if(small())[...P.keys()].forEach(close);else if(P.size>=6)close(P.keys().next().value);
+const e=document.createElement('section');e.className='pane in';e.tabIndex=-1;e.setAttribute('aria-label',k);e.innerHTML=`<header><span>${label}</span><button class="x" aria-label="Close ${k}">×</button></header>${html}`;$('panes').append(e);o={e,i,x:0,y:0};P.set(k,o);place(o);front(o);draw();
+e.querySelector('.x').onclick=()=>close(k);
+e.addEventListener('pointerdown',v=>{front(o);if(v.target.closest('a,button,input'))return;const dx=v.clientX-o.x,dy=v.clientY-o.y;let vx=0,vy=0,t=v.timeStamp;cancelAnimationFrame(o.r);e.setPointerCapture(v.pointerId);e.classList.add('hit');o.s=-1;
+e.onpointermove=m=>{const dt=Math.max(1,m.timeStamp-t);t=m.timeStamp;const nx=m.clientX-dx,ny=m.clientY-dy;vx=(nx-o.x)/dt*16;vy=(ny-o.y)/dt*16;o.x=nx;o.y=ny;put(o)};
+e.onpointerup=e.onpointercancel=u=>{e.onpointermove=null;e.onpointerup=null;e.classList.remove('hit');if(CALM||u.timeStamp-t>80)return;const f=()=>{vx*=.93;vy*=.93;o.x+=vx;o.y+=vy;put(o);if(Math.abs(vx)+Math.abs(vy)>.4&&P.has(k))o.r=requestAnimationFrame(f)};f()}});
+return o};
+const visit=i=>{const x=ALL[i];spin(i);const a=age(x),fresh=x.p?Math.max(1,Math.round(10*(1-Math.min(1,a/200)))):10;
+open(x.n,`${x.f} ${FLOORS[x.f]} deck`,`<h2>${x.n}</h2><p>${x.d}</p><div class="bars" aria-hidden="true">${N(10,j=>`<i class="${j<fresh?'f':''}"></i>`)}</div><p class="sm">${x.l}. ${x.p?(a<31?'Engines warm':a<120?'Cooling down':'In cold storage')+`, last pushed ${when(x.p)}.`:'Always in orbit.'}</p><div class="rw">${x.live?`<a class="b p" href="${x.live}">Try it live</a>`:''}<a class="b" href="${x.u}">Open the repo</a></div>`,i).e.focus({preventScroll:true})};
+const go={
+me(){open('About me','Station keeper',`<div class="me"><i><img src="../site/staff.webp" alt="The airport mascot, waving"></i><div><h1>Hi, I'm Harry.</h1><p>${BIO}</p></div></div><p style="margin-top:14px">My airport ran out of ground. Every ship on the ring is a project: spin it, then pick one.</p><div class="rw"><button class="b p" data-g="random">Pick one for me</button></div>`)},
+comms(){open('Comms','Open channel',`<h2>Hailing frequencies open.</h2><p>Messages go on my public traveler board as a GitHub issue. Delivery is slower than light.</p><div class="rw"><a class="b p" href="${HELLO}">Send a message</a><a class="b" href="${GH}FPTSTUDEN">Find me on GitHub</a></div>`)},
+scan(){open('Scan in','Arrivals gate','<div class="holo" id="ho"><img src="../site/staff2.webp" alt="Hologram of a station crew member"></div><div id="sr" aria-live="polite"><p>Please stand still and think of something harmless.</p><button class="b p" data-g="run">Start the scan</button></div>')},
+run(){const h=$('ho'),pick=a=>a[Math.random()*a.length|0];h.classList.remove('go');void h.offsetWidth;h.classList.add('go');$('sr').innerHTML='<p>Scanning...</p>';setTimeout(()=>{if(!$('sr'))return;$('sr').innerHTML=`<dl><dt>Species</dt><dd>${pick(['Human, probably','Developer','Three cats in a coat'])}</dd><dt>Carrying</dt><dd>${pick(['47 open tabs','One unfinished side project','Snacks, undeclared'])}</dd><dt>Threat</dt><dd>${pick(['Adorable','To deadlines only','Low, but curious'])}</dd></dl><div class="rw"><button class="b p" data-g="random">Proceed to a ship</button><button class="b o" data-g="run">Scan again</button></div>`;lines()},CALM?500:1400)},
+random(){const n=ALL.map((x,i)=>i).filter(i=>!P.has(ALL[i].n));visit((n.length?n:[0])[Math.random()*(n.length||1)|0])},
+tidy(){P.forEach(o=>o.s=-1);P.forEach(place)},clear(){[...P.keys()].forEach(close)}};
+let sayT;const say=t=>{$('say').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',3500)};
+const run=v=>{const s=v.trim().toLowerCase();if(!s)return;const i=ALL.findIndex(x=>x.n.toLowerCase()===s),j=i<0?ALL.findIndex(x=>s.length>1&&x.n.toLowerCase().includes(s)):i,f=Object.keys(FLOORS).find(k=>k.toLowerCase()===s||FLOORS[k].toLowerCase()===s);
+if(f){const m=ALL.map((x,q)=>x.f===f?q:-1).filter(q=>q>=0);m.forEach(visit);say(`${m.length} ships on the ${FLOORS[f]} deck.`)}else if(j>=0)visit(j);
+else if(/about|harry|who/.test(s))go.me();else if(/scan/.test(s))go.scan();else if(/comm|mail|message|contact|hello/.test(s))go.comms();else if(/tidy/.test(s))go.tidy();else if(/clear|close/.test(s))go.clear();else if(/random|surprise/.test(s))go.random();else if(/cat/.test(s))boop();else say(`No ship called "${v.trim()}" on the ring. Try a project or a deck, like Brewery.`)};
+$('f').onsubmit=e=>{e.preventDefault();run($('cmd').value);$('cmd').value=''};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go[b.dataset.g]()});
+let turn=-18,bn=0;const boop=()=>{turn+=360/(CALM?8:1);$('cat').style.setProperty('--r',turn+'deg');say(['Boop. The cat has no complaints.','The cat is now in a slightly different orbit.','Mission control reports purring.'][bn++%3])};$('cat').onclick=boop;
+// Drag anywhere in space to spin the ring.
+let moved=false,hold=null;$('space').addEventListener('pointerdown',e=>{hold={x:e.clientX,a:R.a,v:0,l:e.clientX};moved=false;cancelAnimationFrame(raf)});
+addEventListener('pointermove',e=>{if(!hold)return;const d=e.clientX-hold.x;if(Math.abs(d)>5){moved=true;$('space').classList.add('drag')}if(moved){hold.v=e.clientX-hold.l;hold.l=e.clientX;R.a=hold.a-d/L.rx;draw()}});
+const drop=()=>{if(!hold)return;setTimeout(()=>moved=false);let v=-hold.v/L.rx;hold=null;$('space').classList.remove('drag');if(moved&&!CALM){const f=()=>{v*=.95;R.a+=v;draw();if(Math.abs(v)>.0006)raf=requestAnimationFrame(f)};f()}};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+addEventListener('wheel',e=>{if(e.target.closest('.ch'))return;cancelAnimationFrame(raf);R.a+=(e.deltaY+e.deltaX)/1400;draw()},{passive:true});
+addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft')glide(R.a+(e.key==='ArrowLeft'?1:-1)*TAU/ALL.length);if(e.key==='Escape'){const t=[...P].sort((a,b)=>b[1].e.style.zIndex-a[1].e.style.zIndex)[0];if(t)close(t[0])}});
+addEventListener('resize',()=>{measure();if(small())[...P.keys()].slice(0,-1).forEach(close);P.forEach(o=>o.s=-1);P.forEach(place)});
+const tick=()=>$('clk').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,5000);
+$('cat').style.cssText+='left:46%;top:21%';measure();go.me();if(!small())visit(ALL.findIndex(x=>x.live));document.fonts?.ready.then(lines);
+}</script></body></html>
