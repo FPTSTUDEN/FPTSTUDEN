@@ -27,7 +27,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
 .say{display:grid;gap:20px;padding-bottom:40px}.say p{font-size:18px}
 .win{position:relative;align-self:end;height:clamp(400px,46vw,570px)}
 .win svg{position:absolute;inset:0;width:100%;height:100%;border-radius:22px 22px 0 0;border:8px solid var(--k);border-bottom:0}
-.win img{position:absolute;bottom:-90px;left:4%;height:104%;filter:drop-shadow(10px 6px 0 #0b0b0c33)}
+.win img:not(.tag){position:absolute;bottom:-90px;left:4%;height:104%;filter:drop-shadow(10px 6px 0 #0b0b0c33)}
 .hero{overflow:clip}.plane{animation:taxi 26s ease-in-out infinite alternate}@keyframes taxi{to{transform:translateX(-70px)}}
 @media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}.win{height:380px}}
 
@@ -41,15 +41,15 @@ p{margin:0;max-width:62ch}a{color:inherit}
 @media(max-width:760px){#board a{grid-template-columns:40px minmax(0,1fr) auto;font-size:14px}#board .m{display:none}}
 
 .fl{color:var(--w);background:var(--c)}
-.fl .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,4vw,56px);align-items:center}
+.fl .in:not(.hang){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,4vw,56px);align-items:center}
 .no{font:900 clamp(72px,11vw,140px)/.85 Archivo,Arial,sans-serif;font-stretch:125%;color:var(--y);letter-spacing:-.04em}
 .fl h2{margin:14px 0 8px}
 .shops{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .shop{display:flex;flex-direction:column;background:#fff;color:var(--k);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .shop:hover{transform:translateY(-5px)}
-.shop i{display:block;height:88px;flex:none}.shop i svg{width:100%;height:100%;display:block}
+.shop i{display:block;aspect-ratio:300/110;flex:none}.shop i svg{width:100%;height:100%;display:block}
 .shop div{padding:16px 18px 20px;display:grid;gap:8px;align-content:start;flex:1}.shop u{font-weight:700;margin-top:4px}
-@media(max-width:860px){.fl .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.shops{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.fl .in:not(.hang){grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.shops{grid-template-columns:minmax(0,1fr)}}
 
 .desk{background:#1f5fbf;color:#fff}
 .desk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -67,14 +67,37 @@ dt{color:#5b5b60;font-size:14px}dd{margin:0;font-weight:800;font-size:20px;overf
 .ok #stamp{opacity:.88;animation:st .35s cubic-bezier(.2,1.6,.5,1)}@keyframes st{from{transform:rotate(-30deg) scale(2.4);opacity:0}}
 @media(max-width:760px){.desk .in{grid-template-columns:minmax(0,1fr)}}
 
-.end{padding-bottom:110px}.end .in{display:flex;gap:28px;align-items:end;justify-content:space-between}.end p{margin:12px 0 20px}.end img{height:300px;margin-bottom:-110px;flex:none}
-@media(max-width:480px){.end img{height:210px}}
+.end .in{display:flex;gap:28px;align-items:end;justify-content:space-between}.end p{margin:12px 0 20px}.end img.st{height:300px;flex:none}
+@media(max-width:480px){.end img.st{height:210px}}
 
 #lift{position:fixed;z-index:5;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--k);border:2px solid #4a4a4e;border-radius:16px}
 #lift a{display:grid;place-items:center;width:46px;height:44px;border-radius:10px;color:#fff;font-weight:800;text-decoration:none;background:#29292c}
 #lift a.on{background:var(--y);color:var(--k)}
 @media(max-width:999px){#lift{top:auto;bottom:12px;right:50%;transform:translateX(50%);flex-direction:row}#lift a{width:42px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* airport dressing */
+.stk{display:block;width:var(--s,120px);aspect-ratio:18/17;background:var(--i) calc(var(--x)*50%) calc(var(--v)*100%)/300% 200% no-repeat;filter:drop-shadow(3px 4px 0 #0b0b0c40)}
+.stick{display:grid;grid-template-columns:repeat(4,minmax(0,124px));gap:8px;align-items:center;margin-left:-8px}.stick .stk{width:100%}.stick .stk:nth-child(even){transform:rotate(6deg)}
+.tag{position:absolute;right:3%;top:-6px;height:44%;transform-origin:50% 4%;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+.pa{background:var(--y);overflow:hidden;border-block:4px solid var(--k);font-weight:750}
+.pa div{display:flex;width:max-content;animation:pa 60s linear infinite}.pa span{padding:12px 34px;white-space:nowrap}.pa span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);margin-right:14px}@keyframes pa{to{transform:translateX(-50%)}}
+.fl{position:relative;overflow:hidden;padding-top:0}.fl .in{position:relative;z-index:1}
+.hang{position:relative;z-index:1;width:max-content;max-width:100%;margin:0 0 34px;padding-top:30px}
+.hang::before{content:"";position:absolute;top:0;left:34px;right:34px;height:30px;border-inline:5px solid var(--k)}
+.hang p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--k);color:var(--y);padding:9px 16px;border-radius:10px;font-weight:750}
+.hang svg{width:30px;height:30px;flex:none}
+.decor{position:absolute;inset:auto 0 0;width:100%;height:100%;pointer-events:none}
+.fl:has(.belt){padding-bottom:0}.belt{position:relative;z-index:1;margin:44px max(-5vw,-400px) 0;height:150px}
+.fl .belt{margin-inline:-112px}.belt::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:repeating-linear-gradient(105deg,#0b0b0c 0 34px,#3a3a3d 34px 38px);border-top:5px solid #8a8a8f;animation:roll 3s linear infinite}@keyframes roll{to{background-position:39.350px 0}}
+.bags{position:absolute;bottom:40px;display:flex;gap:70px;width:max-content;animation:pa2 48s linear infinite}@keyframes pa2{from{transform:translateX(-50%)}}
+.tape{height:20px;background:repeating-linear-gradient(-45deg,var(--y) 0 20px,var(--k) 20px 40px)}
+.desk{position:relative;padding-bottom:150px}.queue{position:absolute;inset:auto 0 0;height:110px;width:100%}
+.off{position:relative}
+.end{position:relative;overflow:hidden;background:linear-gradient(#ffd200,#ffb52e);padding-bottom:0}.end .in{position:relative;z-index:2}.end img.st{margin-bottom:-70px}
+.bags .stk[style$="--v:1"]{translate:0 22px}.run{display:block;overflow:visible;position:relative;z-index:1;height:230px;margin-inline:calc(-1*max(5vw,112px));width:calc(100% + 2*max(5vw,112px))}
+.cat{position:absolute;z-index:3;left:max(5vw,16px);bottom:84px;width:110px;image-rendering:pixelated}
+@media(max-width:999px){.end{padding-bottom:0}.run{height:250px}.cat{bottom:104px}}
+@media(max-width:700px){.cat{left:auto;right:16px;width:84px;bottom:76px}.end img.st{margin-right:70px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 
 <header class="band hero" id="top"><div class="in">
@@ -82,7 +105,7 @@ dt{color:#5b5b60;font-size:14px}dd{margin:0;font-weight:800;font-size:20px;overf
 <div class="scene">
 <div class="say"><h1>Hi, I'm Harry. Welcome to my airport.</h1>
 <p>I build web toys, Discord bots and cloud setups, mostly in TypeScript and Python. Everything I've made is parked somewhere in this terminal.</p>
-<div class="row"><a class="btn" href="#departures">See projects</a><a class="btn o" href="#desk">Get your passport stamped</a></div></div>
+<div class="row"><a class="btn" href="#departures">See projects</a><a class="btn o" href="#desk">Get your passport stamped</a></div><div class="stick" aria-hidden="true"><i class="stk" style="--i:url(retro.svg);--x:0;--v:0"></i><i class="stk" style="--i:url(vapor.svg);--x:2;--v:0"></i><i class="stk" style="--i:url(retro.svg);--x:1;--v:0"></i><i class="stk" style="--i:url(vapor.svg);--x:0;--v:1"></i></div></div>
 <div class="win"><svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A plane on the apron seen through the terminal window">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2f86dd"/><stop offset="1" stop-color="#bfe6fb"/></linearGradient><linearGradient id="body" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#b9cbe0"/></linearGradient></defs>
 <rect width="640" height="560" fill="url(#sky)"/><circle cx="540" cy="90" r="42" fill="#fff3b0"/>
@@ -93,20 +116,22 @@ dt{color:#5b5b60;font-size:14px}dd{margin:0;font-weight:800;font-size:20px;overf
 <g fill="#123f86"><rect x="370" y="358" width="13" height="19" rx="6"/><rect x="400" y="358" width="13" height="19" rx="6"/><rect x="430" y="358" width="13" height="19" rx="6"/><rect x="460" y="358" width="13" height="19" rx="6"/><rect x="490" y="358" width="13" height="19" rx="6"/><rect x="520" y="358" width="13" height="19" rx="6"/><rect x="550" y="358" width="13" height="19" rx="6"/></g>
 <path d="M470 402l150 50h54l-84-50z" fill="#8fa6bf"/><rect x="500" y="424" width="70" height="30" rx="14" fill="#1f5fbf"/><g fill="#0b0b0c"><circle cx="340" cy="454" r="13"/><circle cx="600" cy="454" r="15"/></g></g>
 <path d="M213 0v560M427 0v560" stroke="#0b0b0c" stroke-width="7"/><path d="M60 0h70L0 190V90z" fill="#fff" opacity=".16"/></svg>
-<img src="staff.webp" alt="Airport staff member in a cream vest, waving hello"></div>
+<img src="staff.webp" alt="Airport staff member in a cream vest, waving hello"><img class="tag" style="left:auto;bottom:auto" src="tag.svg" alt=""></div>
 </div></div></header>
 
 <main>
 <section class="band dep" id="departures"><div class="in"><div class="hd"><h2>Projects, now departing</h2><p>Boarding means I pushed code in the last month. Pick a flight to open its repo.</p></div><div id="board"></div></div></section>
+<div class="pa"><div><span>Unattended side projects will be adopted by the airport cat</span><span>Passengers for terra@home, please run terraform init</span><span>The brewery on L3 serves experiments only</span><span>Would the owner of 47 open tabs please return to security</span><span>Mind the gap between localhost and production</span><span aria-hidden="true">Unattended side projects will be adopted by the airport cat</span><span aria-hidden="true">Passengers for terra@home, please run terraform init</span><span aria-hidden="true">The brewery on L3 serves experiments only</span><span aria-hidden="true">Would the owner of 47 open tabs please return to security</span><span aria-hidden="true">Mind the gap between localhost and production</span></div></div>
 <div id="floors"></div>
 <section class="band desk" id="desk"><div class="in"><div><div class="off"><img src="officer.png" alt="Pixel-art immigration officer holding up a stamp"><div><h2>Anything to declare?</h2><p>The officer needs three things.</p></div></div>
 <form id="form"><label>Name<input id="who" maxlength="30" autocomplete="off" placeholder="Traveler"></label><label>Arriving from<input id="from" maxlength="30" autocomplete="off" placeholder="The internet"></label><label>Purpose of visit<select id="why"><option>Professional curiosity</option><option>Avoiding other work</option><option>Lost, but enjoying it</option><option>Duty-free shopping</option></select></label><button class="btn">Stamp my card</button></form></div>
 <div class="pass" id="pass"><header>Arrival card</header><dl><div><dt>Name</dt><dd id="pWho"></dd></div><div></div><div><dt>From</dt><dd id="pFrom"></dd></div><div><dt>To</dt><dd>HRY</dd></div><div><dt>Purpose</dt><dd id="pWhy"></dd></div><div><dt>Date</dt><dd id="pDate"></dd></div></dl>
 <svg id="stamp" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="80" cy="80" r="72"/><circle cx="80" cy="80" r="60" stroke-width="2"/></g><g fill="currentColor" text-anchor="middle" font-family="Archivo,Arial" font-weight="900"><text x="80" y="60" font-size="17">HRY</text><text x="80" y="90" font-size="25">Admitted</text><text x="80" y="112" font-size="13">stay a while</text></g></svg>
 <footer aria-live="polite"><span id="msg">Waiting for the officer.</span><a class="btn o" id="mail" hidden>Post it to the traveler board</a></footer></div>
-</div></section>
+</div><svg class="queue" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><g id="post"><path d="M20 26q100 44 200 0v16q-100 44-200 0z" fill="#ffd200"/><rect x="14" y="14" width="12" height="88" fill="#0b0b0c"/><circle cx="20" cy="13" r="10" fill="#0b0b0c"/><path d="M-6 110q0-14 26-14t26 14z" fill="#0b0b0c"/></g></defs><use href="#post" x="0"/><use href="#post" x="200"/><use href="#post" x="400"/><use href="#post" x="600"/><use href="#post" x="800"/><use href="#post" x="1000"/><use href="#post" x="1200"/><use href="#post" x="1400"/><use href="#post" x="1600"/><use href="#post" x="1800"/><use href="#post" x="2000"/><use href="#post" x="2200"/><use href="#post" x="2400"/></svg></section>
 </main>
-<footer class="band end"><div class="in"><div><h2>You are free to proceed.</h2><p>There is no penalty for staying longer than anticipated.</p><div class="row"><a class="btn" href="https://github.com/FPTSTUDEN">Find me on GitHub</a><a class="btn o" href="#top">Go round again</a></div></div><img src="staff2.webp" alt="Information desk staff member waving goodbye"></div></footer>
+<footer class="band end"><div class="in"><div><h2>You are free to proceed.</h2><p>There is no penalty for staying longer than anticipated.</p><div class="row"><a class="btn" href="https://github.com/FPTSTUDEN">Find me on GitHub</a><a class="btn o" href="#top">Go round again</a></div></div><img class="st" src="staff2.webp" alt="Information desk staff member waving goodbye"></div>
+<svg class="run" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120q160-50 330-20t360-14 510 10v134H0z" fill="#e88a1a"/><g fill="#0b0b0c"><path d="M744 130l8-74h28l8 74z"/><path d="M728 26h76l-10 32h-56z"/><rect x="722" y="18" width="88" height="9" rx="3"/><path d="M764 18V0h4v18z"/><path d="M520 130V96q60-34 180 0v34z"/></g><path d="M738 32h56l-5 17h-46z" fill="#bfe6fb"/><g fill="#ffd200"><rect x="540" y="104" width="22" height="12"/><rect x="574" y="104" width="22" height="12"/><rect x="608" y="104" width="22" height="12"/><rect x="642" y="104" width="22" height="12"/></g><rect y="128" width="1200" height="102" fill="#3a3f47"/><path d="M0 180h1200" stroke="#fff" stroke-width="7" stroke-dasharray="70 40"/><g fill="#fff"><circle cx="60" cy="136" r="4"/><circle cx="220" cy="136" r="4"/><circle cx="380" cy="136" r="4"/><circle cx="540" cy="136" r="4"/><circle cx="700" cy="136" r="4"/><circle cx="860" cy="136" r="4"/><circle cx="1020" cy="136" r="4"/><circle cx="1180" cy="136" r="4"/></g><g transform="translate(470 40) rotate(-14) scale(.8)"><path d="M0 30L-34-22h26L30 14z" fill="#1f5fbf"/><path d="M-6 14h190q44 4 50 24-10 14-50 14H30Q0 48-6 14z" fill="#fff"/><path d="M20 44h210q-14 8-46 8H30z" fill="#1f5fbf"/><path d="M120 36L60 84h24l84-48z" fill="#b9cbe0"/><path d="M50 26h110" stroke="#123f86" stroke-width="6" stroke-dasharray="7 9"/></g></svg><img class="cat" src="cat.gif" alt="White pixel cat resting beside the runway"></footer>
 <nav id="lift" aria-label="Lift"></nav>
 
 <script>{
@@ -129,13 +154,32 @@ const floors=[
  {n:'az-opencode-serverless',d:'Serverless on Azure.',l:'JavaScript',p:'2026-10-30'},
  {n:'gcp-journey',d:'Finding my way around Google Cloud.',l:'Python',p:'2026-12-09'}]]];
 const url=x=>x.u||me+(x.r||x.n),N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const R=(x,y,w,t,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${f}" ${o}/>`;
+const cloud=(x,y,f)=>`<path transform="translate(${x} ${y})" d="M0 44q-2-20 18-22 4-22 28-22 20 0 26 18 26-2 26 26z" fill="${f}"/>`;
+// One shopfront picture per project, 300 x 110.
 const art={
-L4:'<rect width="300" height="88" fill="#d9b98c"/><path d="M60 26L150 4l90 22z" fill="#8a5a34"/><path d="M60 26h180v7H60z" fill="#43301f"/>'+N(5,i=>`<rect x="${74+i*35}" y="33" width="14" height="47" fill="#fff4dd"/><rect x="${83+i*35}" y="33" width="5" height="47" fill="#c39a69"/>`)+'<path d="M50 80h200v8H50z" fill="#43301f"/>',
-L3:'<rect width="300" height="88" fill="#43301f"/><path d="M0 8q75 34 150 6t150 0" fill="none" stroke="#0b0b0c" stroke-width="2"/>'+N(9,i=>`<circle cx="${18+i*33}" cy="${[17,24,27,24,20,16,14,15,16][i]}" r="6" fill="#ffd27a"/>`)+N(4,i=>`<g transform="translate(${46+i*56} 44)"><path d="M26 10h12v20H26" fill="none" stroke="#fff" stroke-width="5"/><rect width="28" height="44" fill="#f0a028"/><rect x="20" width="8" height="44" fill="#c97a12"/><path d="M-3 6q0-12 9-9 8-9 16 0 10-2 9 9z" fill="#fff"/></g>`),
-L2:'<rect width="300" height="88" fill="#ffe1ec"/>'+N(10,i=>`<path d="M${i*30} 0h30v36a15 13 0 0 1-30 0z" fill="${i%2?'#fff':'#e0568f'}"/>`)+'<g><circle cx="70" cy="74" r="14" fill="#1f5fbf"/><path d="M130 88V64l16-12 16 12v24z" fill="#ffd200"/><rect x="215" y="60" width="28" height="28" fill="#3ba55c"/><path d="M229 60v28M215 74h28" stroke="#fff" stroke-width="4"/></g>',
-L1:'<rect width="300" height="88" fill="#a9d3fb"/><rect x="50" y="26" width="44" height="40" rx="6" fill="#e0568f"/><path d="M62 26v-9h20v9M130 32v-9h22v9" fill="none" stroke="#0b0b0c" stroke-width="4"/><rect x="112" y="32" width="58" height="34" rx="6" fill="#ffd200"/><rect x="196" y="20" width="36" height="46" rx="6" fill="#3ba55c"/><rect y="66" width="300" height="22" fill="#0b0b0c"/>'+N(12,i=>`<path d="M${i*27} 88l10-22" stroke="#5a5a60" stroke-width="3"/>`),
-B1:'<rect width="300" height="88" fill="#08282c"/>'+N(4,i=>`<g transform="translate(${22+i*68} 8)"><rect width="52" height="80" rx="4" fill="#1d5f66"/>${N(5,j=>`<rect x="6" y="${8+j*15}" width="40" height="9" fill="#0b0b0c"/><circle cx="${13+(i*7+j*5)%14}" cy="${12.5+j*15}" r="2.500" fill="${(i+j)%3?'#5fd07c':'#ffd200'}"/>`)}</g>`)};
-$('floors').innerHTML=floors.map(([k,t,d,c,s])=>`<section class="band fl" id="${k}" style="--c:${c}"><div class="in"><div><div class="no">${k}</div><h2>${t}</h2><p>${d}</p></div><div class="shops">${s.map(x=>`<a class="shop" href="${x.live||url(x)}"><i><svg viewBox="0 0 300 88" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art[k]}</svg></i><div><h3>${x.n}</h3><p>${x.d}</p><u>${x.live?'Try it live':'Open the repo'}</u></div></a>`).join('')}</div></div></section>`).join('');
+NarraLink:R(0,0,300,110,'#2a2350')+'<circle cx="240" cy="30" r="17" fill="#ffe9a8"/><circle cx="248" cy="25" r="15" fill="#2a2350"/>'+N(9,i=>`<circle cx="${20+i*31}" cy="${12+(i*23)%40}" r="2" fill="#fff"/>`)+'<path d="M150 98q-40-22-86-8V46q46-12 86 8 40-20 86-8v44q-46-14-86 8z" fill="#fff4dd"/><path d="M150 54v44M80 60q32-6 56 5M80 74q32-6 56 5M220 60q-32-6-56 5M220 74q-32-6-56 5" fill="none" stroke="#a8804e" stroke-width="3"/>',
+'terra@home':R(0,0,300,110,'#d9b98c')+'<path d="M150 8L70 52h160z" fill="#8a5a34"/>'+R(86,52,128,58,'#fff4dd')+N(3,i=>R(98,60+i*16,68,11,'#43301f','rx="2"')+`<circle cx="106" cy="${65.5+i*16}" r="2.500" fill="#5fd07c"/>`)+R(178,66,24,44,'#7b42bc')+'<circle cx="32" cy="92" r="18" fill="#3ba55c"/><circle cx="268" cy="92" r="18" fill="#3ba55c"/>',
+beepblocks:R(0,0,300,110,'#43301f')+N(24,i=>R(22+(i%8)*33,14+(i/8|0)*30,26,23,['#ffd200','#e0568f','#4da3ff','#5fd07c','#6b5140'][(i*7+(i/8|0)*2)%5],'rx="5"'))+R(153,6,4,98,'#fff'),
+'starkeep-notes':R(0,0,300,110,'#101c40')+'<g transform="rotate(-6 100 60)">'+R(58,22,78,76,'#ffd27a')+'<path d="M70 40h54M70 54h54M70 68h34" stroke="#a8691a" stroke-width="4"/></g><g transform="rotate(5 200 60)">'+R(160,18,78,76,'#fff')+'<path d="M199 32l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f0a028"/></g>'+N(8,i=>`<circle cx="${12+i*39}" cy="${8+(i*41)%96}" r="2" fill="#fff"/>`),
+'osm-ai-journey':R(0,0,300,110,'#cfe8b8')+'<path d="M0 76q70-30 130 4t170-14v44H0z" fill="#8fc7ee"/><path d="M-5 30L120 48 200 10 305 34M120 48l20 64" fill="none" stroke="#fff" stroke-width="10"/><path d="M40 37l80 11 66-31" fill="none" stroke="#e0568f" stroke-width="4" stroke-dasharray="8 6"/>'+[[40,37,'#1f5fbf'],[200,40,'#e0568f']].map(([x,y,f])=>`<path d="M${x} ${y+4}q-15-15-15-24a15 15 0 0 1 30 0q0 9-15 24z" transform="translate(0 6)" fill="${f}"/><circle cx="${x}" cy="${y-13}" r="5" fill="#fff"/>`).join(''),
+twinbot:R(0,0,300,110,'#5865f2')+[72,162].map((x,i)=>`<g transform="translate(${x} 24)"><path d="M33 8V-8" stroke="#fff" stroke-width="4"/><circle cx="33" cy="-10" r="6" fill="#ffd200"/>${R(0,8,66,48,'#fff','rx="14"')}${R(9,18,48,22,'#0b0b0c','rx="10"')}<circle cx="23" cy="29" r="5" fill="${i?'#ff9dc4':'#5fd07c'}"/><circle cx="43" cy="29" r="5" fill="${i?'#ff9dc4':'#5fd07c'}"/>${R(10,60,46,40,'#dfe2ff','rx="8"')}</g>`).join(''),
+'README.md':R(0,0,300,110,'#a9d3fb')+R(70,0,6,24,'#0b0b0c')+R(224,0,6,24,'#0b0b0c')+R(34,22,232,56,'#ffd200','rx="10"')+R(44,31,38,38,'#0b0b0c','rx="7"')+'<path d="M63 38v22M54 51l9 10 9-10" fill="none" stroke="#ffd200" stroke-width="5"/><text x="96" y="60" font-family="Archivo,Arial" font-weight="850" font-size="27" fill="#0b0b0c">Arrivals</text>',
+'devops-capstone':R(0,0,300,110,'#dcebfb')+R(0,82,300,28,'#0b0b0c')+N(12,i=>`<path d="M${i*27} 110l10-28" stroke="#5a5a60" stroke-width="3"/>`)+N(4,i=>R(18+i*70,46,46,36,['#c58b4e','#c58b4e','#4da3ff','#3ba55c'][i],'rx="3"')+(i<2?R(37+i*70,46,8,36,'#ecd2a8'):`<path d="M${30+i*70} 64l8 8 14-16" fill="none" stroke="#fff" stroke-width="5"/>`))+'<path d="M128 82V14h38v68" fill="none" stroke="#1f5fbf" stroke-width="9"/>',
+'az-opencode-serverless':R(0,0,300,110,'#0a3a6b')+cloud(100,18,'#fff')+'<path d="M154 28l-24 32h18l-8 26 28-36h-18z" fill="#ffb52e"/><path d="M60 110V84h180v26M150 84V66" fill="none" stroke="#4da3ff" stroke-width="4" stroke-dasharray="6 5"/>',
+'gcp-journey':R(0,0,300,110,'#e9f4ee')+'<path d="M24 98q50-60 100-30t92-24" fill="none" stroke="#0d4a50" stroke-width="5" stroke-dasharray="10 8"/><circle cx="24" cy="96" r="9" fill="#ea4335"/><circle cx="124" cy="68" r="9" fill="#fbbc04"/>'+cloud(190,16,'#4285f4')};
+// Scenery behind each floor.
+const bg={
+L4:N(9,i=>`<g transform="translate(${i*150} 0)" fill="#fff" opacity=".07"><rect x="20" y="60" width="70" height="500"/><rect x="6" y="36" width="98" height="24"/></g>`),
+L3:'<path d="M0 6q150 90 300 0t300 0 300 0 300 0" fill="none" stroke="#5a2505" stroke-width="4"/>'+N(24,i=>`<circle cx="${25+i*50}" cy="${[31,47,54,54,47,31][i%6]*.88}" r="10" fill="#ffd27a"/>`),
+L2:N(20,i=>`<path d="M${i*60} 0h60v26a30 22 0 0 1-60 0z" fill="${i%2?'#fff':'#e0568f'}"/>`),
+L1:N(6,i=>`<path d="M${i*220} 600L${i*220+240} 0h70L${i*220+70} 600z" fill="#fff" opacity=".06"/>`),
+B1:'<g fill="none" stroke="#187078" stroke-width="20"><path d="M-10 60h700v90h520M-10 100h300v600M960 150v500"/></g><g fill="#2a9aa3"><rect x="272" y="190" width="36" height="16"/><rect x="942" y="230" width="36" height="16"/><rect x="560" y="45" width="16" height="30"/></g>'};
+const sk=(f,x,v)=>`<i class="stk" style="--i:url(${f}.svg);--x:${x};--v:${v}"></i>`;
+const bags=[['retro',2,0],['vapor',1,0],['retro',2,1],['vapor',1,1],['retro',0,1],['vapor',2,1],['retro',2,0],['vapor',0,0]].map(a=>sk(...a)).join('');
+const signs={L4:'Please do not touch the legacy code',L3:'Tasting room, open late',L2:'Souvenirs and nonsense',L1:'Baggage claim, belt 1',B1:'Staff only, but come in'};
+const arrow='<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#ffd200"/><path d="M15 6v17M7 15l8 8 8-8" fill="none" stroke="#0b0b0c" stroke-width="4"/></svg>';
+$('floors').innerHTML=floors.map(([k,t,d,c,s])=>`<section class="band fl" id="${k}" style="--c:${c}"><svg class="decor" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${bg[k]}</svg><div class="hang in" style="margin-left:0;display:block"><p>${arrow}${signs[k]}</p></div><div class="in"><div><div class="no">${k}</div><h2>${t}</h2><p>${d}</p></div><div class="shops">${s.map(x=>`<a class="shop" href="${x.live||url(x)}"><i><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[x.n]}</svg></i><div><h3>${x.n}</h3><p>${x.d}</p><u>${x.live?'Try it live':'Open the repo'}</u></div></a>`).join('')}</div></div>${k==='L1'?`<div class="belt" aria-hidden="true"><div class="bags">${bags+bags}</div></div>`:''}</section>${k==='B1'?'<div class="tape"></div>':''}`).join('');
 
 const day=864e5,st=p=>{const a=(Date.now()-new Date(p+'T00:00'))/day;return a<31?'Boarding':a<120?'Departed':'Hangar'};
 const fl=floors.flatMap(f=>f[4].filter(x=>x.p).map(x=>({...x,f:f[0]}))).sort((a,b)=>b.p.localeCompare(a.p));
