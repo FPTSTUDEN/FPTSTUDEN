@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tui-b · five rices, ten terminals</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Azeret+Mono&family=B612+Mono:wght@400;700&family=Courier+Prime:wght@400;700&family=Cousine:wght@400;700&family=DM+Mono&family=Fira+Code&family=IBM+Plex+Mono:wght@400;600&family=JetBrains+Mono&family=Kode+Mono&family=Red+Hat+Mono&family=Source+Code+Pro&family=Space+Mono:wght@400;700&family=Ubuntu+Mono:wght@400;700&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ed;color:#1c1b19;font:15px/1.5 system-ui,sans-serif}
+header,section{max-width:1200px;margin:0 auto;padding:0 8px}
+header{padding-top:28px}
+h1{font:700 30px/1.15 'IBM Plex Mono',monospace;margin:0 0 6px}
+h2{font:700 21px 'IBM Plex Mono',monospace;margin:0}
+header p,.ph p,.why{margin:4px 0 8px}
+a{color:#174f8a}
+section{margin-top:44px;margin-bottom:12px}
+button{font:13px/1.3 'IBM Plex Mono',monospace;padding:7px 10px;min-height:34px;background:#fff;color:#1c1b19;border:1px solid #77736a;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#1c1b19;color:#fff;border-color:#1c1b19}
+:focus-visible{outline:3px solid #1a6ed8;outline-offset:2px}
+.ctl,.picks,.tools,.ctl>span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl{justify-content:space-between}
+.picks{margin-top:10px}
+.picks i{width:14px}
+.why{color:#4a463f;font-size:14px}
+#out{display:block;width:100%;height:110px;margin-top:8px;font:13px monospace}
+#out[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kbd{position:absolute;opacity:0;width:1px;height:1px;left:0;bottom:0;pointer-events:none;font-size:16px}
+footer{max-width:1200px;margin:30px auto 40px;padding:0 8px;color:#4a463f;font-size:13px}
+/* desktop + grid */
+.desk{position:relative;width:100%;aspect-ratio:16/10;min-height:600px;overflow:hidden;border-radius:6px;isolation:isolate}
+.wall,.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.work{position:absolute}
+.bar{position:absolute;display:flex;gap:8px;align-items:center;z-index:50;font-size:12px;white-space:nowrap;overflow:hidden}
+[data-bar=top] .bar{top:0;left:0;right:0;height:var(--size);padding:0 10px}
+[data-bar=bottom] .bar{bottom:0;left:0;right:0;height:var(--size);padding:0 10px}
+[data-bar=left] .bar,[data-bar=right] .bar{top:0;bottom:0;width:var(--size);flex-direction:column;padding:10px 0}
+[data-bar=left] .bar{left:0}[data-bar=right] .bar{right:0}
+.bar .sp{flex:1}
+.win{position:absolute;display:flex;flex-direction:column;min-width:0;background:var(--bg);color:var(--fg);outline-offset:0}
+.win:focus-within{box-shadow:0 0 0 3px var(--a)!important}
+.tb{display:flex;align-items:center;gap:8px;height:26px;flex:none;padding:0 8px;cursor:move;user-select:none;touch-action:none;font-size:12px;white-space:nowrap}
+.tb span{flex:1}
+.tb i,.tb em{display:block;width:10px;height:10px;flex:none}
+.scr{flex:1;min-height:0;overflow:hidden;cursor:default;outline:none!important;position:relative}
+.grid{margin:0 auto;font-variant-ligatures:none;font-kerning:none;font-feature-settings:"liga" 0,"calt" 0}
+.L{height:var(--ch);line-height:var(--ch);white-space:pre;overflow:hidden;letter-spacing:var(--ls)}
+.L.tall{height:34px;line-height:34px}
+.L span,.L b{display:inline-block;vertical-align:top;height:100%;overflow:hidden;font-weight:400}
+.L b{width:var(--cw);letter-spacing:0;position:relative;text-align:center}
+.L .d{color:var(--dim)}.L .a{color:var(--a)}.L .b{color:var(--b)}.L .g{color:var(--g)}.L .y{color:var(--y)}.L .r{color:var(--r)}
+.L .bd{color:var(--bd)}.L .t{color:var(--title,var(--fg));font-weight:700}
+.L .k{color:var(--a);font-weight:700}
+.L .i{background:var(--ibg);color:var(--ifg)}
+.L .s{background:var(--sb);color:var(--fg)}.L .sa{background:var(--sb);color:var(--a)}
+.L .h{background:var(--hbg);color:var(--hfg)}
+.wait .desk{visibility:hidden}
+@media(max-width:999px){
+.desk{aspect-ratio:auto;min-height:0;padding:0 0 8px}
+.wall{position:absolute}
+.work{position:relative;inset:auto!important;display:flex;flex-direction:column;gap:10px;padding:8px}
+.desk .bar{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:30px;flex-direction:row!important;padding:4px 8px!important;flex-wrap:wrap;transform:none!important;margin:0!important}
+.win{position:relative!important;left:0!important;top:0!important;width:100%!important;height:auto!important}
+.tb{cursor:default;touch-action:auto}
+.scr{overflow:hidden}
+.desk .bar .v{writing-mode:horizontal-tb!important;transform:none!important;letter-spacing:1px!important}
+.desk .bar .sp{min-width:4px}
+.ctl .tidy{display:none}
+}
+/* B-S1 Everforest light */
+[data-s=B-S1]{--bg:#fdf6e3;--fg:#414a4f;--dim:#5f6b60;--a:#4a6a1e;--b:#a8341f;--g:#4a6a1e;--y:#7a5a00;--r:#b3261e;--bd:#8da101;--sb:#e6e9c4;--ibg:#4a6a1e;--ifg:#fdf6e3;--hbg:#efebd4;--hfg:#414a4f;font-family:'Red Hat Mono',monospace}
+[data-s=B-S1] .bar{color:#414a4f}[data-s=B-S1] .pill{background:#fdf6e3;border-radius:14px;padding:5px 12px;border:1px solid #a3b37a}
+[data-s=B-S1] .win{border:2px solid #8da101;border-radius:14px;padding:10px 8px;background:#fdf6e3f2;box-shadow:0 10px 30px #3a4a2a33}
+[data-s=B-S1] .tb{display:none}[data-s=B-S1] .win{cursor:move}
+[data-s=B-S1] .scr{font-family:'Red Hat Mono',monospace}
+/* B-S2 woodblock */
+[data-s=B-S2]{--bg:#f6efdc;--fg:#1f2d44;--dim:#5b5648;--a:#9e2b16;--b:#1d4e78;--g:#2f5d3a;--y:#7d5200;--r:#9e2b16;--bd:#1f3b5c;--sb:#e6d8b4;--ibg:#1f3b5c;--ifg:#f6efdc;--hbg:#e6d8b4;--hfg:#1f2d44;font-family:'Courier Prime',monospace}
+[data-s=B-S2] .bar{background:#1f3b5c;color:#f6efdc;box-shadow:inset 4px 0 #9e2b16}
+[data-s=B-S2] .seal{background:#9e2b16;color:#fff;width:36px;height:36px;display:grid;place-items:center;font-size:21px;border-radius:5px}
+[data-s=B-S2] .sm{width:28px;height:28px;font-size:15px}[data-s=B-S2] .v{writing-mode:vertical-rl;letter-spacing:3px;font-size:13px}
+[data-s=B-S2] .win{border:1px solid #1f2d44;outline:1px solid #1f2d44;outline-offset:-6px;padding:10px;box-shadow:7px 8px 0 #1f2d4433}
+[data-s=B-S2] .tb{color:#1f2d44;height:28px;border-bottom:3px double #1f2d44;margin-bottom:6px;letter-spacing:4px;text-transform:uppercase}
+[data-s=B-S2] .tb i{background:#9e2b16;width:14px;height:14px}[data-s=B-S2] .tb em{width:14px;height:14px;border-radius:7px;border:2px solid #9e2b16}
+[data-s=B-S2] .scr{font-family:'Courier Prime',monospace}
+/* B-S3 Gruvbox dark, i3 manners */
+[data-s=B-S3]{--bg:#282828;--fg:#ebdbb2;--dim:#a89984;--a:#fabd2f;--b:#fe8019;--g:#b8bb26;--y:#fabd2f;--r:#fe6a5a;--bd:#7c6f64;--sb:#3c3836;--ibg:#d79921;--ifg:#1d2021;--hbg:#3c3836;--hfg:#ebdbb2;font-family:'JetBrains Mono',monospace}
+[data-s=B-S3] .bar{background:#1d2021;color:#ebdbb2;gap:14px;padding:0}[data-s=B-S3] .bar span:last-child{padding-right:8px}
+[data-s=B-S3] .ws{padding:4px 9px;background:#3c3836;margin-right:-12px}[data-s=B-S3] .ws.on{background:#d79921;color:#1d2021}
+[data-s=B-S3] .bar .y{color:#fabd2f}[data-s=B-S3] .bar .g{color:#b8bb26}
+[data-s=B-S3] .win{border:2px solid #504945;padding:0 4px 4px}[data-s=B-S3] .win:focus-within{border-color:#d79921}
+[data-s=B-S3] .tb{height:21px;margin:0 -4px 4px;background:#504945;color:#ebdbb2}[data-s=B-S3] .win:focus-within .tb{background:#d79921;color:#1d2021}
+[data-s=B-S3] .tb i,[data-s=B-S3] .tb em{display:none}
+[data-s=B-S3] .scr{font-family:'JetBrains Mono',monospace}
+/* B-S4 CDE */
+[data-s=B-S4]{--bg:#d7d9e4;--fg:#111122;--dim:#44475a;--a:#7a1f4a;--b:#1d4a7a;--g:#1d5c3a;--y:#6e4a00;--r:#9c1c1c;--bd:#6b7190;--sb:#b9bdd2;--ibg:#2f4a78;--ifg:#ffffff;--hbg:#aeb2c9;--hfg:#111122;font-family:'Cousine',monospace}
+[data-s=B-S4] .bar{justify-content:center;color:#111122}
+[data-s=B-S4] .front{display:flex;gap:4px;align-items:stretch;background:#aeb2c3;padding:5px 8px;border:3px solid;border-color:#e4e6ee #53576b #53576b #e4e6ee}
+[data-s=B-S4] .fp{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;font-size:11px}
+[data-s=B-S4] .fp i{width:30px;height:26px;border:2px solid;border-color:#53576b #e4e6ee #e4e6ee #53576b}
+[data-s=B-S4] .wsg{display:grid;grid-template-columns:62px 62px;gap:3px}
+[data-s=B-S4] .wsg b{font-weight:400;text-align:center;padding:3px;background:#c3c6d6;border:2px solid;border-color:#e4e6ee #53576b #53576b #e4e6ee}
+[data-s=B-S4] .wsg b.on{background:#7a9ac0;border-color:#53576b #e4e6ee #e4e6ee #53576b}
+[data-s=B-S4] .win{background:var(--bg);border:6px solid;border-color:#d98aae #6e2a4a #6e2a4a #d98aae;box-shadow:4px 4px 12px #0006}
+[data-s=B-S4] .tb{background:#b24d7a;color:#fff;border-bottom:3px solid #6e2a4a;text-align:center;font-weight:700;padding:0 3px;height:25px}
+[data-s=B-S4] .tb i,[data-s=B-S4] .tb em{width:18px;height:18px;border:2px solid;border-color:#e9b6cc #6e2a4a #6e2a4a #e9b6cc}
+[data-s=B-S4] .tb i{background:linear-gradient(#fff,#fff) center/10px 3px no-repeat}[data-s=B-S4] .tb em{background:linear-gradient(#fff,#fff) center/6px 6px no-repeat}
+[data-s=B-S4] .scr{font-family:'Cousine',monospace;border:2px solid;border-color:#53576b #fff #fff #53576b}
+@media(max-width:999px){[data-s=B-S4] .front{flex-wrap:wrap;justify-content:center}[data-s=B-S4] .fp{width:44px}[data-s=B-S4] .bar .sp{display:none}}
+/* B-S5 Bauhaus */
+[data-s=B-S5]{--bg:#fbf6e9;--fg:#161616;--dim:#54504a;--a:#b42a20;--b:#1f4e9c;--g:#1f6036;--y:#755600;--r:#b42a20;--bd:#161616;--sb:#f2dd9a;--ibg:#161616;--ifg:#fbf6e9;--hbg:#e8b023;--hfg:#161616;font-family:'Space Mono',monospace}
+[data-s=B-S5] .bar{background:#161616;color:#fbf6e9;gap:14px;font-weight:700;text-align:center}
+[data-s=B-S5] .bar i{width:26px;height:26px;flex:none}[data-s=B-S5] .bc{border-radius:13px;background:#d63d32}[data-s=B-S5] .bq{background:#3470c4}[data-s=B-S5] .bt{background:#e8b023;clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-s=B-S5] .v{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:4px}
+[data-s=B-S5] .win{border:4px solid #161616;box-shadow:10px 10px 0 #161616;padding:0 6px 6px}
+[data-s=B-S5] .tb{height:34px;margin:0 -6px 6px;background:#d63d32;border-bottom:4px solid #161616;color:#fff;font-weight:700;font-size:16px;padding:0 10px;text-shadow:0 1px 1px #000}
+[data-s=B-S5] .win+.win .tb{background:#1f4e9c}
+[data-s=B-S5] .tb i{width:16px;height:16px;border-radius:8px;background:#fbf6e9}[data-s=B-S5] .tb em{width:16px;height:16px;background:#e8b023}
+[data-s=B-S5] .scr{font-family:'Space Mono',monospace}
+/* B-S6 Tokyo Night */
+[data-s=B-S6]{--bg:#1a1b26;--fg:#c0caf5;--dim:#8d95bd;--a:#7aa2f7;--b:#bb9af7;--g:#9ece6a;--y:#e0af68;--r:#f7768e;--bd:#414868;--sb:#283457;--ibg:#7aa2f7;--ifg:#16161e;--hbg:#24283b;--hfg:#c0caf5;font-family:'Fira Code',monospace}
+[data-s=B-S6] .bar{color:#c0caf5}[data-s=B-S6] .m{background:#1a1b26;border-radius:8px;padding:5px 12px}[data-s=B-S6] .m b{color:#7aa2f7}[data-s=B-S6] .bar .g{color:#9ece6a}[data-s=B-S6] .bar .b{color:#bb9af7}
+[data-s=B-S6] .win{border-radius:12px;padding:10px 6px 8px;background:#1a1b26ee;border:2px solid #414868;box-shadow:0 14px 34px #0008;cursor:move}[data-s=B-S6] .win:focus-within{border-color:#7aa2f7}
+[data-s=B-S6] .tb{display:none}
+[data-s=B-S6] .scr{font-family:'Fira Code',monospace}
+/* B-S7 Rose Pine Dawn */
+[data-s=B-S7]{--bg:#faf4ed;--fg:#4a4568;--dim:#6b6688;--a:#286983;--b:#76598f;--g:#286983;--y:#8a5700;--r:#9d3f58;--bd:#b8a7c9;--sb:#efe3dc;--ibg:#575279;--ifg:#faf4ed;--hbg:#f2e9e1;--hfg:#4a4568;font-family:'DM Mono',monospace}
+[data-s=B-S7] .bar{color:#4a4568}[data-s=B-S7] .pill{display:flex;gap:10px;background:#fffaf3;border-radius:20px;padding:7px 20px;box-shadow:0 4px 14px #56526e55}[data-s=B-S7] .pill b{color:#8a5700}
+[data-s=B-S7] .win{border-radius:18px;padding:0 10px 10px;box-shadow:0 18px 40px #57527944;border:1px solid #f4d8d2}
+[data-s=B-S7] .tb{height:32px;color:#6b6688;text-align:center}
+[data-s=B-S7] .tb i{width:12px;height:12px;border-radius:6px;background:#d7827e;box-shadow:18px 0 #ea9d34,36px 0 #56949f}[data-s=B-S7] .tb em{width:48px}
+[data-s=B-S7] .scr{font-family:'DM Mono',monospace}
+/* B-S8 e-ink */
+[data-s=B-S8]{--bg:#ecece6;--fg:#111110;--dim:#48483f;--a:#000;--b:#111110;--g:#111110;--y:#111110;--r:#000;--bd:#55554c;--sb:#d2d2c9;--ibg:#111110;--ifg:#ecece6;--hbg:#d2d2c9;--hfg:#111110;font-family:'Anonymous Pro',monospace}
+[data-s=B-S8] .bar{background:#ecece6;color:#111;border-bottom:2px solid #111;font-size:13px;gap:16px}
+[data-s=B-S8] .win{border:1.5px solid #111;padding:0 6px 6px}[data-s=B-S8] .win:focus-within{box-shadow:0 0 0 4px #111!important}
+[data-s=B-S8] .tb{height:24px;margin:0 -6px 6px;border-bottom:1.5px solid #111;color:#111;text-align:center;font-weight:700;background:repeating-linear-gradient(#111 0 1px,transparent 1px 4px) 0 6px/100% 13px no-repeat}
+[data-s=B-S8] .tb span{flex:0 0 auto;margin:0 auto;background:#ecece6;padding:0 14px}[data-s=B-S8] .tb i{background:#ecece6;border:1.5px solid #111;width:12px;height:12px}[data-s=B-S8] .tb em{display:none}
+[data-s=B-S8] .scr{font-family:'Anonymous Pro',monospace}
+/* B-S9 niri */
+[data-s=B-S9]{--bg:#16151f;--fg:#dedbeb;--dim:#9a96b5;--a:#7fc8ff;--b:#f2a6c8;--g:#8fe0b0;--y:#f0c674;--r:#ff8a93;--bd:#46445e;--sb:#2a2940;--ibg:#7fc8ff;--ifg:#10101a;--hbg:#24233a;--hfg:#dedbeb;font-family:'Azeret Mono',monospace}
+[data-s=B-S9] .bar{background:#10101a;color:#dedbeb}[data-s=B-S9] .col{width:14px;height:30px;flex:none;border:1px solid #9a96b5;border-radius:3px}[data-s=B-S9] .col.on{background:#7fc8ff;border-color:#7fc8ff}[data-s=B-S9] .col.sm{height:16px}
+[data-s=B-S9] .v{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:2px}
+[data-s=B-S9] .win{border:4px solid #46445e;border-radius:12px;padding:8px 4px;cursor:move}[data-s=B-S9] .win:focus-within{border-color:#7fc8ff;box-shadow:none!important}
+[data-s=B-S9] .tb{display:none}
+[data-s=B-S9] .scr{font-family:'Azeret Mono',monospace}
+/* B-S10 teletext */
+[data-s=B-S10]{--bg:#000;--fg:#fff;--dim:#a8d8d8;--a:#ff0;--b:#0ff;--g:#3f3;--y:#ff0;--r:#ff7a7a;--bd:#0ff;--sb:#00a;--ibg:#ff0;--ifg:#000;--hbg:#0000c8;--hfg:#ff0;--title:#0ff;font-family:'VT323',monospace}
+[data-s=B-S10] .bar{background:#000;color:#fff;font:20px 'VT323',monospace;gap:14px}
+[data-s=B-S10] .c1{color:#000;background:#0ff;padding:0 8px}[data-s=B-S10] .c2{color:#ff0}[data-s=B-S10] .c3{color:#3f3}[data-s=B-S10] .c4{color:#000;background:#ff0;padding:0 8px}
+[data-s=B-S10] .win{padding:4px;cursor:move}[data-s=B-S10] .tb{display:none}
+[data-s=B-S10] .scr{font-family:'VT323',monospace}
+/* B-S11 Game Boy */
+[data-s=B-S11]{--bg:#9bbc0f;--fg:#0f380f;--dim:#1f4a1c;--a:#0f380f;--b:#0f380f;--g:#0f380f;--y:#1f4a1c;--r:#0f380f;--bd:#306230;--sb:#8bac0f;--ibg:#0f380f;--ifg:#9bbc0f;--hbg:#8bac0f;--hfg:#0f380f;font-family:'Kode Mono',monospace}
+[data-s=B-S11] .bar{background:#0f380f;color:#9bbc0f;font-size:13px;gap:16px}
+[data-s=B-S11] .win{border:8px solid #4a4a58;border-radius:8px 8px 34px 8px;box-shadow:0 0 0 3px #0f380f,8px 10px 0 3px #30623088;padding:0 4px 8px}
+[data-s=B-S11] .tb{background:#4a4a58;color:#e6e6ee;margin:0 -4px 6px;height:24px;letter-spacing:3px;text-transform:uppercase}
+[data-s=B-S11] .tb i{width:8px;height:8px;border-radius:4px;background:#e0485c}[data-s=B-S11] .tb em{display:none}
+[data-s=B-S11] .scr{font-family:'Kode Mono',monospace}
+/* B-S12 FVWM */
+[data-s=B-S12]{--bg:#fbf8ec;--fg:#15171c;--dim:#50525a;--a:#1f3f8f;--b:#7a2f7a;--g:#1c6030;--y:#7a5200;--r:#a02020;--bd:#56667a;--sb:#dfe3ee;--ibg:#1f3f8f;--ifg:#fff;--hbg:#d5d9e4;--hfg:#15171c;font-family:'Source Code Pro',monospace}
+[data-s=B-S12] .bar{background:#aab4c4;color:#10121a;border-top:3px solid #dce2ec;padding-right:4px}
+[data-s=B-S12] .btns,[data-s=B-S12] .clock{border:3px solid;border-color:#dce2ec #56667a #56667a #dce2ec;padding:4px 14px;text-align:center;line-height:1.35}
+[data-s=B-S12] .pager{display:grid;grid-template-columns:repeat(4,44px);grid-auto-rows:27px;gap:1px;background:#10121a;padding:1px}
+[data-s=B-S12] .pager i{background:#8793a8;position:relative}[data-s=B-S12] .pager i.on{background:#c8d0e0}
+[data-s=B-S12] .pager b{position:absolute;left:4px;top:4px;width:22px;height:17px;background:#fbf8ec;border:1px solid #10121a}[data-s=B-S12] .pager b+b{left:18px;top:8px}
+[data-s=B-S12] .win{border:5px solid;border-color:#a9bdd8 #34465f #34465f #a9bdd8;box-shadow:2px 2px 0 #000}
+[data-s=B-S12] .tb{background:#6b85ad;color:#000;padding:0;gap:0;height:24px;text-align:center;border-bottom:3px solid #34465f;font-weight:700}
+[data-s=B-S12] .tb i,[data-s=B-S12] .tb em{width:24px;height:21px;border:2px solid;border-color:#c8d8f0 #34465f #34465f #c8d8f0;background:linear-gradient(#000,#000) center/8px 2px no-repeat}
+[data-s=B-S12] .tb em{background-size:8px 8px}
+[data-s=B-S12] .scr{font-family:'Source Code Pro',monospace}
+/* B-S13 split-flap */
+[data-s=B-S13]{--bg:#141412;--fg:#f4f0e4;--dim:#a5a197;--a:#ffc928;--b:#8fd0ff;--g:#8fe39a;--y:#ffc928;--r:#ff8a6a;--bd:#5d5b53;--sb:#35342f;--ibg:#ffc928;--ifg:#141412;--hbg:#2b2a26;--hfg:#f4f0e4;font-family:'B612 Mono',monospace}
+[data-s=B-S13] .bar{background:#0c0c0b;color:#ffc928;font-weight:700;letter-spacing:3px}
+[data-s=B-S13] .flaps{display:flex;gap:2px;letter-spacing:0}[data-s=B-S13] .flaps b{width:22px;height:30px;display:grid;place-items:center;font-size:17px;color:#f4f0e4;background:linear-gradient(#34342e 0 48%,#000 48% 52%,#2a2a25 52%);border-radius:3px}
+[data-s=B-S13] .win{border:1px solid #000;border-radius:4px;padding:6px 8px 8px;box-shadow:0 0 0 5px #55534b,0 16px 30px #000a}
+[data-s=B-S13] .tb{height:26px;color:#ffc928;letter-spacing:6px;text-transform:uppercase;font-weight:700}
+[data-s=B-S13] .tb i,[data-s=B-S13] .tb em{width:8px;height:8px;border-radius:4px;background:#a5a197}
+[data-s=B-S13] .scr{font-family:'B612 Mono',monospace}
+/* B-S14 Ayu light */
+[data-s=B-S14]{--bg:#fcfcfc;--fg:#4a4f55;--dim:#656b73;--a:#a84f00;--b:#1f6891;--g:#47720a;--y:#8a5a00;--r:#c23840;--bd:#c3c8ce;--sb:#f3ecdf;--ibg:#a84f00;--ifg:#fff;--hbg:#eef0f2;--hfg:#4a4f55;font-family:'IBM Plex Mono',monospace}
+[data-s=B-S14] .bar{background:#fcfcfc;color:#4a4f55;font:13px 'IBM Plex Mono',monospace;gap:14px;border-bottom:1px solid #c3c8ce}
+[data-s=B-S14] .sign{background:#ffc02e;color:#14181c;padding:3px 10px;font-weight:600}
+[data-s=B-S14] .win{border-radius:4px;border-top:6px solid #ffc02e;padding:0 8px 8px;box-shadow:0 6px 24px #1c2b3a33}
+[data-s=B-S14] .tb{height:30px;color:#4a4f55;font-weight:600}[data-s=B-S14] .tb i{width:auto;height:auto;font:600 11px 'IBM Plex Mono',monospace;background:#14181c;color:#ffc02e;padding:2px 6px}[data-s=B-S14] .tb i::before{content:'A1'}[data-s=B-S14] .win+.win .tb i::before{content:'A2'}[data-s=B-S14] .tb em{display:none}
+[data-s=B-S14] .scr{font-family:'IBM Plex Mono',monospace}
+/* B-S15 Window Maker */
+[data-s=B-S15]{--bg:#d9d6cc;--fg:#121214;--dim:#46464a;--a:#113a78;--b:#6b1f63;--g:#14542a;--y:#6a4400;--r:#94201a;--bd:#5d5d66;--sb:#c2bfb4;--ibg:#121214;--ifg:#f4f2ea;--hbg:#b9b6ab;--hfg:#121214;font-family:'Ubuntu Mono',monospace}
+[data-s=B-S15] .bar{gap:0;padding:0;justify-content:flex-start}
+[data-s=B-S15] .tile{width:66px;height:66px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#c9c9d2,#77777f);border:2px solid;border-color:#eee #222 #222 #eee;color:#000;font-size:11px}[data-s=B-S15] .tile b{font-size:19px;line-height:1.4}
+[data-s=B-S15] .win{border:1px solid #000;box-shadow:3px 3px 8px #0007;padding:0 3px 9px}
+[data-s=B-S15] .win::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,transparent 28px,#000 28px 29px,transparent 29px calc(100% - 29px),#000 calc(100% - 29px) calc(100% - 28px),transparent 0),#9a9aa2;border-top:1px solid #000}
+[data-s=B-S15] .tb{margin:0 -3px 3px;height:23px;background:#000;color:#fff;text-align:center;font-weight:700;padding:0 4px;font-size:13px}
+[data-s=B-S15] .tb i,[data-s=B-S15] .tb em{width:15px;height:15px;background:#aeaeb6;border:2px solid;border-color:#eee #444 #444 #eee}
+[data-s=B-S15] .scr{font-family:'Ubuntu Mono',monospace}
+</style>
+</head>
+<body>
+<header>
+<h1>five rices, ten terminals</h1>
+<p>Five of Harry's projects, each as a small Linux desktop with two terminal programs that really work. Click one and type, or tap the key hints. <b>?</b> opens help inside it, <b>Esc</b> leaves.</p>
+<div class="tools"><button type="button" id="motion" aria-pressed="true">Motion: on</button><button type="button" id="copy">Copy my picks</button><span>picked: <b id="count">0</b></span><span id="copynote" role="status"></span></div>
+<textarea id="out" hidden readonly aria-label="Your picks"></textarea>
+</header>
+<main></main>
+<footer>Sample data is invented. Nothing here talks to a server.</footer>
+<script>
+/* text-screen engine: a cols x rows buffer of [char, class], one element per row */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const narrow=s=>String(s).replace(/[^\x20-\x7e\u00a1-\u024f\u2018-\u2022\u2026]/g,'');
+const cut=(s,n)=>n<1?'':s.length>n?s.slice(0,n-1)+'…':s;
+const pad=(s,n,r)=>{s=cut(String(s),n);return r?s.padStart(n):s.padEnd(n)};
+
+/* box and block characters are painted with CSS backgrounds, so no font can bend them */
+const GS=document.head.appendChild(document.createElement('style'));
+const seen={};
+const BOX={'─':'0011','│':'1100','┌':'0101','┐':'0110','└':'1001','┘':'1010','├':'1101','┤':'1110','┬':'0111','┴':'1011','┼':'1111',
+'━':'0022','┃':'2200','┏':'0202','┓':'0220','┗':'2002','┛':'2020','┣':'2202','┫':'2220','┳':'0222','┻':'2022','╋':'2222'};
+/* double lines as strokes: h|v, offset from centre, from, to (e = cell edge) */
+const DBL={'═':'h-ee h+ee','║':'v-ee v+ee','╔':'h--e v--e h++e v++e','╗':'h-e+ v+-e h+e- v-+e','╚':'v-e+ h+-e v+e- h-+e','╝':'v+e+ h+e+ v-e- h-e-','╠':'v-ee v+e- v++e h-+e h++e','╣':'v+ee v-e- v-+e h-e- h+e-'};
+const g=(x,y,w,h)=>`linear-gradient(currentColor,currentColor) ${x} ${y}/${w} ${h} no-repeat`;
+function glyph(c){
+  if(c in seen) return seen[c];
+  const n=c.codePointAt(0), k='g'+n.toString(16), X='var(--mx)', Y='var(--my)', sub=(a,b)=>`calc(${a} - ${b}px)`, add=(a,b)=>`calc(${a} + ${b}px)`;
+  let css='';
+  if(BOX[c]){const [u,d,l,r]=[...BOX[c]].map(Number), L=[], t=Math.max(u,d,l,r)==2?3:1, o=t>1?1:0;
+    const x=sub(X,o), y=sub(Y,o);
+    if(u)L.push(g(x,'0',t+'px',add(y,t))); if(d)L.push(g(x,y,t+'px','calc(100% - var(--my) + 1px)'));
+    if(l)L.push(g('0',y,add(x,t),t+'px')); if(r)L.push(g(x,y,'calc(100% - var(--mx) + 1px)',t+'px'));
+    css=`background:${L}`;
+  } else if(DBL[c]){
+    css='background:'+DBL[c].split(' ').map(([d,o,a,z])=>{const M=d=='h'?X:Y, C=d=='h'?Y:X, at=v=>v=='-'?sub(M,2):add(M,2);
+      const from=a=='e'?'0px':at(a), len=`calc(${z=='e'?'100%':add(at(z),1)} - ${from})`, pos=o=='-'?sub(C,2):add(C,2);
+      return d=='h'?g(from,pos,len,'1px'):g(pos,from,'1px',len)});
+  } else if('╭╮╯╰'.includes(c)){
+    const i='╭╮╯╰'.indexOf(c), right=i==0||i==3, down=i<2;
+    css=`}.${k}::after{content:'';position:absolute;box-sizing:border-box;${right?'left:var(--mx);right:0':'left:0;width:calc(var(--mx) + 1px)'};${down?'top:var(--my);bottom:0':'top:0;height:calc(var(--my) + 1px)'};border:0 solid currentColor;border-${down?'top':'bottom'}-width:1px;border-${right?'left':'right'}-width:1px;border-${down?'top':'bottom'}-${right?'left':'right'}-radius:calc(var(--mx) + 1px)`;
+  } else if(n>=0x2581&&n<=0x2588) css=`background:${g('0','100%','100%',(n-0x2580)*12.5+'%')}`;
+  else if(n>=0x2589&&n<=0x258f) css=`background:${g('0','0',(0x2590-n)*12.5+'%','100%')}`;
+  else if(c=='▀') css=`background:${g('0','0','100%','50%')}`;
+  else if(c=='▐') css=`background:${g('100%','0','50%','100%')}`;
+  else if('░▒▓'.includes(c)) css=`background:repeating-conic-gradient(currentColor 0 ${[16,50,75]['░▒▓'.indexOf(c)]}%,transparent 0 100%) 0 0/3px 3px`;
+  else if(n>=0x2800&&n<=0x28ff){const L=[],b=n-0x2800,pos=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];
+    pos.forEach(([x,y],i)=>{if(b>>i&1)L.push(`radial-gradient(circle at ${x*44+28}% ${y*22+17}%,currentColor 1.3px,transparent 1.9px)`)});
+    css=`background:${L.join()||'none'}`;
+  } else return seen[c]='';
+  GS.sheet.insertRule(`.${k}{${css.split('}.')[0]}}`,GS.sheet.cssRules.length);
+  if(css.includes('}.')) GS.sheet.insertRule('.'+css.split('}.')[1]+'}',GS.sheet.cssRules.length);
+  return seen[c]=k;
+}
+
+const BORDERS={single:'┌┐└┘─│├┤',round:'╭╮╰╯─│├┤',heavy:'┏┓┗┛━┃┣┫',double:'╔╗╚╝═║╠╣',ascii:'++++-|++'};
+const BIG={0:'███|█ █|█ █|█ █|███',1:'██ | █ | █ | █ |███',2:'███|  █|███|█  |███',3:'███|  █|███|  █|███',4:'█ █|█ █|███|  █|  █',5:'███|█  |███|  █|███',6:'███|█  |███|█ █|███',7:'███|  █|  █|  █|  █',8:'███|█ █|███|█ █|███',9:'███|█ █|███|  █|███',':':' |█| |█| ','/':'  █|  █| █ |█  |█  ',' ':'  |  |  |  |  '};
+
+class Screen{
+  constructor(w,h,look){this.w=w;this.h=h;this.look=look;this.z=[];this.c=Array.from({length:h},()=>Array.from({length:w},()=>[' ','']))}
+  set(x,y,ch,cl){if(x>=0&&y>=0&&x<this.w&&y<this.h)this.c[y][x]=[ch,cl||'']}
+  put(x,y,s,cl,max){s=String(s);if(max!=null)s=cut(s,max);[...s].forEach((ch,i)=>this.set(x+i,y,ch,cl));return x+s.length}
+  fill(x,y,w,h,ch=' ',cl=''){for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.set(x+i,y+j,ch,cl)}
+  zone(x,y,w,h,fn){this.z.push([x,y,w,h,fn])}
+  hit(x,y){for(let i=this.z.length-1;i>=0;i--){const [a,b,w,h,f]=this.z[i];if(x>=a&&x<a+w&&y>=b&&y<b+h)return f}}
+  box(x,y,w,h,title='',focus,cl){
+    const B=BORDERS[this.look.border], c=cl||(focus?'a':'bd'), t=cut(title,w-6);
+    if(!B){ /* borderless: filled title rows */
+      this.fill(x,y,w,1,' ',focus?'i':'h'); this.put(x+1,y,(focus?'● ':'')+t,focus?'i':'h',w-2);
+    } else {
+      this.fill(x+1,y,w-2,1,B[4],c); this.fill(x+1,y+h-1,w-2,1,B[4],c);
+      this.fill(x,y+1,1,h-2,B[5],c); this.fill(x+w-1,y+1,1,h-2,B[5],c);
+      this.set(x,y,B[0],c);this.set(x+w-1,y,B[1],c);this.set(x,y+h-1,B[2],c);this.set(x+w-1,y+h-1,B[3],c);
+      if(t)this.put(x+2,y,' '+t+' ',focus?'i':'t');
+    }
+    return {x:x+2,y:y+1,w:w-4,h:h-2};
+  }
+  rule(x,y,w,cl='bd'){const B=BORDERS[this.look.border];if(!B){this.fill(x+1,y,w-2,1,'─',cl);return}
+    this.fill(x+1,y,w-2,1,this.look.border=='double'?'═':B[4],cl);this.set(x,y,B[6],cl);this.set(x+w-1,y,B[7],cl)}
+  gauge(x,y,w,f,cl='a'){f=Math.max(0,Math.min(1,f||0));const k=this.look.graph, n=Math.round(f*w);
+    const [on,off]={block:['█','░'],braille:['⣿','⣀'],dots:['•','·'],hash:['#','-'],shade:['▓','░']}[k];
+    for(let i=0;i<w;i++)this.set(x+i,y,i<n?on:off,i<n?cl:'d')}
+  spark(x,y,w,data,max,cl='a'){const k=this.look.graph, at=i=>Math.max(0,Math.min(1,(data[data.length-i]||0)/max));
+    for(let i=0;i<w;i++){const j=w-i;let ch;
+      if(k=='braille'){const L=[0,64,68,70,71],R=[0,128,160,176,184];ch=String.fromCharCode(0x2800+L[Math.max(1,Math.round(at(j*2)*4))]+R[Math.max(1,Math.round(at(j*2-1)*4))])}
+      else {const set={block:'▁▂▃▄▅▆▇█',dots:'..··••●●',hash:'_.-:=+*#',shade:' ░░▒▒▓▓█'}[k];ch=set[Math.round(at(j)*(set.length-1))]}
+      this.set(x+i,y,ch,cl)}}
+  sel(x,y,w,on,focus){ /* returns [textX, textClass] for a list row */
+    const m=this.look.sel;
+    if(m=='rev'){if(on)this.fill(x,y,w,1,' ',focus?'i':'s');return [x+1,on?(focus?'i':'s'):'']}
+    if(on){if(m=='▌')this.fill(x,y,w,1,' ','s');this.set(x,y,m,m=='▌'?(focus?'sa':'s'):(focus?'a':'d'));return [x+2,m=='▌'?'s':(focus?'a':'')]}
+    return [x+2,''];
+  }
+  list(x,y,w,h,items,at,focus,pick){
+    const top=Math.max(0,Math.min(at-(h>>1),items.length-h));
+    items.slice(top,top+h).forEach((it,i)=>{const n=top+i,[tx,cl]=this.sel(x,y+i,w,n==at,focus);
+      const [text,c2,right]=[].concat(it);
+      this.put(tx,y+i,text,cl||c2,x+w-tx-(right?right.length+1:0));
+      if(right)this.put(x+w-right.length,y+i,right,cl||c2);
+      if(pick)this.zone(x,y+i,w,1,()=>pick(n))});
+    if(top)this.set(x+w,y,'▲','a');if(top+h<items.length)this.set(x+w,y+h-1,'▼','a')
+  }
+  wrap(x,y,w,text,cl,max=99){const words=String(text).split(' ');let line='',n=0;
+    const out=[];for(let s of words){while(s.length>w){if(line){out.push(line);line=''}out.push(s.slice(0,w));s=s.slice(w)}
+      if(line&&line.length+1+s.length>w){out.push(line);line=s}else line=line?line+' '+s:s}
+    if(line)out.push(line);
+    if(out.length>max){out.length=max;out[max-1]=cut(out[max-1]+' …',w)}
+    out.forEach((l,i)=>this.put(x,y+i,l,cl));return out.length}
+  big(x,y,str,cl,z=1){for(const ch of str){const r=(BIG[ch]||BIG[' ']).split('|');r.forEach((l,j)=>[...l].forEach((p,i)=>{if(p!=' ')this.fill(x+i*z,y+j,z,1,p,cl)}));x+=r[0].length*z+1}return x}
+  /* one row of cells -> html; same-style ASCII runs share a span */
+  row(y,cw){let h='',run='',cl=null,n=0;
+    const flush=()=>{if(n)h+=`<span class="${cl}" style="width:${n*cw}px">${esc(run)}</span>`;run='';n=0};
+    for(const [ch,c] of this.c[y]){
+      if(ch.charCodeAt(0)<127){if(c!==cl){flush();cl=c}run+=ch;n++}
+      else{flush();cl=null;const k=glyph(ch);h+=k?`<b class="${c} ${k}"></b>`:`<b class="${c}">${esc(ch)}</b>`}
+    }
+    flush();return h}
+}
+/* shared page code: terminals, keys, hit zones, styles, dragging, picks, motion */
+let MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INST=[], DESKS=[], mctx=document.createElement('canvas').getContext('2d');
+const phone=()=>innerWidth<1000;
+
+function hintLines(list,w){const L=[[]];let x=1;
+  for(const [k,label,show] of list){const len=(show||k).length+1+label.length;
+    if(x+len>w-1&&L[L.length-1].length){L.push([]);x=1}L[L.length-1].push([x,k,show||k,label]);x+=len+(phone()?3:2)}
+  return L}
+function measure(t){
+  const el=t.el, st=getComputedStyle(el), W=el.clientWidth;
+  const k=t.look.scale||1;let fs=phone()?12:W>=800?14:W>=540?13:12, adv, cw;
+  for(;;){mctx.font=`${Math.round(fs*k)}px ${st.fontFamily}`;adv=mctx.measureText('0'.repeat(100)).width/100;cw=Math.max(5,Math.round(adv));
+    if(Math.floor(W/cw)>=(phone()?44:60)||fs<=(phone()?12:11))break;fs--}
+  fs=Math.round(fs*k);if(phone()&&cw*44>W)cw=Math.floor(W/44);t.cw=cw;t.ch=Math.round(fs*(k>1?1.1:1.3));t.cols=Math.max(44,Math.min(104,Math.floor(W/cw)));
+  Object.assign(el.style,{fontSize:fs+'px'});
+  const v={'--cw':cw+'px','--ch':t.ch+'px','--mx':Math.floor(cw/2)+'px','--my':Math.floor(t.ch/2)+'px','--ls':(cw-adv)+'px'};
+  for(const k in v)el.style.setProperty(k,v[k]);
+  t.cache=[];t.grid.textContent='';
+}
+function render(t){
+  if(!t.cw)return;
+  const d=t.def,s=t.s,w=t.cols, tall=phone()?34:t.ch;
+  const hints=s.input?[['Enter','ok','↵'],['Escape','cancel','esc']]:s.help?[['?','close'],['Escape','close','esc']]:[...d.hints(s),...(d.panels>1?[['Tab','panel','tab']]:[]),['?','help'],['Escape','leave','esc']];
+  const H=hintLines(hints,w);
+  let h=phone()?d.mrows||28:Math.floor((t.el.clientHeight-H.length*tall)/t.ch)-1;
+  h=Math.max(16,h);
+  const tmp0=new Screen(w,9,t.look), sl=s.input?1:Math.min(3,tmp0.wrap(0,0,w-2,s.msg||d.idle,''))||1;
+  if(!phone())h-=sl-1;
+  const S=new Screen(w,h+sl+H.length,t.look);
+  S.foc=s.p||0;
+  d.draw(S,s,w,h);
+  if(s.help){S.z=[];const bw=Math.min(w-4,60), x=(w-bw)>>1;
+    const lines=[];const tmp=new Screen(bw,99,t.look);let n=0;for(const p of d.help)n+=tmp.wrap(0,n,bw-4,p)+1;
+    const bh=Math.min(h,n+2), y=Math.max(0,(h-bh)>>1);
+    S.fill(x,y,bw,bh);S.box(x,y,bw,bh,d.name+' · help',true);
+    if(!BORDERS[t.look.border]){S.fill(x,y+1,1,bh-1,' ','h');S.fill(x+bw-1,y+1,1,bh-1,' ','h');S.fill(x,y+bh-1,bw,1,' ','h')}
+    let yy=y+1;for(const p of d.help){if(yy>=y+bh-1)break;yy+=S.wrap(x+2,yy,bw-4,p,'',y+bh-1-yy)+1}
+    S.zone(0,0,w,h,()=>press(t,'?'))}
+  S.fill(0,h,w,sl,' ','h');
+  if(s.input){const i=s.input, room=w-i.label.length-6;S.put(1,h,i.label+': '+i.value.slice(-room)+'█','h')}
+  else S.wrap(1,h,w-2,s.msg||d.idle,'h',sl);
+  H.forEach((line,j)=>{const y=h+sl+j;for(const [x,k,show,label] of line){S.put(x,y,show,'k');S.put(x+show.length+1,y,label,'d');
+    S.zone(x-1,y,show.length+label.length+3,1,()=>press(t,k))}});
+  t.S=S;
+  const rows=S.h, g=t.grid;
+  while(g.children.length>rows){g.lastChild.remove();t.cache.pop()}
+  while(g.children.length<rows){g.appendChild(document.createElement('div')).className='L'}
+  g.style.width=w*t.cw+'px';
+  for(let y=0;y<rows;y++){const cls=y>=h+sl&&phone()?'L tall':'L', html=S.row(y,t.cw), el=g.children[y];
+    if(el.className!=cls)el.className=cls;
+    if(t.cache[y]!==html){el.innerHTML=html;t.cache[y]=html}}
+}
+function say(t,msg){t.live.textContent='';t.live.textContent=msg}
+function press(t,k){
+  const d=t.def,s=t.s;
+  if(s.input){const i=s.input;
+    if(k=='Escape'){s.input=null;t.kbd.blur();t.el.focus();s.msg='Cancelled.'}
+    else if(k=='Enter'){s.input=null;s.msg=i.done(i.value.trim())||s.msg;t.el.focus()}
+    else if(k=='Backspace')i.value=i.value.slice(0,-1);
+    else if(k.length==1)i.value=(i.value+narrow(k)).slice(0,i.max||60);
+    else return false;
+  } else {
+    if(k.length==1)k=k.toLowerCase();
+    k={h:'ArrowLeft',j:'ArrowDown',k:'ArrowUp',l:'ArrowRight'}[k]||k;
+    if(k=='?'){s.help=!s.help;s.msg=s.help?'Help open.':'Help closed.'}
+    else if(k=='Escape'){if(s.help){s.help=false;s.msg='Help closed.'}else{say(t,'Left '+d.name+'.');t.leave.focus();return true}}
+    else if(s.help)return false;
+    else if(k=='Tab'&&d.panels>1){s.p=((s.p||0)+1)%d.panels;s.msg='Panel: '+d.names[s.p]}
+    else{const m=d.key(s,k);if(m===false)return false;if(m)s.msg=m}
+  }
+  if(s.input&&phone()){t.kbd.value='';t.kbd.focus({preventScroll:true})}
+  render(t);say(t,s.input?s.input.label+' '+s.input.value:s.msg);
+  return true;
+}
+function mount(def,win){
+  const el=$('.scr',win), t={def,win,el,grid:$('.grid',win),kbd:$('.kbd',win),live:$('.sr',win),cache:[],s:Object.assign({p:0,msg:'',help:false,input:null},def.init())};
+  const onkey=e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.key=='Tab'&&e.shiftKey&&!t.s.input&&def.panels>1){t.s.p=(t.s.p+def.panels-2)%def.panels}
+    if(press(t,e.key)){e.preventDefault();e.stopPropagation()}};
+  el.addEventListener('keydown',onkey);
+  t.kbd.addEventListener('input',e=>{if(t.s.input){t.s.input.value=narrow(t.kbd.value).slice(0,t.s.input.max||60);render(t)}});
+  t.grid.addEventListener('click',e=>{const row=e.target.closest('.L');if(!row||!t.S)return;
+    const y=[...t.grid.children].indexOf(row), x=Math.floor((e.clientX-t.grid.getBoundingClientRect().left)/t.cw), f=t.S.hit(x,y);
+    if(!t.s.input)el.focus({preventScroll:true});
+    if(f){const m=f(x,y);if(typeof m=='string'&&m){t.s.msg=m}render(t);say(t,t.s.msg)}});
+  INST.push(t);return t;
+}
+
+/* desktops */
+const picks=new Set();
+try{for(const i of JSON.parse(localStorage.getItem('tui-b.picks'))||[])picks.add(i)}catch(e){}
+const NAMES={};
+function savePicks(){try{localStorage.setItem('tui-b.picks',JSON.stringify([...picks]))}catch(e){}
+  $$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',picks.has(b.dataset.pick)));
+  $('#count').textContent=picks.size}
+function place(D){
+  const st=D.style, desk=D.desk, bar=st.bar, work=D.work;
+  Object.assign(work.style,{top:bar.pos=='top'?bar.size+'px':'0',bottom:bar.pos=='bottom'?bar.size+'px':'0',left:bar.pos=='left'?bar.size+'px':'0',right:bar.pos=='right'?bar.size+'px':'0'});
+  D.wins.forEach((w,i)=>{const [x,y,ww,hh]=st.rects[i];
+    w.style.cssText=phone()?'':`left:${x}%;top:${y}%;width:${ww}%;height:${hh}%;z-index:${st.z?st.z[i]:1}`});
+  D.z=3;
+}
+function setStyle(D,n){
+  const st=D.styles[n];D.style=st;D.n=n;
+  D.desk.dataset.s=st.id;D.desk.dataset.bar=st.bar.pos;
+  $('.wall',D.desk).innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${st.wall()}</svg>`;
+  const b=$('.bar',D.desk);b.innerHTML=st.bar.html(D);b.style.setProperty('--size',st.bar.size+'px');
+  D.why.textContent=st.id+' '+st.name+': '+st.why;
+  D.btns.forEach((x,i)=>x.setAttribute('aria-pressed',i==n));
+  place(D);
+  const go=()=>{for(const t of D.tuis){t.look=st.look;measure(t);render(t)}};
+  go();document.fonts.load(`14px ${st.font}`).then(go,()=>{});
+}
+function drag(D,win,e){
+  if(phone()||e.button||e.target.closest('.grid,button,input'))return;
+  const work=D.desk.getBoundingClientRect(), r=win.getBoundingClientRect(), o=D.work.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top;
+  const move=ev=>{win.style.left=Math.max(work.left,Math.min(work.right-r.width,ev.clientX-dx))-o.left+'px';
+    win.style.top=Math.max(work.top,Math.min(work.bottom-r.height,ev.clientY-dy))-o.top+'px'};
+  const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);e.preventDefault();
+}
+const btn=(txt,attr)=>`<button type="button" ${attr}>${txt}</button>`;
+function build(){
+  const main=$('main');
+  for(const P of PROJECTS){
+    const sec=main.appendChild(document.createElement('section'));sec.id=P.key;
+    sec.innerHTML=`<div class="ph"><h2>${P.name}</h2><p>${P.desc} <a href="${P.repo}" rel="noopener">repo</a></p></div>
+    <div class="ctl"><span role="group" aria-label="Style for ${P.name}">${P.styles.map(s=>btn(s.id+' '+s.name,'class="sb"')).join('')}</span>${btn('Tidy','class="tidy"')}</div><p class="why"></p>
+    <div class="desk"><div class="wall" aria-hidden="true"></div><div class="bar" aria-hidden="true"></div><div class="work">${P.tuis.map(d=>`<div class="win" data-id="${d.id}"><div class="tb"><i></i><span>${d.name}</span><em></em></div><div class="scr" tabindex="0" role="application" aria-label="${d.id} ${d.name}: ${d.about}. Press question mark for help, Escape to leave."><div class="grid" aria-hidden="true"></div></div><input class="kbd" aria-label="Type for ${d.name}" autocomplete="off"><div class="sr" aria-live="polite"></div></div>`).join('')}</div></div>
+    <div class="picks"><span>Pick:</span>${P.tuis.map(d=>btn(d.id+' '+d.name,`data-pick="${d.id}"`)).join('')}<i></i>${P.styles.map(s=>btn(s.id+' '+s.name,`data-pick="${s.id}"`)).join('')}</div>`;
+    const D={p:P,styles:P.styles,desk:$('.desk',sec),work:$('.work',sec),wins:$$('.win',sec),why:$('.why',sec),btns:$$('.sb',sec),z:3,on:false};
+    D.tuis=P.tuis.map((d,i)=>{NAMES[d.id]=d.name;const t=mount(d,D.wins[i]);t.D=D;t.leave=$(`[data-pick="${d.id}"]`,sec);
+      const kk=t.kbd;kk.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key=='Escape'){e.preventDefault();press(t,e.key)}});return t});
+    P.styles.forEach(s=>NAMES[s.id]=s.name+' ('+P.name+')');
+    D.btns.forEach((b,i)=>b.onclick=()=>setStyle(D,i));
+    $('.tidy',sec).onclick=()=>{place(D);D.tuis.forEach(t=>{measure(t);render(t)})};
+    D.wins.forEach(w=>{w.addEventListener('pointerdown',e=>{w.style.zIndex=++D.z;drag(D,w,e)},true);w.addEventListener('focusin',()=>{if(+w.style.zIndex!=D.z)w.style.zIndex=++D.z})});
+    DESKS.push(D);setStyle(D,0);
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const i=b.dataset.pick;picks.has(i)?picks.delete(i):picks.add(i);savePicks()});
+  $('#copy').onclick=()=>{const ids=Object.keys(NAMES).filter(i=>picks.has(i));
+    const text=ids.length?ids.map(i=>i+'  '+NAMES[i]).join('\n'):'No picks yet.', out=$('#out'), note=$('#copynote');
+    out.value=text;out.hidden=false;
+    const fail=()=>{note.textContent='Clipboard blocked. Select the text below and copy it.';out.focus();out.select()};
+    try{navigator.clipboard.writeText(text).then(()=>note.textContent='Copied '+ids.length+' pick(s).',fail)}catch(e){fail()}};
+  const m=$('#motion'), setM=()=>{m.setAttribute('aria-pressed',MOTION);m.textContent='Motion: '+(MOTION?'on':'off');document.body.classList.toggle('still',!MOTION)};
+  m.onclick=()=>{MOTION=!MOTION;setM();if(!MOTION)INST.forEach(t=>{if(t.def.settle){t.def.settle(t.s);render(t)}})};setM();
+  savePicks();
+  const io=new IntersectionObserver(es=>{for(const e of es){const D=DESKS.find(d=>d.desk==e.target);D.on=e.isIntersecting;D.desk.classList.toggle('off',!D.on)}});
+  DESKS.forEach(D=>io.observe(D.desk));
+  let n=0;setInterval(()=>{if(!MOTION||document.hidden)return;n++;for(const t of INST)if(t.D.on&&t.def.tick&&t.def.tick(t.s,n))render(t)},200);
+  let wait,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>{if(innerWidth==lastW&&phone())return;lastW=innerWidth;DESKS.forEach(D=>{place(D);D.tuis.forEach(t=>{measure(t);render(t)})})},120)});
+  document.fonts.addEventListener('loadingdone',()=>INST.forEach(t=>{measure(t);render(t)}));
+}
+/* ---- terra@home ---- */
+const TAGS=[['setup_vhdx','mount LABEL=lab_data'],['install_samba','samba + smbclient'],['setup_samba','share [DevOpsShare]'],['install_tailscale','curl install.sh'],['setup_tailscale','up + serve 8121'],['install','Docker engine'],['setup_swarm','docker swarm, secrets'],['setup_infra','stack infra-stack'],['setup_mov','stack media_pipeline'],['setup_nxc','stack nextcloud']];
+const B1={id:'B1',name:'groundctl',about:'control room for the home server VM',panels:3,names:['manage.ps1','ansible tags','prod-sim-01'],idle:'prod-sim-01 is not built yet. Press 2 or 3.',mrows:38,
+  init:()=>({act:2,at:0,pick:{},vm:false,done:{},mem:'3G',nxc:0,vhdx:true,log:['harry> ./manage.ps1','--- Project Control Center ---']}),
+  log(s,...l){s.log.push(...l);s.log=s.log.slice(-40)},
+  act(s,n){s.act=n;s.p=0;const L=(...a)=>B1.log(s,...a);
+    if(n==0){s.vm=false;s.done={};s.nxc=0;L('[!] Purging Multipass instances...','multipass delete prod-sim-01; multipass purge');return 'Purged. The VHDX disk (lab_data) is a file, so it stays.'}
+    if(n==1){s.vm=true;s.done={install:1};s.nxc=0;L('terraform destroy -auto-approve','terraform apply -auto-approve','cloud-init: docker-ce installed');return 'Recreated: 2 cpus, 3G, 15G, network DevOps-Internal.'}
+    if(n==2){const had=s.vm;if(!had){s.vm=true;s.done={install:1};s.nxc=0}L('terraform apply -auto-approve',had?'No changes.':'multipass_instance.prod-sim: created');return had?(s.mem!='3G'?'No changes: ignore_changes covers cpus, memory, cloud_init.':'No changes. Infrastructure matches main.tf.'):'Applied: prod-sim-01 is up.'}
+    L('multipass list',s.vm?'prod-sim-01  Running':'No instances found.');return s.vm?'Status: prod-sim-01 Running.':'Status: no instances.'},
+  run(s){const want=TAGS.map(t=>t[0]).filter(t=>s.pick[t]);if(!want.length)return 'No tags ticked. Space ticks a tag.';
+    B1.log(s,'ansible-playbook … --tags '+want.join(','));
+    if(!s.vm){B1.log(s,'fatal: [prod-sim-01]: UNREACHABLE!');return 'Unreachable: build the VM first (2 or 3).'}
+    let ok=0,ch=0;const need={setup_samba:'install_samba',setup_tailscale:'install_tailscale',setup_swarm:'install',setup_infra:'setup_swarm',setup_mov:'setup_swarm',setup_nxc:'setup_swarm'};
+    for(const t of want){
+      if(need[t]&&!s.done[need[t]]){B1.log(s,`failed: ${t} needs ${need[t]} first`);return `Failed at ${t}: run ${need[t]} first.`}
+      if(t=='setup_nxc'&&!s.done[t]&&!s.nxc++){B1.log(s,'FAILED - RETRYING: Wait for services (30 retries)');return 'nextcloud not 1/1 yet. The TO-DO says it: run twice.'}
+      if(s.done[t])ok++;else{ch++;s.done[t]=1}B1.log(s,(s.done[t]?'ok: ':'changed: ')+t)}
+    B1.log(s,`PLAY RECAP  ok=${ok+ch} changed=${ch} failed=0`);return `Play done: changed=${ch}, already ok=${ok}.`},
+  key(s,k){const n='1234'.indexOf(k);if(n>=0)return B1.act(s,n);
+    if(k=='a')return B1.run(s);
+    if(k=='m'){s.mem=s.mem=='3G'?'6G':'3G';return `main.tf now says memory = "${s.mem}". Try 3 (refresh).`}
+    if(k=='ArrowUp'||k=='ArrowDown'){const d=k=='ArrowUp'?-1:1;if(s.p==1)s.at=(s.at+d+TAGS.length)%TAGS.length;else if(s.p==0)s.act=(s.act+d+4)%4;else return false;return s.p==1?TAGS[s.at][0]+': '+TAGS[s.at][1]:['1 Purge','2 Recreate','3 Refresh','4 Status'][s.act]}
+    if(k==' '||k=='Enter'){if(s.p==0)return B1.act(s,s.act);if(s.p==2)return B1.run(s);const t=TAGS[s.at][0];s.pick[t]=!s.pick[t];return (s.pick[t]?'Ticked ':'Unticked ')+t}
+    return false},
+  hints:()=>[['1','purge'],['2','recreate'],['3','refresh'],['4','status'],[' ','tick','space'],['a','run play'],['m','edit memory']],
+  help:['The real loop: Terraform (through Multipass on Hyper-V) makes the VM prod-sim-01, then Ansible tags set it up.','1-4 are the menu in manage.ps1. Space ticks a tag, a runs the ticked tags. Some tags need others first.','Arrows or j/k move. Tab changes panel. m edits memory in main.tf.'],
+  draw(S,s,w,h){const two=w>=64, lw=two?Math.max(30,Math.floor(w*.42)):w, P=s.p;
+    let r=S.box(0,0,lw,6,'manage.ps1',P==0);
+    S.list(r.x-1,r.y,r.w+2,4,['1) Purge','2) Recreate','3) Refresh','4) Status'],s.act,P==0,n=>{s.msg=B1.act(s,n)});
+    const th=two?Math.min(TAGS.length+2,h-6):Math.min(12,h-16);
+    r=S.box(0,6,lw,th,'ansible tags',P==1);
+    S.list(r.x-1,r.y,r.w+2,th-2,TAGS.map(([t,d])=>[(s.pick[t]?'[x] ':'[ ] ')+t,'',s.done[t]?'ok':'']),s.at,P==1,n=>{s.p=1;s.at=n;const t=TAGS[n][0];s.pick[t]=!s.pick[t];return t+': '+TAGS[n][1]});
+    if(two&&h-6-th>=3){r=S.box(0,6+th,lw,h-6-th,'main.tf');
+      let n=S.wrap(r.x,r.y,r.w,'# '+TAGS[s.at][0]+': '+TAGS[s.at][1],'b',2);
+      for(const [t,c] of [['resource',''],[' "multipass_instance"',''],[' "prod-sim" {',''],['  name   = "prod-sim-01"',''],['  cpus   = 2',''],['  memory = "'+s.mem+'"',s.mem=='3G'?'':'y'],['  disk   = "15G"',''],['  # DevOps-Internal net','d'],['  ignore_changes = [',''],['   cpus, memory,',''],['   cloud_init]',''],['}','']]){if(n>=r.h)break;S.put(r.x,r.y+n++,t,c,r.w)}}
+    const x=two?lw:0,y=two?0:6+th,cw=two?w-lw:w, vh=two?12:h-y;
+    r=S.box(x,y,cw,vh,'prod-sim-01',P==2);S.zone(x,y,cw,vh,()=>{s.p=2});
+    S.put(r.x,r.y,s.vm?'● Running  Ubuntu 24.04':'○ not created',s.vm?'g':'r',r.w);
+    const gw=Math.max(8,r.w-14), up=Object.keys(s.done).length;
+    [['cpus 2',.5],['mem  3G',s.vm?.3+up*.05:0],['disk 15G',s.vm?.2+up*.04:0]].forEach(([l,f],i)=>{if(r.y+1+i>=y+vh-1)return;S.put(r.x,r.y+1+i,l,'d');S.gauge(r.x+10,r.y+1+i,gw,s.vm?f:0,i==1?'b':'a')});
+    const sv=[['portainer',':9443','setup_infra'],['dozzle',':8888','setup_infra'],['homepage',':3000','setup_infra'],['nextcloud','1/1','setup_nxc'],['media_pipeline','','setup_mov']];
+    if(two){sv.slice(0,r.h-5).forEach(([n,p,t],i)=>{S.put(r.x,r.y+5+i,(s.done[t]?'● ':'○ ')+n,s.done[t]?'g':'d');S.put(r.x+r.w-p.length,r.y+5+i,p,'d')});
+      if(h-vh>=4){r=S.box(x,vh,cw,h-vh,'log');s.log.slice(-r.h).forEach((l,i)=>S.put(r.x,r.y+i,l,/fail|FAIL|fatal/.test(l)?'r':/changed|created/.test(l)?'y':'d',r.w))}}
+    else if(r.h>4)S.put(r.x,r.y+4,'up: '+(sv.filter(v=>s.done[v[2]]).map(v=>v[0]).join(', ')||'no stacks yet'),'g',r.w)}};
+
+const PLANTS=[['portainer','(o)','setup_infra'],['dozzle','{~}','setup_infra'],['homepage','[^]','setup_infra'],['nextcloud','(@)','setup_nxc'],['samba','<*>','setup_samba'],['tailscale','>@<','setup_tailscale']];
+const B2={id:'B2',name:'terrarium',about:'grow the service garden with an idempotent watering can',idle:'Plant a declaration, then water it. Six blooms win.',mrows:24,
+  init:()=>({at:2,plot:PLANTS.map((p,i)=>({dec:i<3,g:[3,2,0][i]||0,weed:false})),day:1,sway:0,won:false}),
+  water(s){let ch=0;s.plot.forEach(p=>{if(p.weed){p.weed=false;ch++}else if(p.dec&&p.g==0){p.g=1;ch++}});
+    return ch?`apply: ${ch} to change. Weeds (drift) are pulled.`:'Nothing to change: the garden matches what you declared.'},
+  key(s,k){const p=s.plot[s.at], n=PLANTS[s.at][0];
+    if(k=='ArrowLeft'||k=='ArrowRight'){s.at=(s.at+(k=='ArrowLeft'?5:1))%6;return PLANTS[s.at][0]}
+    if(k=='Enter'){p.dec=!p.dec;if(!p.dec){p.g=0;return 'Removed '+n+' from the code.'}return 'Declared '+n+'. Now water it (w).'}
+    if(k=='w')return B2.water(s);
+    if(k=='n'){s.day++;s.plot.forEach((q,i)=>{if(q.g>0&&q.g<3&&!q.weed)q.g++;if(q.dec&&(s.day+i*2)%5==0&&q.g>0)q.weed=true});
+      if(!s.won&&s.plot.every(q=>q.g==3)){s.won=true;return 'All six in bloom. Terra brings life!'}return 'Day '+s.day+'. '+(s.plot.some(q=>q.weed)?'Someone changed things by hand: weeds.':'A quiet day.')}
+    if(k=='p'){s.plot.forEach((q,i)=>{q.g=0;q.weed=false;if(i<3||i==5)q.dec=true});return 'Purged the VM. Code and the lab_data disk remain: water again.'}
+    return false},
+  hints:()=>[['Enter','declare','↵'],['w','water'],['n','next day'],['p','purge VM']],
+  help:['A garden version of Terraform and Ansible. Enter writes a service into the code (or removes it).','w waters: it only changes what differs from the code, so watering twice does nothing.','n passes a day, so plants grow. Weeds are hand edits; watering removes them. p purges the VM.'],
+  tick(s,n){if(n%4)return false;s.sway^=1;return true},
+  draw(S,s,w,h){S.box(0,0,w,h,'terrarium · day '+s.day,true);
+    const sun=w-13;['  \\ | /','-- (  ) --','  / | \\'].forEach((l,i)=>S.put(sun,2+i,l,'y'));
+    S.put(3,2,'   __','b');S.put(3,3,'__|  |_ ○','b');S.put(3,4,"\\_____/ '.'.",'b');S.put(2,5,'earth-chan\'s watering can','d',w-18);
+    const n=w<72?3:6, pw=Math.floor((w-4)/n), rows=6/n, gh=rows==1?h-5:Math.floor((h-8)/2);
+    PLANTS.forEach(([name,head],i)=>{const q=s.plot[i], x=2+(i%n)*pw, base=rows==1?h-5:7+(Math.floor(i/n)+1)*gh-3, c=x+(pw>>1), sw=s.sway&&i%2?1:0, on=i==s.at;
+      const art=[['·'],['\\|/','|'],['\\|/',' |/','\\|',' |'],[head,'\\|/',' |/','\\|',' |']][q.g];
+      const tall=Math.max(0,Math.min(6,gh-9))*(q.g==3?2:q.g==2?1:0)>>1;for(let j=0;j<tall;j++)art.splice(1,0,['\\|',' |',' |/',' |'][j%4]);
+      if(q.g)art.forEach((a,j)=>S.put(c-1+(j==0?sw:0),base-art.length+j,a,j==0&&q.g==3?'b':'g'));
+      else if(q.dec)S.put(c,base-1,'·','y');
+      if(q.weed)S.put(c+2,base-1,'ψψ','r');
+      S.fill(x+1,base,pw-2,1,'▀',on?'a':'y');
+      S.put(x+1,base+1,pad(name,pw-2),on?'i':q.dec?'':'d');
+      S.put(x+1,base+2,pad(q.g==3?'bloom':q.g?'growing':q.dec?'declared':'empty',pw-2),q.g?'g':'d');
+      S.zone(x,base-6,pw,9,()=>{if(s.at==i)return B2.key(s,'Enter');s.at=i;return name})});
+    for(const [fx,fy] of [[.45,.16],[.62,.3],[.2,.42],[.8,.4]])if(rows==1&&h>20)S.put(Math.floor(w*fx),Math.floor(h*fy)+2,'~v~','d');
+    if(h>18&&rows==1){S.wrap(3,7,Math.min(50,w-6),'Declare services in the code, water them, and let the days pass.','d',2)}}};
+/* ---- styles for terra@home ---- */
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const Pt=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const pat=(id,w,h,body,t='')=>`<defs><pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse" ${t}>${body}</pattern></defs>${R(0,0,1600,1000,`url(#${id})`)}`;
+const S1={id:'B-S1',name:'Everforest light',why:'Soft forest greens on cream, for a project named after the planet that grows things.',font:"'Red Hat Mono'",
+  look:{border:'round',graph:'braille',sel:'▌'},rects:[[1.2,2,55,96],[57.4,2,41.4,96]],
+  bar:{pos:'top',size:42,html:()=>`<span class="pill">❶ ② ③</span><span class="pill">harry@terra</span><span class="sp"></span><span class="pill">load 0.21</span><span class="pill">mem 1.4G/3G</span><span class="pill">Thu 31 Dec 08:11</span>`},
+  wall:()=>R(0,0,1600,1000,'#efebd4')+C(1250,210,90,'#dfa000','opacity=".35"')+[['#d8dcb4',520,70],['#bfc996',660,90],['#a3b37a',800,110]].map(([c,y,a],k)=>Pt(`M0 ${y} Q400 ${y-a} 800 ${y} T1600 ${y-30} V1000 H0Z`,c)+many(26,i=>{const x=i*67+k*23,h=40+((i*37+k*11)%50),b=y+Math.sin(i+k)*20;return Pt(`M${x} ${b-h}l18 ${h}h-36z`,['#b4c08a','#93a86a','#708a52'][k])})).join('')};
+const S2={id:'B-S2',name:'Japanese woodblock',why:'Earth as a print: a mountain, a red sun and waves in indigo and vermilion.',font:"'Courier Prime'",
+  look:{border:'double',graph:'dots',sel:'●'},rects:[[.8,3,49.8,86],[51.4,11,47.8,86]],z:[1,2],
+  bar:{pos:'right',size:56,html:()=>`<span class="seal">地</span><span class="v">terra · 家</span><span class="sp"></span><span class="v">31 Dec</span><span class="seal sm">壱</span>`},
+  wall:()=>R(0,0,1600,1000,'#eadfc4')+C(1180,250,150,'#c8452c')+Pt('M150 800L640 230l60 40 50-30 520 560z','#2f4f6f')+Pt('M520 370l120-140 60 40 50-30 110 120-60-20-40 50-50-60-60 50-40-30z','#f4efe0')+
+    `<defs><pattern id="sg" width="120" height="60" patternUnits="userSpaceOnUse">${[[0,60],[120,60],[60,30],[0,0],[120,0]].map(([x,y])=>[58,44,30,16].map((r,i)=>C(x,y,r,i%2?'#e9e0c6':'#24476b')).join('')).join('')}</pattern></defs>`+R(0,780,1600,220,'url(#sg)')};
+const S3={id:'B-S3',name:'Gruvbox dark',why:'Warm soil, rust and straw: the classic homelab palette for a machine at home.',font:"'JetBrains Mono'",
+  look:{border:'single',graph:'block',sel:'rev'},rects:[[0,0,58,100],[58,0,42,100]],
+  bar:{pos:'bottom',size:26,html:()=>`<span class="ws on">1:infra</span><span class="ws">2:apps</span><span class="ws">3:logs</span><span class="sp"></span><span>harry</span><span>/srv/storage 41%</span><span class="y">samba: up</span><span class="g">tailnet: on</span><span>2026-12-31 08:11</span>`},
+  wall:()=>R(0,0,1600,1000,'#282828')+['#3c3836','#504945','#665c54','#7c6f64','#af3a03','#b57614'].map((c,i)=>Pt(`M0 ${430+i*95}C380 ${360+i*95} 760 ${520+i*90} 1600 ${400+i*100}V1000H0Z`,c)).join('')};
+const PA={key:'terra',name:'terra@home',desc:'A home server as code: Terraform builds a Multipass VM on Windows, Ansible sets it up.',repo:'https://github.com/FPTSTUDEN/Terra-at-Home',tuis:[B1,B2],styles:[S1,S2,S3]};
+/* ---- devops-capstone ---- */
+const METHODS=[['GET','/accounts'],['GET','/accounts/<id>'],['POST','/accounts'],['PUT','/accounts/<id>'],['DELETE','/accounts/<id>'],['GET','/health']];
+const BODIES=['complete','no email','no phone','bad date','no body'];
+const CTYPES=['application/json','text/plain'];
+const PEOPLE=[['Ada Sample','ada@example.com','1 Test Lane','555-0101'],['Bo Placeholder','bo@example.com','2 Mock Road','555-0102'],['Cy Fixture','cy@example.com','3 Stub Street','555-0103'],['Di Factory','di@example.com','4 Faker Way','555-0104'],['Ed Dummy','ed@example.com','5 Seed Court','555-0105'],['Fi Invented','fi@example.com','6 Demo Drive','']];
+const acct=(id,p,date)=>({id,name:p[0],email:p[1],address:p[2],phone_number:p[3]||null,date_joined:date});
+/* the service's own order of checks, from routes.py and models.py */
+function service(db,method,path,id,ctype,body,today){
+  const err=(code,error,message)=>({code,body:{status:code,error,message}});
+  const gone=()=>err(404,'Not Found',`404 Not Found: Account with id [${id}] could not be found.`);
+  const typed=()=>ctype=='application/json'?null:err(415,'Unsupported media type','415 Unsupported Media Type: Content-Type must be application/json');
+  const deser=a=>{ if(!body) return err(400,'Bad Request','Invalid Account: body of request contained bad or no data');
+    for(const k of ['name','email','address'])if(!(k in body))return err(400,'Bad Request','Invalid Account: missing '+k);
+    if(body.date_joined&&!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(body.date_joined))return err(500,'Internal Server Error','ValueError: Invalid isoformat string (not caught)');
+    Object.assign(a,{name:body.name,email:body.email,address:body.address,phone_number:body.phone_number??null,date_joined:body.date_joined||today});return null};
+  const found=db.rows.find(a=>a.id===id);
+  if(path=='/health')return {code:200,body:{status:'OK'}};
+  if(path=='/accounts'){
+    if(method=='GET')return {code:200,body:db.rows};
+    const a={id:0},e=typed()||deser(a);if(e)return e;a.id=db.next++;db.rows.push(a);return {code:201,body:a,location:'/accounts/'+a.id}}
+  if(method=='DELETE'){if(found)db.rows.splice(db.rows.indexOf(found),1);return {code:204,body:''}}
+  if(!found)return gone();
+  if(method=='PUT'){const e=typed()||deser(found);if(e)return e}
+  return {code:200,body:found}
+}
+const B3={id:'B3',name:'rosterd',about:'console for the account microservice',panels:2,names:['accounts table','request'],idle:'Pick a request, press Enter to send it.',mrows:36,
+  init:()=>({db:{rows:[acct(1,PEOPLE[0],'2026-03-02'),acct(2,PEOPLE[1],'2026-05-19'),acct(3,PEOPLE[2],'2026-09-30')],next:4},row:0,m:2,body:0,ct:0,miss:false,field:0,made:3,pods:[[1,2,1,3,2],[2,1,2,2,3],[1,1,3,2,2]],rr:0,resp:null}),
+  target(s){return s.miss?99:(s.db.rows[s.row]||{}).id??99},
+  send(s){const [method,path]=METHODS[s.m], p=PEOPLE[s.made%PEOPLE.length], v=BODIES[s.body], id=B3.target(s);
+    let body=v=='no body'?null:{name:p[0],email:p[1],address:p[2],phone_number:p[3]};
+    if(body&&v=='no email')delete body.email;if(body&&v=='no phone')delete body.phone_number;if(body&&v=='bad date')body.date_joined='31/12/2026';
+    const r=service(s.db,method,path,id,CTYPES[s.ct],body,'2026-12-31');
+    if(r.code==201)s.made++;
+    s.pods.forEach((q,i)=>{q.push(i==s.rr?3+(r.code>=400?1:0):.5);if(q.length>40)q.shift()});s.rr=(s.rr+1)%3;
+    s.row=Math.max(0,Math.min(s.row,s.db.rows.length-1));
+    r.line=method+' '+path.replace('<id>',id);s.resp=r;
+    return `${r.line} -> ${r.code}${r.body&&r.body.message?' '+r.body.message:''}`},
+  fields(s){return [['method',METHODS[s.m].join(' ')],['body',BODIES[s.body]],['type',CTYPES[s.ct]],['<id>',B3.target(s)+(s.miss?' (not there)':' (selected row)')]]},
+  turn(s,i,d){const c=(v,n)=>(v+d+n)%n;if(i==0)s.m=c(s.m,6);else if(i==1)s.body=c(s.body,BODIES.length);else if(i==2)s.ct=c(s.ct,2);else s.miss=!s.miss;return B3.fields(s)[i].join(': ')},
+  key(s,k){const n=s.db.rows.length;
+    if(k=='Enter'||k==' ')return B3.send(s);
+    if(k=='m')return B3.turn(s,0,1);if(k=='b')return B3.turn(s,1,1);if(k=='c')return B3.turn(s,2,1);if(k=='u')return B3.turn(s,3,1);
+    if(k=='ArrowUp'||k=='ArrowDown'){const d=k=='ArrowUp'?-1:1;
+      if(s.p==0){if(!n)return 'The table is empty.';s.row=(s.row+d+n)%n;return 'Row '+s.db.rows[s.row].id+': '+s.db.rows[s.row].name}
+      s.field=(s.field+d+4)%4;return B3.fields(s)[s.field].join(': ')}
+    if(k=='ArrowLeft'||k=='ArrowRight')return B3.turn(s,s.p==1?s.field:0,k=='ArrowLeft'?-1:1);
+    return false},
+  hints:()=>[['Enter','send','↵'],['m','method'],['b','body'],['c','type'],['u','unknown id']],
+  help:['A small REST client for the Account service: Flask, PostgreSQL, 3 replicas behind one ClusterIP service on port 8080.','Status codes follow routes.py: 201 on create, 415 for the wrong Content-Type, 400 for a missing name, email or address, 404 for an unknown id. DELETE always says 204.','Arrows or j/k move, h/l change a value, Tab switches between table and request.'],
+  draw(S,s,w,h){const wide=w>=72;
+    const cols=wide?[['id',4],['name',17],['email',0],['phone',10],['date_joined',11]]:[['id',4],['name',15],['email',0]];
+    const th=Math.max(7,Math.min(11,Math.floor(h*.34)));
+    let r=S.box(0,0,w,th,'GET /accounts · '+s.db.rows.length+' rows',s.p==0);
+    const flex=r.w-cols.reduce((a,c)=>a+c[1],0)-cols.length+1;cols.forEach(c=>{if(!c[1])c[1]=flex});
+    let x=r.x;for(const [n,cw] of cols){S.put(x,r.y,pad(n,cw),'t');x+=cw+1}
+    const vis=th-3, top=Math.max(0,s.row-vis+1);
+    s.db.rows.slice(top,top+vis).forEach((a,i)=>{const n=top+i,on=n==s.row,cl=on?(s.p==0?'i':'s'):'';
+      if(on)S.fill(r.x,r.y+1+i,r.w,1,' ',cl);let x=r.x;
+      for(const [k,cw] of cols){S.put(x,r.y+1+i,pad(a[k=='phone'?'phone_number':k]??'null',cw),cl);x+=cw+1}
+      S.zone(r.x,r.y+1+i,r.w,1,()=>{s.p=0;s.row=n;return 'Row '+a.id+': '+a.name})});
+    const lw=wide?Math.floor(w*.48):w, qh=8;
+    r=S.box(0,th,lw,qh,'request',s.p==1);
+    B3.fields(s).forEach(([k,v],i)=>{const [tx,cl]=S.sel(r.x-1,r.y+i,r.w+2,i==s.field,s.p==1);S.put(tx,r.y+i,pad(k,7)+'‹ '+v+' ›',cl,r.x+r.w-tx);
+      S.zone(0,r.y+i,lw,1,()=>{s.p=1;s.field=i;return B3.turn(s,i,1)})});
+    S.put(r.x,r.y+5,'[ Enter: send ]','a');S.zone(r.x,r.y+5,15,1,()=>B3.send(s));
+    const rx=wide?lw:0, ry=wide?th:th+qh, rw=w-rx, ph=h>=24?5:0, rh=wide?h-th-ph:h-ry-ph;
+    r=S.box(rx,ry,rw,rh,'response');const p=s.resp;
+    if(!p)S.put(r.x,r.y,'No request sent yet.','d',r.w);
+    else{S.put(r.x,r.y,' '+p.code+' ',p.code<300?'i':p.code<500?'y':'r');S.put(r.x+6,r.y,p.line,'t',r.w-6);
+      let y=r.y+1;if(p.location&&y<r.y+r.h)S.put(r.x,y++,'Location: '+p.location,'b',r.w);
+      const b=p.body;const lines=b===''?['(empty body)']:Array.isArray(b)?b.map(a=>`{"id": ${a.id}, "name": "${a.name}", …}`):Object.entries(b).map(([k,v])=>`"${k}": ${JSON.stringify(v)}`);
+      for(const l of lines){if(y>=r.y+r.h)break;y+=S.wrap(r.x,y,r.w,l,'',r.y+r.h-y)}}
+    if(ph){r=S.box(0,h-ph,w,ph,'deployment accounts · replicas: 3');const pw=Math.floor(r.w/3);
+      s.pods.forEach((q,i)=>{const x=r.x+i*pw;S.put(x,r.y,'pod '+(i+1),'d');S.put(x+6,r.y,'● ready','g');S.spark(x,r.y+1,pw-2,q,4);S.put(x,r.y+2,'8080/TCP','d')})}}};
+
+const SNOW=[['service/routes.py','    app.logger.info("Request to update an Account with id: %s", account_id)  # and a very long note about why','line is 131 characters','E501'],
+['tests/factories.py','    address = factory.Faker("address")  # long, but it just fits','line is 127 characters',''],
+['service/models.py','import os  # never used below','unused import','F401'],
+['service/__init__.py','import os  # never used below','unused import',''],
+['service/models.py','def deserialize(self, data):','complexity 6',''],
+['service/routes.py','def handle_everything(request):','complexity 12','C901'],
+['service/routes.py','    acount.create()','nothing is called "acount"','F821'],
+['service/__init__.py','from service import routes, models','import after other code',''],
+['service/config.py','import logging  # below DATABASE_URI','import after other code','E402'],
+['service/routes.py','    return (jsonify(account.serialize()), 200','a bracket never closes','E999'],
+['service/common/status.py','HTTP_201_CREATED = 201','line is 22 characters',''],
+['tests/test_routes.py','        self.assertEqual(resp.status_code, status.HTTP_201_CREATED)  # one over','line is 128 characters','E501']];
+const WHY={E501:'--max-line-length=127',F401:'unused import',C901:'--max-complexity=10',F821:'undefined name',E402:'import not at top',E999:'syntax error'};
+const B4={id:'B4',name:'flakefall',about:'judge falling code the way flake8 would',idle:'p lets it pass, f flags it. Three misses fail the step.',mrows:28,
+  init:()=>({i:0,score:0,lives:3,fall:99,best:0,last:'',over:false}),
+  card:s=>SNOW[(s.i*5)%SNOW.length],
+  judge(s,flag){if(s.over)return 'Step over. Press n to re-run.';
+    const [file,,note,code]=B4.card(s), right=flag==!!code;
+    s.last=code?`${code}: ${WHY[code]}`:/__init__/.test(file)&&/import/.test(note)?'ignored in */__init__.py':'clean: within the limits';
+    if(right){s.score++;s.best=Math.max(s.best,s.score)}else s.lives--;
+    s.i++;s.fall=MOTION?0:99;
+    if(s.lives<=0||s.i>=SNOW.length){s.over=true;return `${right?'Right':'Miss'} (${s.last}). lint ${s.lives>0?'passed':'failed'} with ${s.score}/${s.i}.`}
+    return `${right?'Right':'Miss'}: ${s.last}`},
+  key(s,k){if(k=='p'||k=='ArrowLeft')return B4.judge(s,false);if(k=='f'||k=='ArrowRight')return B4.judge(s,true);
+    if(k=='n'){Object.assign(s,B4.init(),{best:s.best});return 'New run. Workspace cleaned, repo cloned, lint next.'}
+    if(k=='ArrowDown'){s.fall=99;return 'Dropped.'}return false},
+  settle:s=>{s.fall=99},
+  tick(s){if(s.over||s.fall>=40)return false;s.fall++;return true},
+  hints:()=>[['p','pass','p ←'],['f','flag','f →'],['n','new run']],
+  help:['The pipeline is init, clone, lint. You are the lint step: decide what flake8 says about each falling line.','Limits from the pipeline: --max-line-length=127 and --max-complexity=10. setup.cfg ignores F401 and E402 in */__init__.py.','p or left arrow passes, f or right arrow flags, n starts again.'],
+  draw(S,s,w,h){
+    const stages=[['init','cleanup','done'],['clone','git-clone','done'],['lint','flake8',s.over?(s.lives>0?'passed':'FAILED'):'running']];
+    const bw=Math.floor((w-6)/3);
+    stages.forEach(([n,t,st],i)=>{const x=i*(bw+3);const r=S.box(x,0,bw,4,n,i==2);S.put(r.x,r.y,t,'d',r.w);S.put(r.x,r.y+1,st,st=='FAILED'?'r':st=='running'?'y':'g',r.w);if(i<2)S.put(x+bw,1,'─▶ ','a')});
+    const side=w>=78?20:0, fw=w-side, fh=h-4;
+    const f=S.box(0,4,fw,fh,'workspace: pipeline-workspace');
+    for(let i=0;i<fw*fh/38;i++){const x=(i*29+7)%f.w, y=(i*13+(s.fall<99?s.fall>>1:0)+i*i)%Math.max(1,f.h-2);S.put(f.x+x,f.y+y,i%3?'.':'*','d')}
+    const ground=f.y+f.h-1;S.fill(f.x,ground,f.w,1,'▒','bd');
+    if(s.over){const y=f.y+(f.h>>1)-2, t=s.lives>0?'PIPELINE GREEN':'PIPELINE RED';S.fill(f.x,y-1,f.w,6);
+      S.put(f.x+((f.w-t.length)>>1),y,t,s.lives>0?'g':'r');S.wrap(f.x+2,y+2,f.w-4,`Score ${s.score} of ${s.i}. Press n to run again.`,'')}
+    else{const [file,code,note]=B4.card(s), cw=Math.min(f.w-2,52), x=f.x+((f.w-cw)>>1);
+      const lines=[];const tmp=new Screen(cw-4,9,S.look);const n=tmp.wrap(0,0,cw-4,code.trim(),'',5);
+      const ch=n+4, maxY=ground-ch-1, y=Math.max(f.y,Math.min(maxY,f.y+Math.floor(s.fall/2)));
+      S.fill(x,y,cw,ch);S.box(x,y,cw,ch,file,true);S.wrap(x+2,y+1,cw-4,code.trim(),'',5);S.put(x+2,y+n+1,'# '+note,'b',cw-4);
+      if(y>f.y)S.put(x+(cw>>1),y-1,'*','a');
+      const by=ground-1;S.put(f.x+1,by,'[ p pass ]','g');S.zone(f.x,by,12,1,()=>B4.judge(s,false));
+      S.put(f.x+f.w-11,by,'[ f flag ]','r');S.zone(f.x+f.w-12,by,12,1,()=>B4.judge(s,true));
+      if(f.w>44&&s.last)S.put(f.x+13,by,cut(s.last,f.w-26),'d')}
+    const hearts='● '.repeat(Math.max(0,s.lives))+'○ '.repeat(3-Math.max(0,s.lives));
+    if(side){const r=S.box(fw,4,side,fh,'score');S.big(r.x+2,r.y+1,String(s.score).padStart(2,'0'),'a');
+      S.put(r.x,r.y+8,'lives '+hearts,'r');S.put(r.x,r.y+10,'card '+Math.min(s.i+1,SNOW.length)+'/'+SNOW.length,'d');S.put(r.x,r.y+11,'best '+s.best,'d');
+      S.put(r.x,r.y+13,'limits','t');S.put(r.x,r.y+14,'line    127','d');S.put(r.x,r.y+15,'complex  10','d')}
+    else S.put(2,h-1,` ${s.score} ok · ${hearts}`,'a')}};
+/* ---- styles for devops-capstone ---- */
+const cdeBtn=(t,c)=>`<span class="fp"><i style="background:${c}"></i>${t}</span>`;
+const S4={id:'B-S4',name:'CDE',why:'IBM helped build CDE, and this capstone comes from an IBM certificate.',font:"'Cousine'",
+  look:{border:'none',graph:'hash',sel:'>'},rects:[[.8,2,53.6,88],[55.2,9,44,88]],z:[2,1],
+  bar:{pos:'bottom',size:74,html:()=>`<span class="sp"></span><span class="front">${cdeBtn('08:11','#e8c070')}${cdeBtn('Dec 31','#d8d8e0')}<span class="wsg"><b class="on">One</b><b>Two</b><b>Three</b><b>Four</b></span>${cdeBtn('Files','#70a0c0')}${cdeBtn('Trash','#90b090')}</span><span class="sp"></span>`},
+  wall:()=>pat('cde',24,24,R(0,0,24,24,'#4f7f8f')+Pt('M0 24L12 12 24 24M0 0L12 12 24 0','none','stroke="#679aa8" stroke-width="3"')+R(10,10,4,4,'#355d6b'))};
+const S5={id:'B-S5',name:'Bauhaus',why:'Form follows function: one service, plain endpoints, containers stacked as blocks.',font:"'Space Mono'",
+  look:{border:'heavy',graph:'block',sel:'■'},rects:[[2,3,57,94],[60.5,18,38,79]],
+  bar:{pos:'left',size:58,html:()=>`<i class="bc"></i><i class="bq"></i><i class="bt"></i><span class="sp"></span><span class="v">ACCOUNT · SERVICE</span><span class="sp"></span><span>31<br>12</span>`},
+  wall:()=>R(0,0,1600,1000,'#efe6d2')+C(1340,90,260,'#c8372d')+R(-40,740,520,300,'#1f4e9c')+Pt('M760 1000L1010 620 1260 1000Z','#e8b023')+R(0,120,1600,14,'#161616')+R(1180,0,14,1000,'#161616')+Pt('M80 90a150 150 0 0 1 300 0z','#161616')};
+const S6={id:'B-S6',name:'Tokyo Night',why:'A night-shift dashboard palette, for a pipeline that runs while the city sleeps.',font:"'Fira Code'",
+  look:{border:'round',graph:'braille',sel:'▌'},rects:[[1.4,2.4,49,95.2],[51.6,2.4,47,95.2]],
+  bar:{pos:'top',size:40,html:()=>`<span class="m"><b>●</b> ○ ○ ○</span><span class="m">harry · cd-pipeline</span><span class="sp"></span><span class="m">08:11</span><span class="sp"></span><span class="m g">postgresql ready</span><span class="m b">accounts 3/3</span>`},
+  wall:()=>R(0,0,1600,1000,'#16161e')+C(1330,170,70,'#c0caf5')+C(1305,152,62,'#16161e')+many(60,i=>C((i*263)%1600,(i*97)%430,1.6,'#565f89'))+many(28,i=>{const x=i*58,h=160+((i*71)%330);return R(x,1000-h,52,h,i%2?'#1f2335':'#24283b')+many(14,j=>(i*3+j*7)%5<2?R(x+8+(j%2)*22,1012-h+Math.floor(j/2)*26,10,12,['#e0af68','#7aa2f7','#bb9af7'][(i+j)%3],'opacity=".75"'):'')})};
+const PB={key:'devops',name:'devops-capstone',desc:'A Flask and PostgreSQL account microservice, containerised and deployed to Kubernetes.',repo:'https://github.com/FPTSTUDEN/devops-capstone',tuis:[B3,B4],styles:[S4,S5,S6]};
+/* ---- az-opencode-serverless ---- */
+function sha256(str){const K=[],H=[],rr=(x,n)=>x>>>n|x<<32-n,fr=x=>(x-Math.floor(x))*4294967296|0;
+  for(let n=2;K.length<64;n++){let p=1;for(let d=2;d*d<=n;d++)if(n%d==0){p=0;break}if(p){if(H.length<8)H.push(fr(Math.sqrt(n)));K.push(fr(Math.cbrt(n)))}}
+  const b=[...new TextEncoder().encode(str)],bits=b.length*8;b.push(128);while(b.length%64!=56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(bits/2**(i*8))&255);
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<64;i++){if(i<16)w[i]=b[o+4*i]<<24|b[o+4*i+1]<<16|b[o+4*i+2]<<8|b[o+4*i+3];else{const a=w[i-15],c=w[i-2];w[i]=w[i-16]+(rr(a,7)^rr(a,18)^a>>>3)+w[i-7]+(rr(c,17)^rr(c,19)^c>>>10)|0}}
+    let [a,b2,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t=h+(rr(e,6)^rr(e,11)^rr(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(rr(a,2)^rr(a,13)^rr(a,22))+(a&b2^a&c^b2&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=b2;b2=a;a=t+u|0}
+    [a,b2,c,d,e,f,g,h].forEach((v,i)=>H[i]=H[i]+v|0)}
+  return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+const cfg=m=>sha256(`{"$schema":"https://opencode.ai/config.json","model":"${m}"}`);
+const SHORT=['gh auth','current.json','sha256 check','old opencode.db','from Blob','port 4096'];
+const STEPS=[['auth','gh auth setup-git'],['config','current.json -> versions/<sha>.json'],['verify','sha256 matches the version'],['legacy','migrate old opencode.db, if any'],['restore','import sessions from Blob'],['serve','opencode web --port 4096']];
+const B5={id:'B5',name:'coldstart',about:'watch the container app wake, save and sleep',panels:2,names:['sessions','log'],idle:'Scaled to zero. Press w to send a request.',mrows:34,
+  init:()=>({up:false,boot:-1,t:60,at:0,pub:'azure/gpt-5',run:'azure/gpt-5',log:['min_replicas = 0, max_replicas = 1'],
+    ses:[{id:'ses_demo_readme',n:12,blob:12},{id:'ses_demo_bugfix',n:31,blob:31},{id:'ses_demo_tests',n:7,blob:7}]}),
+  log(s,m){s.log.push(m);s.log=s.log.slice(-40)},
+  wake(s){if(s.up)return 'Already awake. The request goes straight to port 4096.';s.up=true;s.boot=MOTION?0:6;s.t=60;s.run=s.pub;
+    B5.log(s,'request on ingress: replica 0 -> 1');if(!MOTION)B5.log(s,`restored ${s.ses.length} session(s); loaded config ${cfg(s.run).slice(0,8)}`);return MOTION?'Waking: bootstrap runs before OpenCode starts.':'Awake: config and sessions restored.'},
+  backup(s,kind){let u=0,same=0;for(const q of s.ses){if(q.n>q.blob){q.blob=q.n;u++}else same++}
+    const m=`${kind} backup: ${s.ses.length} staged, ${u} uploaded, ${same} unchanged`;B5.log(s,m);return m},
+  step(s,sec){if(!s.up||s.boot<6)return '';s.t-=sec;if(s.t<=0){s.t=60;return B5.backup(s,'periodic')}return ''},
+  settle(s){if(s.up&&s.boot<6){s.boot=6;B5.log(s,'OpenCode is serving')}},
+  tick(s,n){if(!s.up)return false;if(s.boot<6){if(n%3)return false;s.boot++;B5.log(s,'boot: '+STEPS[s.boot-1][1]);if(s.boot==6)s.msg='Awake. OpenCode is serving.';return true}
+    if(n%5)return false;const m=B5.step(s,1);if(m)s.msg=m;return true},
+  key(s,k){const q=s.ses[s.at];
+    if(k=='w')return B5.wake(s);
+    if(k=='ArrowUp'||k=='ArrowDown'){s.at=(s.at+(k=='ArrowUp'?2:1))%3;return s.ses[s.at].id}
+    if(k=='p'){s.pub=s.pub=='azure/gpt-5'?'azure/gpt-61':'azure/gpt-5';B5.log(s,'published versions/'+cfg(s.pub).slice(0,12)+'….json');return 'Published. It loads at the next start, no image build.'}
+    if(!s.up)return ['Enter',' ','f','x','!'].includes(k)?'Nothing is running. Press w first.':false;
+    B5.settle(s);
+    if(k=='Enter'){q.n+=2;return `Chatted in ${q.id}: ${q.n-q.blob} message(s) not saved yet.`}
+    if(k==' '||k=='f')return B5.step(s,10)||`10 s pass. Next backup in ${s.t} s.`;
+    if(k=='x'){const m=B5.backup(s,'shutdown');s.up=false;s.boot=-1;return 'SIGTERM. '+m+'. Replica 1 -> 0.'}
+    if(k=='!'){let lost=0;for(const q of s.ses){lost+=q.n-q.blob;q.n=q.blob}s.up=false;s.boot=-1;B5.log(s,'replica stopped abruptly');return `Stopped abruptly: ${lost} message(s) since the last export are lost.`}
+    return false},
+  hints:s=>s.up?[['Enter','chat','↵'],['f','+10 s'],['x','scale down'],['!','crash'],['p','publish config']]:[['w','wake it'],['p','publish config']],
+  help:['OpenCode on Azure Container Apps, scaled 0 to 1. A start restores config and sessions from private Blob containers first.','While running, sessions are exported about once a minute. SIGTERM gets one last best-effort export. A sudden stop loses what came after the last one.','w wake, Enter chat, f or space 10 seconds, x scale down, ! crash, p publish a new opencode.json.'],
+  draw(S,s,w,h){const half=w>>1, booted=s.up&&s.boot>=6;
+    let r=S.box(0,0,half,8,'replicas');S.big(r.x+1,r.y+1,s.up?'1/1':'0/1',booted?'g':s.up?'y':'d',r.w>30?2:1);
+    if(r.w>30){S.put(r.x+23,r.y+1,booted?'serving':s.up?'booting':'asleep',booted?'g':s.up?'y':'d');S.put(r.x+23,r.y+3,'1 cpu','d');S.put(r.x+23,r.y+4,'2Gi','d')}
+    if(!s.up)S.zone(0,0,half,8,()=>B5.wake(s));
+    r=S.box(half,0,w-half,8,'next backup');S.big(r.x+1,r.y+1,booted?'0:'+String(s.t).padStart(2,'0'):'0:00',booted?'a':'d',r.w>28?2:1);S.gauge(r.x,r.y+5,r.w,booted?s.t/60:0);
+    const wide=w>=70, bh=wide?5:8;
+    r=S.box(0,8,w,bh,'cold start');
+    if(wide){const cw=Math.floor(r.w/6);STEPS.forEach(([n],i)=>{const done=s.boot>i, x=r.x+i*cw;S.put(x,r.y,done?'●':s.boot==i?'◐':'○',done?'g':s.boot==i?'y':'d');if(i<5)S.fill(x+1,r.y,cw-1,1,'─',done?'g':'bd');S.put(x,r.y+1,pad(n,cw-1),done?'':'d')});
+      S.put(r.x,r.y+2,s.boot>=0&&s.boot<6?STEPS[s.boot][1]:booted?'config '+cfg(s.run).slice(0,12)+' loaded':'w starts the chain','d',r.w)}
+    else STEPS.forEach(([n],i)=>{S.put(r.x,r.y+i,(s.boot>i?'● ':s.boot==i?'◐ ':'○ ')+n,s.boot>i?'g':'d');S.put(r.x+11,r.y+i,SHORT[i],'d')});
+    let y=8+bh;r=S.box(0,y,w,6,'sessions',s.p==0);
+    S.put(r.x+2,r.y,pad('id',r.w-22)+pad('msgs',6)+'blob','t');
+    s.ses.forEach((q,i)=>{const [tx,cl]=S.sel(r.x-1,r.y+1+i,r.w+2,i==s.at,s.p==0),gap=q.n-q.blob;
+      S.put(r.x+2,r.y+1+i,pad(q.id,r.w-22)+pad(q.n,6),cl);S.put(r.x+r.w-14,r.y+1+i,gap?`${q.blob} (+${gap} unsaved)`:'saved',gap?'y':'g');S.zone(0,r.y+1+i,w,1,()=>{s.p=0;s.at=i;return q.id})});
+    y+=6;if(h-y>=3){const two=w>=80&&s.pub!=s.run;r=S.box(0,y,w,h-y,s.pub!=s.run?'log · new config waits for a restart':'log',s.p==1);
+      s.log.slice(-r.h).forEach((l,i)=>S.put(r.x,r.y+i,l,/abrupt/.test(l)?'r':/backup/.test(l)?'g':'d',r.w))}}};
+
+/* ported from runtime/session-sync.mjs */
+function snapshotMetadata(se){const content=JSON.stringify(se);return {updatedat:String(se.info.time.updated),messagecount:String(se.messages.length),tailids:se.messages.map(m=>m.info.id).slice(-10).join(','),sha256:sha256(content)}}
+function disposition(current,incoming,session){
+  const cu=+current.updatedat,iu=+incoming.updatedat,cc=+current.messagecount,ic=+incoming.messagecount;
+  if(cu>iu||cc>ic)return ['stale','Blob is newer or has more messages'];
+  const ids=new Set(session.messages.map(m=>m.info.id));
+  if(current.tailids.split(',').some(i=>!ids.has(i)))return ['stale','a tail id in Blob is missing here'];
+  if(cu<iu||cc<ic)return ['upload','newer time or more messages'];
+  if(current.tailids!==incoming.tailids)return ['conflict','same time and count, other tail'];
+  return current.sha256===incoming.sha256?['unchanged','same sha256']:['conflict','same shape, different sha256']}
+const se=(t,ids,title='demo')=>({info:{id:'ses_demo',title,time:{updated:t}},messages:ids.split(' ').map(i=>({info:{id:'msg_'+i}}))});
+const CASES=[[se(1400,'a b c'),se(1460,'a b c d e')],[se(1520,'a b c d'),se(1400,'a b c')],[se(1400,'a b c'),se(1400,'a b c')],
+  [se(1400,'a b c'),se(1400,'a b c','edited')],[se(1400,'a b c d'),se(1480,'a b x d e')],[se(1400,'a b c'),se(1400,'a c b')],[se(1500,'a b'),se(1450,'a b c')],[se(1400,'a b c'),se(1455,'a b c')]];
+const VERDICTS=[['u','upload'],['s','stale'],['n','unchanged'],['c','conflict']];
+const B6={id:'B6',name:'snapjudge',about:'split diff game: which session snapshot wins',idle:'Staged export vs Blob: call it.',mrows:34,
+  init:()=>({i:0,pick:null,score:0,n:0,race:false,sel:0}),
+  data(s){const [a,b]=CASES[s.i%CASES.length];const A=snapshotMetadata(a),B=snapshotMetadata(b);return [A,B,disposition(A,B,b)]},
+  judge(s,v){if(s.pick)return B6.next(s);const [,,[out,why]]=B6.data(s);s.pick=v;s.n++;if(v==out)s.score++;
+    let m=`${v==out?'Right':'No, it is '+out}: ${why}.`;
+    if(out=='upload')m+=s.race?' ifMatch hit 412, retry 2 of 5.':' Uploaded with ifMatch.';return m},
+  next(s){s.i++;s.pick=null;return 'Case '+(s.i%CASES.length+1)+' of '+CASES.length},
+  key(s,k){const v=VERDICTS.find(v=>v[0]==k);if(v)return B6.judge(s,v[1]);
+    if(k=='ArrowRight'||k=='ArrowLeft'){s.sel=(s.sel+(k=='ArrowRight'?1:3))%4;return 'Verdict: '+VERDICTS[s.sel][1]+' (Enter)'}
+    if(k=='Enter')return s.pick?B6.next(s):B6.judge(s,VERDICTS[s.sel][1]);
+    if(k=='ArrowDown')return B6.next(s);
+    if(k=='w'){s.race=!s.race;return s.race?'Another writer is now racing you: ETags will catch it.':'You are the only writer again.'}
+    return false},
+  hints:()=>[...VERDICTS.map(v=>[v[0],v[1]]),['Enter','pick/next','↵'],['w','rival writer']],
+  help:['Each backup compares the staged export with the copy in Blob using updated time, message count, the last 10 message ids and a sha256.','u upload, s stale, n unchanged, c conflict. A backup never overwrites on conflict: the staged file stays on the share, and the next start prefers it.','Uploads carry an ETag condition and try at most 5 times. Arrows choose, Enter confirms or moves on.'],
+  draw(S,s,w,h){const [A,B,[out,why]]=B6.data(s), side=w>=64, pw=side?w>>1:w, ph=side?Math.min(13,h-7):Math.min(9,(h-5)>>1);
+    const ta=A.tailids.split(','),tb=B.tailids.split(',');
+    [['--- Blob (current)',A,ta,tb,'-','r'],['+++ staged export',B,tb,ta,'+','g']].forEach(([title,m,mine,other,mark,cl],n)=>{
+      const x=side?n*pw:0,y=side?0:n*ph, ww=side&&n?w-pw:pw, r=S.box(x,y,ww,ph,title,n==1), diff=k=>A[k]!=B[k];
+      const rows=[['updatedat',m.updatedat,diff('updatedat')],['messagecount',m.messagecount,diff('messagecount')],['sha256',m.sha256.slice(0,Math.max(6,Math.min(24,r.w-15))),diff('sha256')]];
+      rows.forEach(([k,v,d],i)=>{S.put(r.x,r.y+i,d?mark:' ',cl);S.put(r.x+2,r.y+i,pad(k,13),'d');S.put(r.x+15,r.y+i,v,d?cl:'',r.w-15)});
+      S.put(r.x,r.y+3,'  tailids','d');const room=r.h-4;
+      mine.slice(-room).forEach((id,i)=>{const at=i+mine.length-Math.min(room,mine.length), d=other[at]!=id;S.put(r.x,r.y+4+i,d?mark:' ',cl);S.put(r.x+4,r.y+4+i,id,d?cl:'')})});
+    let y=side?ph:2*ph;
+    const r=S.box(0,y,w,h-y,`case ${s.i%CASES.length+1}/${CASES.length} · score ${s.score}/${s.n}`);
+    let x=r.x,yb=r.y;VERDICTS.forEach(([k,n],i)=>{const t=` ${k} ${n} `;if(x+t.length>r.x+r.w){x=r.x;yb++}const cl=s.pick?(n==out?'i':n==s.pick?'r':'d'):i==s.sel?'i':'a';
+      S.put(x,yb,t,cl);S.zone(x,yb,t.length,1,()=>B6.judge(s,n));x+=t.length+1});
+    let yy=yb+1;
+    if(s.pick){if(yy<r.y+r.h)yy+=S.wrap(r.x,yy,r.w,`${s.pick==out?'✓':'✗'} ${out}: ${why}`,s.pick==out?'g':'r',r.y+r.h-yy);
+      if(yy<r.y+r.h){S.put(r.x,yy,'[ next case ]','a');S.zone(r.x,yy,13,1,()=>B6.next(s))}}
+    else if(yy<r.y+r.h)S.wrap(r.x,yy,r.w,'snapshotDisposition() is waiting.'+(s.race?' A rival writer is active.':''),'d',r.y+r.h-yy);
+    const top=r.y+5;if(r.y+r.h-top>=7){S.put(r.x,top,'the ladder, first match wins','t');
+      [['Blob newer or longer','stale','Blob is newer or has more messages'],['a Blob tail id is gone','stale','a tail id in Blob is missing here'],['newer or longer','upload','newer time or more messages'],['the tail differs','conflict','same time and count, other tail'],['same sha256','unchanged','same sha256'],['anything else','conflict','same shape, different sha256']].forEach(([q,a,key],i)=>{
+        const hit=s.pick&&why==key, line=`${i+1} ${pad(q,24)} ${a}`;S.put(r.x,top+1+i,hit?line.replace(/^./,'▸'):line,hit?'i':'d',r.w)})}}};
+/* ---- styles for az-opencode-serverless ---- */
+const S7={id:'B-S7',name:'Rose Pine Dawn',why:'Scale-to-zero means every visit is a wake-up, so here it is at dawn.',font:"'DM Mono'",
+  look:{border:'round',graph:'dots',sel:'▸'},rects:[[1.2,3,48.8,86],[51,10,47.8,87]],z:[2,1],
+  bar:{pos:'bottom',size:48,html:()=>`<span class="sp"></span><span class="pill"><b>☼</b><span>opencode</span><span>·</span><span>0 → 1</span><span>·</span><span>Thu 08:11</span></span><span class="sp"></span>`},
+  wall:()=>`<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfdad9"/><stop offset=".55" stop-color="#f2e9e1"/><stop offset=".8" stop-color="#f3cfc4"/></linearGradient></defs>`+R(0,0,1600,1000,'url(#dawn)')+C(800,800,170,'#ea9d34')+C(800,800,240,'#ea9d34','opacity=".25"')+Pt('M0 800Q260 700 520 790T1100 780T1600 740V1000H0Z','#b4a5c4')+Pt('M0 880Q400 790 820 880T1600 860V1000H0Z','#907aa9')+Pt('M0 950Q500 880 1000 950T1600 930V1000H0Z','#56526e')};
+const S8={id:'B-S8',name:'e-ink',why:'Paper that uses power only when something changes, like an app that sleeps at zero.',font:"'Anonymous Pro'",
+  look:{border:'ascii',graph:'hash',sel:'>'},rects:[[1,2,48.5,96],[50.5,2,48.5,96]],
+  bar:{pos:'top',size:30,html:()=>`<span>[1] 2 3 4</span><span class="sp"></span><span>az-opencode-serverless</span><span class="sp"></span><span>refresh: on change</span><span>harry</span><span>bat 96%</span><span>31.12. 08:11</span>`},
+  wall:()=>R(0,0,1600,1000,'#d9d9d2')+pat('ink',9,9,Pt('M0 9L9 0','none','stroke="#bdbdb4" stroke-width="1.4"'))+C(1220,260,130,'#e9e9e4','stroke="#222" stroke-width="3"')+many(9,i=>R(0,720+i*30+i*i,1600,3+i*2.2,'#55554f'))};
+const S9={id:'B-S9',name:'niri',why:'Columns that scroll into view only when wanted, like replicas that appear on demand.',font:"'Azeret Mono'",
+  look:{border:'single',graph:'braille',sel:'▌'},rects:[[1.2,1.8,52,96.4],[54.4,1.8,43,96.4]],
+  bar:{pos:'left',size:34,html:()=>`<span class="col on"></span><span class="col"></span><span class="col sm"></span><span class="sp"></span><span class="v">niri · workspace 2</span><span class="sp"></span><span>08</span><span>11</span>`},
+  wall:()=>R(0,0,1600,1000,'#21202e')+many(9,i=>R(i*190-30,0,170,1000,i%2?'#252436':'#2a2940'))+many(40,i=>C((i*353)%1600,(i*149)%1000,2+i%3,'#7fc8ff','opacity=".4"'))+R(1562,20,80,960,'#3b3a55','rx="12"')};
+const PC={key:'azure',name:'az-opencode-serverless',desc:'The OpenCode web app on Azure Container Apps that sleeps at zero and keeps its sessions in Blob Storage.',repo:'https://github.com/FPTSTUDEN/az-opencode-serverless',tuis:[B5,B6],styles:[S7,S8,S9]};
+/* ---- gcp-journey ---- */
+const GROUPS=['topic','skill','service','context'];
+const LABS=[
+{n:'GKE',t:'Manage Kubernetes in Google Cloud: Challenge Lab',st:'majority-completed',ev:'observed',tags:['containers observability deployment-automation','configuration deployment monitoring troubleshooting debugging','gke cloud-monitoring cloud-logging','cluster-management incident-response'],ranks:{observability:3,deployment:2,monitoring:2,troubleshooting:3,gke:2}},
+{n:'Mesh',t:'Build a Data Mesh with Knowledge Catalog: Challenge Lab',st:'completed',ev:'observed',flat:1,tags:['data-mesh data-governance data-quality iam','catalog-management access-control data-quality-validation','dataplex cloud-storage bigquery','challenge-lab'],ranks:{}},
+{n:'ADK',t:'Build an AI Agent with Google ADK',st:'not-verified',ev:'unverified',tags:['','','',''],ranks:{}},
+{n:'WP',t:'WordPress on GKE with Cloud SQL, Custom VPCs, and Monitoring',st:'completed',ev:'observed',flat:1,hidden:1,tags:['networking containers data-storage observability iam','configuration deployment troubleshooting','vpc-networking compute-engine cloud-sql gke cloud-monitoring cloud-iam','network-connectivity'],ranks:{}}];
+const RANK=['-','1','2','3'], RNAME=['not ranked','exposure','applied','integrated'];
+const B7={id:'B7',name:'labatlas',about:'tag by lab matrix with evidence ranks',panels:2,names:['matrix','lab record'],idle:'1 2 3 give a rank, 0 removes it. Ranks are per lab.',mrows:34,
+  init:()=>({g:0,row:0,col:0,labs:LABS.map(l=>({...l,ranks:{...l.ranks},tags:l.tags.map(t=>t?t.split(' '):[]),reviewed:false}))}),
+  rows:s=>[...new Set(s.labs.flatMap(l=>l.tags[s.g]))],
+  where(s){const t=B7.rows(s)[s.row],l=s.labs[s.col];return !l.tags[s.g].includes(t)?`${l.n}: not tagged ${t}`:`${l.n} · ${t}: ${RNAME[l.ranks[t]||0]}`},
+  group(s,g){s.g=(g+4)%4;s.row=0;return 'Tag group: '+GROUPS[s.g]},
+  counts:s=>[1,2,3,0].map(r=>s.labs.filter(l=>!l.hidden).reduce((a,l)=>a+l.tags.flat().filter(t=>(l.ranks[t]||0)==r).length,0)),
+  key(s,k){const R=B7.rows(s),t=R[s.row],l=s.labs[s.col];
+    if(k=='ArrowUp'||k=='ArrowDown'){s.row=(s.row+(k=='ArrowUp'?R.length-1:1))%R.length;return B7.where(s)}
+    if(k=='ArrowLeft'||k=='ArrowRight'){s.col=(s.col+(k=='ArrowLeft'?3:1))%4;return B7.where(s)}
+    if(k=='g')return B7.group(s,s.g+1);
+    if(k>='0'&&k<='3'){if(!l.tags[s.g].includes(t))return 'Tag it first (space): a rank needs a tag.';if(+k)l.ranks[t]=+k;else delete l.ranks[t];l.reviewed=false;return B7.where(s)}
+    if(k==' '||k=='Enter'){const a=l.tags[s.g],i=a.indexOf(t);if(i<0)a.push(t);else if(B7.rows(s).length>1){a.splice(i,1);delete l.ranks[t];s.row=Math.min(s.row,B7.rows(s).length-1)}l.reviewed=false;return B7.where(s)}
+    if(k=='r'){l.reviewed=!l.reviewed;return l.n+' record_status: '+(l.reviewed?'reviewed (you looked, not that all is perfect)':'draft')}
+    return false},
+  hints:()=>[['g','group'],['1','exposure'],['2','applied'],['3','integrated'],['0','unrank'],[' ','tag','space'],['r','reviewed']],
+  help:['A map of Google Cloud labs. Each lab has tags in four groups: topic, skill, service, context. Each tag can have an evidence rank for that lab.','1 exposure: followed a guide. 2 applied: configured, used or checked. 3 integrated: adapted or troubleshot. Counts are not mastery.','Arrows move, g changes group, space adds or removes a tag, r marks reviewed, Tab goes to the record.'],
+  draw(S,s,w,h){const R=B7.rows(s),cw=w<60?5:8,nw=w-4-cw*4;
+    let x=1;GROUPS.forEach((g,i)=>{const t=` ${g} `;S.put(x,0,t,i==s.g?'i':'h');S.zone(x,0,t.length,1,()=>B7.group(s,i));x+=t.length+1});
+    const th=Math.min(R.length+4,h-10);
+    let r=S.box(0,1,w,th,'tag map · '+GROUPS[s.g],s.p==0);
+    s.labs.forEach((l,i)=>S.put(r.x+nw+i*cw,r.y,pad(l.n,cw-1),i==s.col?'a':'t'));
+    const vis=th-3,top=Math.max(0,Math.min(s.row-vis+1,R.length-vis));
+    R.slice(top,top+vis).forEach((t,i)=>{const n=top+i,y=r.y+1+i;S.put(r.x,y,pad(t,nw-1),n==s.row?'a':'');
+      s.labs.forEach((l,c)=>{const has=l.tags[s.g].includes(t),k=l.ranks[t]||0,cx=r.x+nw+c*cw,on=n==s.row&&c==s.col;
+        const txt=!has?' ·':k?(cw>5?' '+'■'.repeat(k)+'□'.repeat(3-k):' '+RANK[k]):' tag';
+        S.put(cx,y,pad(txt,cw-1),on?(s.p==0?'i':'s'):!has?'d':k==3?'g':k==2?'y':k==1?'b':'d');S.zone(cx,y,cw,1,()=>{s.p=0;s.row=n;s.col=c;return B7.where(s)})})});
+    let y=1+th;const l=s.labs[s.col],two=w>=76,lw=two?Math.floor(w*.58):w,lh=two?h-y:Math.min(8,h-y);
+    r=S.box(0,y,lw,lh,'record',s.p==1);S.zone(0,y,lw,lh,()=>{s.p=1});
+    let yy=r.y+S.wrap(r.x,r.y,r.w,l.t,'t',Math.min(2,r.h));
+    for(const [t,c] of [['progress_status: '+l.st,l.st=='completed'?'g':'y'],['evidence_summary: '+l.ev,''],['record_status: '+(l.reviewed?'reviewed':'draft'),l.reviewed?'g':'d'],
+      ['1 exposure, 2 applied, 3 integrated','d'],['a rank is evidence in one lab, not lasting mastery','d'],
+      [l.hidden?'! file is README.md, not lab.md: the generator skips it':l.flat?'! ranks in the file are not grouped, so they read as unranked':'','r']]){if(t&&yy<r.y+r.h)yy+=S.wrap(r.x,yy,r.w,t,c,r.y+r.h-yy)}
+    const ry=two?y:y+lh,rx=two?lw:0;if(h-ry>=6){r=S.box(rx,ry,w-rx,h-ry,'rank distribution');const C=B7.counts(s),max=Math.max(1,...C);
+      ['exposure','applied','integrated','not ranked'].forEach((n,i)=>{if(i<r.h){S.put(r.x,r.y+i,pad(n,11),'d');S.gauge(r.x+11,r.y+i,r.w-15,C[i]/max,['b','y','g','d'][i]);S.put(r.x+r.w-3,r.y+i,String(C[i]).padStart(3))}})}}};
+
+const ROOMS=[[0,0,15,6,'GKE'],[27,0,15,6,'Mesh'],[0,9,15,6,'ADK'],[27,9,15,6,'WP']];
+const FLOOR=(x,y)=>ROOMS.some(([a,b,w,h])=>x>a&&x<a+w-1&&y>b&&y<b+h-1)||(x>16&&x<25&&y>5&&y<9)||((y==3||y==11)&&x>13&&x<28)||((x==20)&&y>=3&&y<=11);
+const ITEMS=()=>[[3,2,'$',0],[10,4,'?',0],[37,2,'$',1],[31,4,'?',1],[4,12,'$',2],[10,10,'?',2],[38,12,'$',3],[31,10,'%',3]].map(([x,y,c,l])=>({x,y,c,l}));
+const B8={id:'B8',name:'labrogue',about:'a small dungeon where claims need evidence',idle:'You are @. Gather proof, file each record (&), then take the stairs (>).',mrows:30,
+  init:()=>({x:21,y:7,items:ITEMS(),got:[{},{},{},{}],filed:[0,0,0,0],ask:-1,turns:0,log:['You enter the lab atlas.']}),
+  rec:i=>[[7,3],[34,3],[7,11],[34,11]][i],
+  say(s,m){s.log.push(m);s.log=s.log.slice(-12);return m},
+  at(s,x,y){const it=s.items.find(i=>i.x==x&&i.y==y);
+    if(it){s.items.splice(s.items.indexOf(it),1);s.got[it.l][it.c]=1;const n=ROOMS[it.l][4];
+      return B8.say(s,it.c=='$'?`${n}: command-history.md. Evidence: observed.`:it.c=='?'?`${n}: observations.md. Your notes: reported.`:`${n}: you rename README.md to lab.md. Now the generator can see it.`)}
+    for(let i=0;i<4;i++){const [a,b]=B8.rec(i);if(a==x&&b==y){const g=s.got[i],n=ROOMS[i][4];
+      if(s.filed[i])return B8.say(s,n+' is already filed.');
+      if(!g.$)return B8.say(s,g['?']?n+': only reported. Find the command output.':n+': no proof yet. A description is not evidence.');
+      if(i==3&&!g['%'])return B8.say(s,'WP has no lab.md here. Find the % first.');
+      s.filed[i]=1;return B8.say(s,`Filed ${n}: evidence_summary observed, record_status draft.`)}}
+    if(x==22&&y==6){s.ask=s.filed.findIndex(f=>f==1);return B8.say(s,s.ask<0?'Gemini: file a record first and I will suggest a rank.':`Gemini suggests "applied" for ${ROOMS[s.ask][4]}. y accept, n correct it.`)}
+    if(x==20&&y==8){const left=4-s.filed.filter(f=>f).length;return B8.say(s,left?`The stairs stay shut: ${left} record(s) still to file.`:`Catalog regenerated in ${s.turns} turns. You win!`)}
+    return ''},
+  move(s,dx,dy){const x=s.x+dx,y=s.y+dy;if(!FLOOR(x,y))return 'A wall.';s.x=x;s.y=y;s.turns++;return B8.at(s,x,y)||'You walk.'},
+  go(s,tx,ty){if(!FLOOR(tx,ty))return 'A wall.';const Q=[[s.x,s.y]],from={[s.x+','+s.y]:null};
+    while(Q.length){const [x,y]=Q.shift();for(const [a,b] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]])if(FLOOR(a,b)&&!((a+','+b) in from)){from[a+','+b]=[x,y];Q.push([a,b])}}
+    const path=[];for(let c=[tx,ty];c&&(c[0]!=s.x||c[1]!=s.y);c=from[c[0]+','+c[1]])path.unshift(c);
+    let m='';for(const [x,y] of path){s.x=x;s.y=y;s.turns++;m=B8.at(s,x,y)||m}return m||'You walk over.'},
+  key(s,k){const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(d)return B8.move(s,...d);
+    if(k=='y'||k=='n'){if(!(s.ask>=0))return 'Nobody asked you anything.';const n=ROOMS[s.ask][4];s.filed[s.ask]=2;s.ask=-1;return B8.say(s,k=='y'?`You accept the rank for ${n}.`:`You correct the rank for ${n}. You have the final say.`)}
+    if(k=='Enter')return B8.go(s,...(s.filed.every(f=>f)?[20,8]:s.items.length?[s.items[0].x,s.items[0].y]:B8.rec(s.filed.indexOf(0))));
+    if(k=='r'){Object.assign(s,B8.init());return 'A new run.'}return false},
+  hints:()=>[['Enter','auto-walk','↵'],['y','accept'],['n','correct'],['r','restart']],
+  help:['Arrows or hjkl walk. Click or tap a floor tile to travel there. Enter walks to the next goal.','$ command history (observed)  ? your notes (reported)  % missing lab.md  & file the record  G Gemini  > the catalog.','The atlas rule: AI must not treat a description, or its own guess, as proof that you did something.'],
+  draw(S,s,w,h){const side=w>=68, mh=h<25?3:6, ox=Math.max(1,((side?w-24:w)-42)>>1), ys=(side?h:h-mh)>=36?2:1, oy=ys+Math.max(0,((side?h:h-mh)-17*ys-2)>>1), Y=y=>oy+y*ys;
+    S.box(0,0,side?w-24:w,side?h:h-mh,'the atlas',true);
+    for(let y=-1;y<=15;y++)for(let x=-1;x<=42;x++){const px=ox+x;
+      if(FLOOR(x,y)){S.fill(px,Y(y),1,ys,'·','d');S.zone(px,Y(y),1,ys,()=>B8.go(s,x,y))}
+      else if([-1,0,1].some(a=>[-1,0,1].some(b=>FLOOR(x+a,y+b))))S.fill(px,Y(y),1,ys,{hash:'#',dots:'+'}[S.look.graph]||'▒','bd')}
+    ROOMS.forEach(([a,b,,,n],i)=>{S.put(ox+a+2,Y(b),` ${n}${s.filed[i]?' ✓':''} `,'t');const [x,y]=B8.rec(i);S.set(ox+x,Y(y),'&',s.filed[i]?'g':'b')});
+    for(const i of s.items)S.set(ox+i.x,Y(i.y),i.c,i.c=='$'?'g':i.c=='%'?'r':'y');
+    S.set(ox+22,Y(6),'G','a');S.set(ox+20,Y(8),'>',s.filed.every(f=>f)?'g':'r');S.set(ox+s.x,Y(s.y),'@','i');
+    const r=side?S.box(w-24,0,24,h,'messages'):S.box(0,h-mh,w,mh,'messages');
+    let lines=[];const tmp=new Screen(r.w,60,S.look);let n=0;for(const m of s.log.slice(-6).reverse()){const k=tmp.wrap(0,0,r.w,m,'');if(n+k>r.h-(side?7:0))break;n+=S.wrap(r.x,r.y+n,r.w,m,n?'d':'')+(side?1:0)}
+    if(side){const y=r.y+r.h-6;S.put(r.x,y,'filed '+s.filed.filter(f=>f).length+'/4','t');S.gauge(r.x,y+1,r.w,s.filed.filter(f=>f).length/4,'g');['$ seen   ? told','& file   % rename','G Gemini > catalog'].forEach((t,i)=>S.put(r.x,y+3+i,t,'d',r.w))}
+    if(s.ask>=0){S.put(2,side?h-2:h-mh-1,'[ y accept ]','g');S.zone(2,side?h-2:h-mh-1,12,1,()=>B8.key(s,'y'));S.put(15,side?h-2:h-mh-1,'[ n correct ]','r');S.zone(15,side?h-2:h-mh-1,13,1,()=>B8.key(s,'n'))}}};
+/* ---- styles for gcp-journey ---- */
+const BLOCKS={A:'010101111101101',T:'111010010010010',L:'100100100100111',S:'111100111001111'};
+const S10={id:'B-S10',name:'teletext',why:'A catalogue you flip through by page, like the index pages of teletext.',font:"'VT323'",
+  look:{border:'none',graph:'block',sel:'rev',scale:1.28},rects:[[.6,1,49.2,98],[50.2,1,49.2,98]],
+  bar:{pos:'top',size:30,html:()=>`<span>P100</span><span class="c1">LABATLAS</span><span class="c2">1/1</span><span class="sp"></span><span class="c3">GCP</span><span class="c4">INDEX</span><span>Thu31 Dec</span><span class="c2">08:11/00</span>`},
+  wall:()=>R(0,0,1600,1000,'#000')+[...'ATLAS'].map((c,i)=>[...BLOCKS[c]].map((v,j)=>+v?R(170+i*270+(j%3)*74,280+Math.floor(j/3)*90,70,86,['#ff0','#0ff','#0f0','#f0f','#f33'][i]):'').join('')).join('')+many(20,i=>R(i*80,900,78,40,['#f00','#0f0','#ff0','#00f','#f0f','#0ff','#fff'][i%7]))};
+const S11={id:'B-S11',name:'Game Boy',why:'Labs are levels and tags are badges: a quest that fits in a pocket.',font:"'Kode Mono'",
+  look:{border:'double',graph:'shade',sel:'▶'},rects:[[2,3.5,54,90],[58,3.5,40,90]],
+  bar:{pos:'bottom',size:40,html:()=>`<span>♥♥♥</span><span>WORLD 1-4</span><span class="sp"></span><span>▲▼◀▶ MOVE</span><span class="sp"></span><span>BADGES 4</span><span>08:11</span>`},
+  wall:()=>R(0,0,1600,1000,'#8bac0f')+pat('gb',80,80,R(0,0,40,40,'#9bbc0f')+R(40,40,40,40,'#9bbc0f'))+many(24,i=>{const x=(i*277)%1560,y=(i*173)%940;return R(x+16,y,16,16,'#306230')+R(x,y+16,48,16,'#306230')+R(x+16,y+32,16,24,'#0f380f')})};
+const S12={id:'B-S12',name:'FVWM',why:'Its virtual-desktop pager is a little map, which suits an atlas of labs.',font:"'Source Code Pro'",
+  look:{border:'single',graph:'dots',sel:'*'},rects:[[.6,1.5,50,95],[51.2,7,48.2,91]],z:[2,1],
+  bar:{pos:'bottom',size:64,html:()=>`<span class="btns">xterm<br>harry</span><span class="sp"></span><span class="clock">Thu Dec 31<br>08:11</span><span class="pager">${many(8,i=>`<i class="${i==1?'on':''}">${i==1?'<b></b><b></b>':i==2?'<b></b>':''}</i>`)}</span>`},
+  wall:()=>pat('fv',8,8,R(0,0,8,8,'#5b6f84')+R(0,0,4,4,'#4d6075')+R(4,4,4,4,'#4d6075'))+Pt('M1100 130l90 0 0 60 90 0 0 90-90 0 0 60-90 0 0-60-90 0 0-90 90 0z','#8fa3b8','opacity=".35"')};
+const PD={key:'gcp',name:'gcp-journey',desc:'An atlas of Google Cloud Skills Boost labs, tagged and ranked with help from Gemini, checked by a human.',repo:'https://github.com/FPTSTUDEN/gcp-journey',tuis:[B7,B8],styles:[S10,S11,S12]};
+/* ---- profile README: rules ported from scripts/build_inbox.py ---- */
+const AIRPORTS={hanoi:'HAN','ho chi minh city':'SGN',saigon:'SGN',osaka:'KIX',tokyo:'HND',lisbon:'LIS',nairobi:'NBO',tallinn:'TLL',austin:'AUS',london:'LHR',paris:'CDG',berlin:'BER',seoul:'ICN',singapore:'SIN',sydney:'SYD',toronto:'YYZ','new york':'JFK',helsinki:'HEL',madrid:'MAD',taipei:'TPE'};
+const PREFIXES=['[hello]','[message]','message: '];
+const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function airport(city){const k=fold(city);if(Object.hasOwn(AIRPORTS,k))return AIRPORTS[k];const l=k.replace(/[^a-z]/g,'').toUpperCase();return l?l.slice(0,3).padEnd(3,'X'):'---'}
+function fitPx(text,max){let t=0;for(let i=0;i<text.length;i++){const c=text[i];t+="il.,'!:;|1()[] ".includes(c)?3.6:(c!=c.toLowerCase()||'mw@%'.includes(c))?7.6:6.1;if(t>max-8)return text.slice(0,i).trimEnd()+'…'}return text}
+function meta(e){if(!e.city)return 'UNKNOWN ORIGIN';const s=`${airport(e.city)} · ${e.city.toUpperCase()}`;return cut(s,20)}
+const statusOf=e=>e.state=='closed'?`AT BELT ${e.n%4+1}`:e.labels.includes('delayed')?'DELAYED':e.staff?'CLEARED':'LANDED';
+const onBoard=(e,approval)=>PREFIXES.some(p=>e.title.toLowerCase().startsWith(p))&&!e.labels.includes('hidden')&&(!approval||e.labels.includes('approved'));
+const issue=(n,title,who,city,msg,time,o={})=>Object.assign({n,title,who,city,msg,time,state:'open',labels:[],staff:false},o);
+const B9={id:'B9',name:'arrivals',about:'the message board that GitHub issues rebuild',panels:2,names:['board','issue'],idle:'n writes a message. It is an issue, then a board row.',mrows:34,
+  init:()=>({at:0,appr:false,flap:0,issues:[issue(12,'[hello] Hello from a traveler','@sample-kite','Osaka','','09:24'),
+    issue(11,'message: ','@sample-owl','Lisbon','The golden tree sign made me smile.','08:02',{staff:true}),
+    issue(10,'[message] gate question','@sample-moth','Tallinn','Is the brewery floor open to visitors?','23:47',{labels:['delayed']}),
+    issue(9,'message: ','@sample-yak','Nairobi','Came for the infra, stayed for the cat.','19:15',{state:'closed'}),
+    issue(8,'[hello] hi','@sample-newt','','','14:58')]}),
+  rows:s=>s.issues.filter(e=>onBoard(e,s.appr)).slice(0,6),
+  msgOf(e){const t=e.title.toLowerCase(),p=PREFIXES.find(p=>t.startsWith(p))||'';return e.msg||e.title.slice(p.length).trim()||(p=='[hello]'?'Stopped by to say hello.':'Left a message.')},
+  cur(s){return s.issues[s.at]},
+  redraw(s,m){s.flap=MOTION?7:0;return m},
+  compose(s){s.input={label:'City',value:'',max:24,done:city=>{s.input={label:'Message',value:'',max:60,done:msg=>{
+    const n=s.issues.reduce((a,e)=>Math.max(a,e.n),0)+1;s.issues.unshift(issue(n,msg?'message: ':'[hello] Hello from a traveler','@you',city,msg,'08:11'));s.issues=s.issues.slice(0,12);s.at=0;s.p=0;
+    return B9.redraw(s,`Issue #${n} opened. The workflow redraws the board${s.appr?' once it is approved':''}.`)}};return 'Now the message. Leave it empty to just say hello.'}};return 'Where are you writing from?'},
+  toggle(e,l){const i=e.labels.indexOf(l);if(i<0)e.labels.push(l);else e.labels.splice(i,1);return i<0},
+  key(s,k){const e=B9.cur(s),N=s.issues.length;
+    if(k=='ArrowUp'||k=='ArrowDown'){s.at=(s.at+(k=='ArrowUp'?N-1:1))%N;const q=B9.cur(s);return `#${q.n} from ${q.who}: ${statusOf(q)}${onBoard(q,s.appr)?'':' (not on the board)'}`}
+    if(k=='n')return B9.compose(s);
+    if(k=='r'){e.staff=true;return B9.redraw(s,`Staff replied to #${e.n}: ${statusOf(e)}.`)}
+    if(k=='x'){e.state=e.state=='open'?'closed':'open';return B9.redraw(s,`#${e.n} ${e.state}: ${statusOf(e)}.`)}
+    if(k=='d'){B9.toggle(e,'delayed');return B9.redraw(s,`#${e.n}: ${statusOf(e)}.`)}
+    if(k=='z')return B9.redraw(s,B9.toggle(e,'hidden')?`#${e.n} labelled hidden. It never shows.`:`#${e.n} is no longer hidden.`);
+    if(k=='v')return B9.redraw(s,B9.toggle(e,'approved')?`#${e.n} approved.`:`#${e.n} approval removed.`);
+    if(k=='a'){s.appr=!s.appr;return B9.redraw(s,'REQUIRE_APPROVAL = "'+s.appr+'"')}
+    return false},
+  hints:()=>[['n','new message'],['r','staff reply'],['x','close/open'],['d','delayed'],['z','hidden'],['v','approve'],['a','approval mode']],
+  help:['On the profile README, a button opens a GitHub issue. A workflow reads all such issues and redraws traveler-mail.svg. The six newest show.','LANDED: open, no staff reply. CLEARED: staff replied. AT BELT n: closed (n = issue number % 4 + 1). DELAYED: open with that label.','Arrows pick an issue, n writes one (type city, then message), r x d z v act on it, a switches approval mode. Nothing leaves your browser.'],
+  settle:s=>{s.flap=0},
+  tick(s){if(!s.flap)return false;s.flap--;return true},
+  draw(S,s,w,h){const wide=w>=86, rows=B9.rows(s), flap=(t,i)=>s.flap?[...t].map((c,j)=>c==' '||(j+i)%7>=s.flap?c:'ABCDEFGHJKLMNPRSTUVXZ0123456789'[(j*7+i*3+s.flap*5)%31]).join(''):t;
+    const bh=Math.min(17,Math.max(10,h-11));
+    let r=S.box(0,0,w,bh,'✈ traveler mail · arrivals',s.p==0);
+    const mw=wide?r.w-34:r.w-15;
+    const step2=bh>=15;
+    if(wide)S.put(r.x,r.y,'TIME  FROM  '+pad('TRAVELER',13)+pad('MESSAGE',mw-3)+' STATUS','t',r.w);else{S.put(r.x,r.y,step2?'FROM TRAVELER / MESSAGE':'FROM MESSAGE','t');S.put(r.x+r.w-9,r.y,'STATUS','t')}
+    const step=bh>=(wide?16:15)?2:1;
+    for(let i=0;i<6;i++){const e=rows[i],y=r.y+1+i*step+(step==2?1:0);if(y>r.y+r.h-1)break;
+      if(!e){S.put(r.x,y,'·'.repeat(r.w),'d');continue}
+      const n=s.issues.indexOf(e),on=n==s.at,cl=on?(s.p==0?'i':'s'):'', st=statusOf(e), sc=on?cl:st=='LANDED'?'g':st=='CLEARED'?'a':st=='DELAYED'?'r':'d';
+      if(on)S.fill(r.x-1,y,r.w+2,1,' ',cl);
+      const from=e.city?airport(e.city):'---', msg=fitPx(B9.msgOf(e),232);
+      if(wide){S.put(r.x,y,flap(e.time,i),cl);S.put(r.x+6,y,flap(from,i),cl||'b');S.put(r.x+12,y,pad(e.who,12),cl);S.put(r.x+25,y,flap(cut(msg,mw-4),i),cl);S.put(r.x+r.w-9,y,flap(st,i),sc)}
+      else if(step==2){if(on)S.fill(r.x-1,y+1,r.w+2,1,' ',cl);S.put(r.x,y,flap(from,i),cl||'b');S.put(r.x+5,y,pad(e.who,r.w-16),cl);S.put(r.x+r.w-9,y,flap(st,i),sc);S.put(r.x+5,y+1,flap(msg,i),cl,r.w-5);S.zone(0,y+1,w,1,()=>{s.at=n;s.p=0;return `#${e.n}: ${B9.msgOf(e)}`})}
+      else{S.put(r.x,y,flap(from,i),cl||'b');S.put(r.x+5,y,flap(cut(msg,mw-1),i),cl);S.put(r.x+r.w-9,y,flap(st,i),sc)}
+      S.zone(0,y,w,1,()=>{s.at=n;s.p=0;return `#${e.n} from ${e.who}: ${st}`})}
+    const e=B9.cur(s);r=S.box(0,bh,w,h-bh,`issue #${e.n}`,s.p==1);S.zone(0,bh,w,h-bh,()=>{s.p=1});
+    const lines=[['title: '+(e.title||'message: '),'t'],[`labels: ${e.labels.join(', ')||'none'} · state: ${e.state}`,'d'],['Name: '+e.who,''],['City: '+e.city+'  ('+meta(e)+')',''],['Message: '+B9.msgOf(e),''],
+      [onBoard(e,s.appr)?(rows.includes(e)?'on the board as '+statusOf(e):'older than the six newest'):'not on the board'+(e.labels.includes('hidden')?': hidden':': waiting for approval'),onBoard(e,s.appr)?'g':'r'],
+      ['',''],['LANDED open, no staff reply','g'],['CLEARED staff replied','a'],['DELAYED labelled delayed','r'],['AT BELT n closed, n = number % 4 + 1','d'],['the workflow commits traveler-mail.svg','d'],
+      ['REQUIRE_APPROVAL: '+s.appr+' · travelers: '+new Set(s.issues.filter(q=>onBoard(q,s.appr)).map(q=>q.who)).size,'d']];
+    let y=r.y;for(const [t,c] of lines){if(y>=r.y+r.h)break;y+=S.wrap(r.x,y,r.w,t,c,r.y+r.h-y)}}};
+
+const FLOORS=[['L4','Museum','The start of my programming journey','NarraLink','terra@home'],['L3','Brewery','Experimental projects','beepblocks','starkeep-notes'],['L2','Marketplace','Things I built for fun','osm-ai-journey','twinbot'],['L1','Arrival','Where you are now lol','README.md','devops-capstone'],['B1','Infra','Cloud, DevOps, containers, and self-hosting','az-opencode-serverless','gcp-journey']];
+const B10={id:'B10',name:'concourse',about:'ride the airport lift with a cat and stamp every exhibit',idle:'Ride the lift. Enter stamps an exhibit.',mrows:30,
+  init:()=>({f:3,side:0,car:3,stamp:{},blink:0}),
+  settle:s=>{s.car=s.f},
+  go(s,f){s.f=f;if(!MOTION)s.car=f;const F=FLOORS[f];return `${F[0]} ${F[1]}: ${F[2]}.`},
+  visit(s){const n=FLOORS[s.f][3+s.side];s.car=s.f;s.stamp[n]=1;const c=Object.keys(s.stamp).length;return c==10?'All ten stamped. You are free to proceed.':`Stamped ${n}. ${c} of 10.`},
+  key(s,k){if(k=='ArrowUp')return B10.go(s,Math.max(0,s.f-1));if(k=='ArrowDown')return B10.go(s,Math.min(4,s.f+1));
+    if(k=='ArrowLeft'||k=='ArrowRight'){s.side=k=='ArrowLeft'?0:1;return FLOORS[s.f][3+s.side]}
+    if(k=='Enter'||k==' ')return B10.visit(s);
+    if(k=='r'){s.stamp={};return 'Passport cleared.'}
+    return false},
+  tick(s,n){if(s.car!=s.f){if(n%2)return false;s.car+=Math.sign(s.f-s.car);return true}if(n%12)return false;s.blink^=1;return true},
+  hints:()=>[['Enter','stamp','↵'],['r','new passport']],
+  help:['The profile README is an airport: five floors, two exhibits each. This lift visits them all.','Up and down ride the lift, left and right choose an exhibit, Enter stamps it in your passport. r starts over.','The cat is on staff.'],
+  draw(S,s,w,h){const wide=w>=62, fh=Math.max(3,Math.min(8,Math.floor((h-5)/5))), top=Math.max(3,h-2-fh*5);
+    const sw=9, sx=wide?(w-sw)>>1:1;
+    const count=Object.keys(s.stamp).length, B=BORDERS[S.look.border];
+    S.put((w-19)>>1,0,'HARRY INTERNATIONAL','t');S.put((w-31)>>1,1,count==10?'you are free to proceed':'one terminal · pick your floor','d');
+    if(top>=5){S.put(sx,top-3,'    __|__','a');S.put(sx,top-2,'--o--(_)--o--','a')}
+    FLOORS.forEach(([lv,name,desc,a,b],i)=>{const y=top+i*fh, cur=i==s.f;
+      S.fill(0,y,w,1,B[4],cur?'a':'bd');S.fill(sx,y,sw,1);S.set(sx,y,B[i?7:1],'bd');S.set(sx+sw-1,y,B[i?6:0],'bd');S.put(wide?1:sw+2,y,` ${lv} ${name} `,cur?'i':'t');
+      if(wide&&w-desc.length-3>sx+sw)S.put(w-desc.length-3,y,' '+desc+' ','d');
+      [a,b].forEach((n,j)=>{const on=cur&&j==s.side, mark=s.stamp[n]?'[✓] ':'[ ] ';
+        const cw=wide?sx-2:w-sw-3, x=wide?(j?sx+sw+1:1):sw+2, yy=wide?y+Math.max(1,fh>>1):y+1+j;
+        if(yy<y+fh){S.put(x,yy,pad(mark+n,cw),on?'i':s.stamp[n]?'g':'');S.zone(x,yy,cw,1,()=>{s.f=i;s.side=j;return B10.visit(s)})}
+        if(wide&&fh>=6&&yy+2<y+fh){S.put(x+4,yy+1,j?'.-"-.   _n_':' _n_   .-"-.','d');S.put(x+4,yy+2,j?'(___)  |___|':'|___|  (___)','d')}});
+      S.fill(sx,y+1,1,fh-1,B[5],'bd');S.fill(sx+sw-1,y+1,1,fh-1,B[5],'bd');S.zone(sx,y,sw,fh,()=>B10.go(s,i));
+      if(i==s.car){S.put(sx+1,y+1,' /\\_/\\ ','y');S.put(sx+1,y+2,s.blink?'( -.- )':'( o.o )','y');if(fh>3)S.fill(sx+1,y+fh-1,sw-2,1,'▀','a')}});
+    S.fill(0,h-2,w,1,B[4],'bd');S.fill(sx+1,h-2,sw-2,1);S.set(sx,h-2,B[3],'bd');S.set(sx+sw-1,h-2,B[2],'bd');S.put(1,h-1,'passport','d');S.gauge(10,h-1,Math.min(30,w-22),count/10,'g');S.put(Math.min(30,w-22)+11,h-1,count+'/10','t')}};
+/* ---- styles for the profile README ---- */
+const flaps=t=>[...t].map(c=>`<b>${c==' '?'&nbsp;':c}</b>`).join('');
+const S13={id:'B-S13',name:'split-flap board',why:'The README is an airport, and its visitor messages already flip up on a board.',font:"'B612 Mono'",
+  look:{border:'heavy',graph:'block',sel:'rev'},rects:[[1,2,61,96],[63,2,36,96]],
+  bar:{pos:'top',size:44,html:()=>`<span class="flaps">${flaps('ARRIVALS')}</span><span class="sp"></span><span>HARRY INTERNATIONAL</span><span class="sp"></span><span class="flaps">${flaps('08:11')}</span>`},
+  wall:()=>pat('flap',100,64,R(0,0,100,64,'#23231f')+R(3,3,94,28,'#34342e')+R(3,33,94,28,'#2c2c27'))+R(0,0,1600,1000,'#000','opacity=".25"')};
+const S14={id:'B-S14',name:'Ayu light',why:'Bright as a terminal hall at noon, with the orange of wayfinding signs.',font:"'IBM Plex Mono'",
+  look:{border:'single',graph:'dots',sel:'→'},rects:[[44.8,3,54,94],[1.2,3,42.4,94]],
+  bar:{pos:'top',size:38,html:()=>`<span class="sign">← A1–A6</span><span>Terminal A</span><span class="sp"></span><span class="sign">L1 Arrival ↓</span><span>post office →</span><span class="sp"></span><span>Thu 31 Dec · 08:11</span>`},
+  wall:()=>R(0,0,1600,1000,'#dce9f2')+R(0,700,1600,300,'#e9e4da')+Pt('M620 330l330-30 190-170 70-4-90 165 170-15 60-60 45-3-40 90 60 75-45 3-80-48-170 15 130 135-70 6-240-128-310 28q-60-20-10-59z','#fff')+many(9,i=>R(i*200-8,0,16,700,'#aab8c4'))+R(0,236,1600,10,'#aab8c4')+R(0,694,1600,14,'#8d9aa6')+R(0,840,1600,36,'#f2b33d')};
+const S15={id:'B-S15',name:'Window Maker',why:'Its dock tiles read like airport pictograms, one square per service.',font:"'Ubuntu Mono'",
+  look:{border:'double',graph:'braille',sel:'◆'},rects:[[.6,1.5,51,93],[52.2,6,47,93]],z:[2,1],
+  bar:{pos:'right',size:68,html:()=>`<span class="tile"><b>✈</b>Clip 1</span><span class="tile"><b>✉</b>mail</span><span class="tile"><b>▤</b>floors</span><span class="tile"><b>08:11</b>31 Dec</span><span class="sp"></span><span class="tile"><b>♻</b>belt</span>`},
+  wall:()=>`<defs><linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8a92"/><stop offset="1" stop-color="#1d2b36"/></linearGradient></defs>`+R(0,0,1600,1000,'url(#wm)')+Pt('M620 1000L780 420h40L980 1000Z','#16212a','opacity=".7"')+many(9,i=>R(797,440+i*i*6+i*14,6+i*.8,8+i*6,'#d8d4c4','opacity=".55"'))+many(8,i=>C(770-i*19,450+i*i*7+i*20,3+i*.7,'#f0c94a')+C(830+i*19,450+i*i*7+i*20,3+i*.7,'#f0c94a'))};
+const PE={key:'readme',name:'README.md',desc:'The GitHub profile page dressed as an airport, with a message board redrawn from GitHub issues.',repo:'https://github.com/FPTSTUDEN/FPTSTUDEN',tuis:[B9,B10],styles:[S13,S14,S15]};
+const PROJECTS=[PA,PB,PC,PD,PE];
+build();
+</script>
+</body>
+</html>

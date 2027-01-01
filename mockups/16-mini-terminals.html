@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini terminals for the window board</title>
+<link rel="icon" href="../website/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=JetBrains+Mono:wght@600;700&family=VT323&family=Besley:ital,wght@1,900&display=swap">
+<style>
+/* ---------- copied from website/index.html; page rules moved onto #stage ---------- */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--m:'JetBrains Mono',Consolas,monospace;--v:VT323,Consolas,monospace;--a:Archivo,'Segoe UI',sans-serif}
+#stage{position:relative;height:900px;overflow:hidden;container-type:inline-size;background:#23262d radial-gradient(#4c525f 1.5px,#0000 1.5px) 0 0/24px 24px;color:#1b1b1f;font:600 16px/1.6 var(--m)}
+#st{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+#po{position:relative}#arch{position:absolute;left:12%;right:4%;top:20%;bottom:-6px;border-radius:50vw 50vw 0 0;background:var(--c1);border:3px dashed #fff;overflow:hidden}#arch svg{position:absolute;inset:0;width:100%;height:100%}#arch img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#pic{position:absolute;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 #0006)}
+#rt{display:flex;flex-direction:column;padding:45px 3cqw 0 1cqw}
+#hd h1,#hd .sub{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 11px;font-size:clamp(38px,4.7cqw,72px)}#hd .sub{font-size:clamp(20px,2cqw,31px);gap:7px 8px;margin-top:20px;padding:0 4%}
+#ar{position:relative;flex:1;margin-top:20px}
+/* ---- cut-out word styles ---- */
+.w{display:inline-block;line-height:1.2;padding:.05em .2em;rotate:var(--r);filter:drop-shadow(2px 3px 0 #0006);cursor:pointer;user-select:none;white-space:nowrap;transition:rotate .15s,scale .15s}.w:hover{rotate:0deg;scale:1.08}
+.pop .w{animation:pop .32s calc(var(--n)*45ms) backwards cubic-bezier(.2,1.6,.5,1)}@keyframes pop{from{scale:0;rotate:40deg}}
+.diff{background:#d7f5dd;color:#0f4d22;font-family:var(--m);border-left:.12em solid #2f9e4f}.code{background:#1e1e2e;color:#f5c2e7;font-family:var(--m);border-radius:4px}
+.sel{background:#b4d5fe;color:#111;font:700 1em/1.2 var(--a)}.dos{background:#0a2a8c;color:#fff;font:1.12em/1.05 var(--v)}.link{background:#fff;color:#1446c8;font-family:var(--m);text-decoration:underline;text-underline-offset:.14em}
+.term{background:#0c0f0c;color:#4dff88;font:1.12em/1.05 var(--v);border-radius:2px}.term::after{content:"_"}.win9{background:#e4e4e4;color:#111;font:1.08em/1.05 var(--v);border:2px solid #555;border-top:.2em solid #0a2a8c}
+.key{background:#f4f4f2;font:700 .94em/1.2 var(--a);border-radius:.2em;border:1px solid #b9b9bf;box-shadow:0 .11em 0 #8d8d95;padding:.04em .32em;margin-bottom:.1em}
+.err{background:#fff;color:#1b1b1f;font-family:var(--m);text-decoration:underline wavy #e5301b .06em;text-underline-offset:.12em}.at{background:#5865f2;color:#fff;font:600 .96em/1.2 var(--a);border-radius:.16em}
+.sign{background:#ffc82c;color:#0b0b0c;font:800 1em/1.2 var(--a);font-stretch:112%;border-radius:.16em;box-shadow:inset 0 0 0 .05em #ffc82c,inset 0 0 0 .08em #0b0b0c55;padding:.09em .3em}
+.flap{background:#d9d9dc;padding:.07em;border-radius:.1em;display:inline-flex;gap:.05em}.flap b{background:linear-gradient(#26262a 48%,#000 48% 52%,#17171a 52%);color:#fff;font:700 .92em/1.32 var(--m);padding:0 .1em;border-radius:.08em}
+.tag{background:#f7f8fa;color:#0b0b0c;font:800 .98em/1.2 var(--a);clip-path:polygon(.32em 0,100% 0,100% 100%,.32em 100%,0 72%,0 28%);padding:.07em .28em .07em .62em;background-image:radial-gradient(circle at .33em 50%,#23262d .09em,#e5484d .1em .15em,#0000 .16em)}
+.pass{background:#fff;color:#123f86;font:800 1em/1.2 var(--a);border-top:.17em solid #1f5fbf;border-right:.09em dotted #23262d;padding:.02em .3em}
+.stmp{color:#c8321f;background:#fff8e6;font:800 .9em/1.15 var(--a);border:.07em solid;outline:.03em solid;outline-offset:-.15em;border-radius:.12em;padding:.12em .34em}
+.air{background:#fff;color:#0b2a6f;font:italic 900 .92em/1.25 Besley,Georgia,serif;border:.13em solid;border-image:repeating-linear-gradient(-45deg,#1f5fbf 0 .2em,#fff .2em .3em,#e5301b .3em .5em,#fff .5em .6em) 9;padding:0 .26em}
+/* ---- windows ---- */
+.win{position:absolute;border:2px solid #555;border-radius:8px;overflow:hidden;box-shadow:8px 10px 0 #0007;rotate:var(--r);background:#f4f4f2;transition:rotate .2s}.win:hover,.win:focus-within{rotate:0deg}
+.pop .win{animation:wi .4s .35s backwards cubic-bezier(.2,1.3,.5,1)}.pop .win+.win{animation-delay:.5s}@keyframes wi{from{opacity:0;translate:0 60px}}
+.bar{display:flex;align-items:center;gap:8px;background:var(--b,#333);color:#fff;font:24px/1 var(--v);padding:0 0 0 14px;cursor:grab;touch-action:none;user-select:none}.bar span{flex:1}.bar button{width:44px;height:40px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.bar button:hover{background:#fff3}
+.in{padding:14px 18px 18px}.up .in{display:none}.in p{margin:0 0 10px}
+.dk{background:#0b0b0c}.g{background:#0c0f0c;color:#4dff88}.g i{font-style:normal;color:#fff}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;background:#fff;color:#111;border:1px solid #b9b9bf;border-bottom:5px solid #8d8d95;border-radius:9px;font:700 16px var(--a);text-decoration:none;cursor:pointer}.b:hover{background:#ffc82c}.b:active{border-bottom-width:2px;margin-top:3px}.rw{display:flex;flex-wrap:wrap;gap:8px}
+.ls{padding:6px;max-height:330px;overflow:auto}.ls button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:36px;align-items:center;padding:0 10px;border:0;background:none;color:#ffc82c;font:600 15px var(--m);text-align:left;cursor:pointer}.ls button:hover,.ls .on{background:#ffc82c;color:#0b0b0c}.ls span{opacity:.85}
+.pv h2{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:5px;font-size:31px}
+.kb{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 8px}.kb span{aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1px solid #b9b9bf;border-bottom:6px solid #8d8d95;border-radius:10px}.kb img{width:58%;height:58%;object-fit:contain}
+input{width:100%;min-height:46px;border:2px solid #555;border-radius:6px;padding:0 12px;font:600 17px var(--m);background:#fff;color:#111}label{display:block;margin-bottom:6px}
+:focus-visible{outline:3px solid #ffc82c;outline-offset:2px}
+#nav{position:absolute;right:28px;bottom:24px;display:flex;gap:10px;z-index:50}#nav a{display:grid;place-items:center;text-decoration:none}#nav button,#nav a{background:#f4f4f2;color:#111;border:1px solid #b9b9bf;border-bottom:6px solid #8d8d95;border-radius:10px;font:28px/1 var(--v);min-height:54px;padding:0 20px;cursor:pointer}#nav button:hover,#nav a:hover{background:#ffc82c}#nav button:active{border-bottom-width:2px;translate:0 4px}
+@media(max-width:820px){#stage{height:auto}#st{position:relative;inset:auto;display:flex;flex-direction:column-reverse;padding-bottom:100px}#rt{display:contents}#hd{order:3;padding:26px 14px 0}#po{order:2;height:360px;margin-top:0}#arch{left:20%;right:20%;top:17%;border-bottom:3px dashed #fff;bottom:0}#po{overflow:clip;overflow-clip-margin:0}#ar{order:1;margin:22px 14px 0;display:grid;gap:18px}.win{position:relative;inset:auto!important;width:auto!important;box-shadow:5px 6px 0 #0007}.bar{touch-action:auto}#hd h1{font-size:40px}#hd .sub{font-size:22px;padding:0}#nav{right:14px;bottom:14px}#nav button,#nav a{padding:0 13px;font-size:25px}.ls{max-height:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+/* ---------- this page ---------- */
+html{scroll-behavior:smooth}
+body{margin:0;background:#efede7;color:#1d1d22;font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+.bp-wrap{max-width:1360px;margin:0 auto;padding:0 16px}
+.bp-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:26px 0 14px}
+.bp-head h1{font:900 clamp(26px,4vw,40px)/1.1 Archivo,'Segoe UI',sans-serif;margin:0}
+.bp-head p{margin:6px 0 0;max-width:66ch;color:#45444c}
+.bp-btn{min-height:40px;padding:6px 14px;border:1.5px solid #1d1d22;border-bottom-width:4px;border-radius:8px;background:#fff;color:#1d1d22;font:600 14px/1.2 'Segoe UI',system-ui,sans-serif;cursor:pointer}
+.bp-btn:hover{background:#ffc82c}
+.bp-btn[aria-pressed=true]{background:#1d1d22;color:#fff}
+.bp-btn:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.bp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bp-bar{position:sticky;top:0;z-index:100;background:#efede7f7;border-bottom:2px solid #1d1d22;padding:10px 0}
+.bp-bar .bp-btn{min-height:34px;padding:4px 11px;font-size:13px}
+#bpSay{margin:6px 0 0;min-height:22px;font-weight:600}
+.bp-shelf{background:#23262d radial-gradient(#4c525f 1.5px,#0000 1.5px) 0 0/24px 24px;padding:8px 16px 26px}
+.bp-groups{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(620px,100%),1fr));gap:8px 24px}
+.bp-group h3{margin:16px 0 10px;color:#fff;font:26px/1 VT323,monospace;border-bottom:2px dashed #ffffff55;padding-bottom:6px}
+.bp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 16px;align-items:start}
+.bp-item{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bp-shelf .win.mt-win{position:relative;inset:auto;max-width:100%}
+.bp-item figcaption{display:flex;flex-direction:column;align-items:center;gap:6px;color:#e8e8ee;font-size:13px;text-align:center;max-width:324px}
+.bp-item figcaption b{font:600 14px 'JetBrains Mono',monospace;color:#ffc82c}
+.bp-board>.bp-wrap h2,.bp-paste h2{font:800 26px/1.2 Archivo,'Segoe UI',sans-serif;margin:30px 0 4px}
+.bp-board>.bp-wrap p{margin:0 0 10px;color:#45444c}
+#bpCount{font-weight:700}
+#bpWarn{color:#8a3b00;font-weight:700}
+.bp-tag{display:inline-block;background:#1d1d22;color:#fff;font:600 13px 'Segoe UI',sans-serif;border-radius:6px 6px 0 0;padding:4px 12px;margin-left:16px}
+#stage{outline:3px solid #1d1d22}
+.win .bar .bp-x{font-size:26px}
+#nav button,#nav span{cursor:pointer}
+#bpOut{width:100%;min-height:240px;font:13px/1.5 'JetBrains Mono',Consolas,monospace;padding:12px;border:1.5px solid #1d1d22;border-radius:8px;background:#fff;color:#111;white-space:pre;overflow:auto;resize:vertical}
+.bp-paste{padding-bottom:60px}
+.bp-still *{animation:none!important;transition:none!important}
+.bp-still{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.bp-shelf{padding:8px 10px 26px}.bp-pair .win.mt-win{width:max-content!important}#stage .win.mt-win{width:auto!important}.bp-bar{position:static}}
+</style>
+</head>
+<body>
+<header class="bp-wrap bp-head">
+  <div>
+    <h1>Mini terminals</h1>
+    <p>Twenty little windows for your board, two for each project. Play with them here, add the ones you like to the website preview, then copy the code. Click one and use the arrows and Enter; Esc leaves. All the data in them is made-up sample data.</p>
+  </div>
+  <div class="bp-row">
+    <button type="button" class="bp-btn" id="bpMotion" aria-pressed="false">Motion: off</button>
+    <button type="button" class="bp-btn" id="bpCopy">Copy code for my site</button>
+  </div>
+</header>
+
+<div class="bp-bar"><div class="bp-wrap">
+  <div class="bp-row" id="bpFilter" role="group" aria-label="Show minis from one project"></div>
+  <div class="bp-row" style="margin-top:8px"><button type="button" class="bp-btn" id="bpJump">Go to the website board ↓</button><span id="bpSay" role="status"></span></div>
+</div></div>
+
+<section class="bp-shelf" aria-label="All twenty minis"><div class="bp-groups" id="bpGroups"></div></section>
+
+<section class="bp-board" aria-labelledby="bpBoardTitle">
+  <div class="bp-wrap">
+    <h2 id="bpBoardTitle">The website board</h2>
+    <p>Drag a window by its title bar (on a wide screen). ◐ changes the style, × takes it off. Your layout is remembered in this browser.</p>
+    <div class="bp-row" id="bpScenes" role="group" aria-label="Scene"></div>
+    <div class="bp-row" style="margin:10px 0"><span id="bpCount"></span><span id="bpWarn" role="status"></span><button type="button" class="bp-btn" id="bpReset">Reset the board</button></div>
+    <span class="bp-tag">Preview of the website, true size (900px tall)</span>
+  </div>
+  <div id="stage">
+    <div id="st"><div id="po"><div id="arch"></div><img id="pic" alt=""></div><div id="rt"><div id="hd"><h1 id="h"></h1><p class="sub" id="s"></p></div><div id="ar"></div></div></div>
+    <div id="nav"><span id="sk" hidden></span><button type="button" id="bk">Back</button><button type="button" id="nx"></button></div>
+  </div>
+</section>
+
+<section class="bp-wrap bp-paste" aria-labelledby="bpPasteTitle">
+  <h2 id="bpPasteTitle">Paste into your site</h2>
+  <p>1. Copy <code>mini-terminals.js</code> into <code>website/</code>. &nbsp;2. In <code>website/index.html</code> add the script tag. &nbsp;3. Add each line to the end of that scene's <code>w:()=&gt;…</code>.</p>
+  <textarea id="bpOut" readonly aria-label="Code to paste into the site" spellcheck="false"></textarea>
+  <div class="bp-row" style="margin-top:8px"><button type="button" class="bp-btn" id="bpCopy2">Copy code</button></div>
+</section>
+
+<script>
+/* keep the preview off the network: projects.js would otherwise ask GitHub for push dates */
+window.fetch=()=>Promise.reject(new Error('preview: offline'));
+</script>
+<script src="../website/projects.js"></script>
+<script src="mini-terminals.js"></script>
+<script>{
+/* ---------- the site's words, windows and scenes, copied from website/index.html ---------- */
+const ALL=[...PROJECTS,README].reverse();
+const ST=['diff','code','sel','dos','link','term','win9','key','err','at','sign','flap','tag','pass','stmp','air'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const word=(t,c,r,n)=>`<span class="w ${c}" style="--r:${r}deg;--n:${n}" data-t="${esc(t)}">${c==='flap'?[...t].map(q=>`<b>${esc(q)}</b>`).join(''):esc(t)}</span>`;
+// Cut a sentence up. "word:style" picks a style; otherwise it follows the seed. No style repeats back to back.
+const cut=(txt,seed=0,n0=0)=>{let last='';return txt.trim().split(/\s+/).filter(Boolean).map((p,i)=>{const m=p.match(/^(.+)::(\w+)$/);let t=m?m[1]:p,c=m?m[2]:null;if(!c){let h=seed*7+i*5;for(const q of t)h=(h*31+q.codePointAt(0))%9973;do c=ST[h++%ST.length];while(c===last||(c==='flap'&&t.length>9))}last=c;return word(t,c,((i*37+seed*13)%7)-3,n0+i)}).join('')};
+const plain=t=>t.replace(/::\w+/g,'');
+const win=(t,col,css,body,cls='')=>`<section class="win ${cls}" style="--b:${col};${css}" aria-label="${t}"><div class="bar"><span>${t}</span><button aria-label="Roll up ${t}" aria-expanded="true">_</button></div><div class="in">${body}</div></section>`;
+const clouds='<g fill="#fff" opacity=".9"><path d="M20 210q6-36 44-28 20-38 62-14 40-8 46 42z"/><path d="M230 330q6-28 36-22 16-30 50-10 34-6 38 32z"/></g>';
+let pick=1;const pv=()=>{const x=ALL[pick];return `<h2 aria-label="${x.n}">${cut(x.n.replace(/-(?=.)/g,'- '),pick+3)}</h2><p>${x.d}</p><p style="color:#5a5a66">${x.l}, ${FLOORS[x.f]}${x.p?`, pushed ${when(x.p)}`:''}</p><div class="rw">${x.live?`<a class="b" href="${x.live}">Try it live</a>`:''}<a class="b" href="${x.u}">Open the repo</a></div>`};
+const icons=['typescript','python','react','docker','kubernetes','terraform','ansible','aws','azure','gcp','cloudflare','github-actions','discord-js'];
+const SC=[
+{h:'Hello,::diff traveler!::sign',s:"I'm::sel Harry.::dos I::tag build::code web::link toys,::key Discord::at bots::term and::err cloud::pass setups.::air",c:'#62b5ee',art:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">${clouds}</svg>`,
+ pic:'../website/assets/staff.webp',alt:'Harry International mascot waving hello',css:'height:122%;left:19%;top:3%',
+ w:()=>win('whoami','#333','left:3%;top:4%;width:min(500px,60%);--r:-2deg','<p><i>$</i> whoami</p><p>harry: builder of things</p><p><i>$</i> cat stack.txt</p><p>TypeScript, Python, cloud</p><p style="margin:0"><i>$</i> _</p>','g')+win('currently.txt','#0a2a8c','right:1%;top:38%;width:min(400px,50%);--r:2deg','<p>Running an airport nobody asked for.</p><p style="margin:0">Psst: click any cut-out word to swap it. Drag the windows. Press Enter to move on.</p>')},
+{h:'Watch::flap me::stmp make::term things::win9',s:'Some::diff useful,::link some::code silly,::air all::key of::tag them::sel mine.::sign',c:'#2a1b4e',art:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><circle cx="270" cy="150" r="84" fill="#ffe08a"/><circle cx="302" cy="130" r="76" fill="#2a1b4e"/>${N(40,i=>`<circle cx="${i*97%400}" cy="${i*61%600}" r="${1.5+i%3}" fill="#ffe08a"/>`)}</svg>`,
+ pic:'../website/assets/witch.webp',alt:'Witch in a golden cloak painting light with a wand',css:'width:104%;left:2%;top:25%;filter:drop-shadow(8px 10px 0 #0006)',m:'width:74%;left:13%;top:2%',
+ w:()=>win('departures','#0b0b0c','left:1%;top:3%;width:min(390px,47%);--r:-1.5deg',`<div class="ls" id="ls">${ALL.map((x,i)=>`<button data-i="${i}">${x.n}<span>${x.f}</span></button>`).join('')}</div>`,'dk')+win('preview','#5b3b8c','right:1%;top:12%;width:min(430px,49%);--r:2deg',`<div class="pv" id="pv" aria-live="polite">${pv()}</div>`)},
+{h:'Packed::tag for::link the::dos cloud::pass',s:'Everything::key fits::diff in::stmp the::code overhead::sign locker::win9 if::term you::sel push.::flap',c:'#ffc82c',art:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><path d="M0 0h400v600H0z" fill="#ffc82c"/><g fill="#0b0b0c">${N(8,i=>`<path d="M${i*110-300} 600L${i*110+60} 0h38L${i*110-262} 600z" opacity=".09"/>`)}</g></svg>`,
+ pic:'../website/assets/staff2.webp',alt:'Airport crew member in a white vest waving',css:'height:122%;left:22%;top:4%',
+ w:()=>win('toolbox','#0f4d22','left:2%;top:3%;width:min(450px,54%);--r:-1.5deg',`<div class="kb">${icons.map(i=>`<span title="${i}"><img src="../website/assets/icons/${i}.svg" alt="${i}"></span>`).join('')}</div>`)+win('badge.png','#c8102e','right:1%;top:20%;width:min(370px,44%);--r:2.5deg','<img src="../website/assets/badge.webp" alt="Google Cloud completion badge: Managing Cloud Infrastructure with Terraform" style="width:100%;display:block">')},
+{h:'Now::sign you::code try::stmp',s:'Type::term something::err and::tag I::dos will::sel cut::air it::key up.::diff',c:'#0b2a6f',art:'<img src="../website/assets/officer.png" alt="Pixel-art immigration officer holding a stamp">',
+ w:()=>win('new_message','#c8102e','left:3%;top:4%;width:min(500px,60%);--r:-1deg',`<label for="say">Your message</label><input id="say" maxlength="70" autocomplete="off" placeholder="Nice airport you have"><div class="rw" style="margin:12px 0"><button class="b" id="shuf">Shuffle the cut-outs</button><a class="b" id="send">Post it to my board</a></div><p style="margin:0;font-size:14px">Posting opens a public GitHub issue. You can edit it first.</p>`)+win('airport_cat.gif','#1e1e2e','right:4%;top:26%;width:min(270px,33%);--r:3deg','<img src="../website/assets/cat.gif" alt="White pixel cat" style="width:100%;display:block;image-rendering:pixelated">')}];
+
+/* ---------- this page ---------- */
+const byId=Object.fromEntries(mini.list.map(m=>[m.id,m]));
+const NAMES=['Hello, traveler','Departures','Toolbox and badge','New message'];
+const KEY='mini.board';
+const narrow=()=>matchMedia('(max-width:820px)').matches;
+const say=m=>{$('bpSay').textContent=m};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const round=v=>Math.round(v*10)/10;
+
+/* ---- saved layout: {v:1, scenes:[[{id,x,y,r,s}], x4]} ---- */
+const empty=()=>SC.map(()=>[]);
+const load=()=>{const out=empty();try{
+  const v=JSON.parse(localStorage.getItem(KEY));
+  if(v&&v.v===1&&Array.isArray(v.scenes))v.scenes.slice(0,SC.length).forEach((list,i)=>{
+    if(!Array.isArray(list))return;
+    for(const m of list.slice(0,20)){
+      if(!m||!Object.hasOwn(byId,m.id)||![m.x,m.y,m.r].every(Number.isFinite))continue;
+      const p=byId[m.id];
+      out[i].push({id:p.id,x:clamp(m.x,-60,97),y:clamp(m.y,-30,95),r:clamp(m.r,-6,6),s:p.styles.some(s=>s.id===m.s)?m.s:p.style});
+    }
+  });
+}catch{}return out};
+let board=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,scenes:board}))}catch{}output()};
+
+const cssOf=m=>`left:${m.x}%;top:${m.y}%;--r:${m.r}deg`;
+const code=()=>{
+  let out='<script src="mini-terminals.js"><\/script>\n';
+  const used=board.map((l,i)=>[l,i]).filter(([l])=>l.length);
+  if(!used.length)return out+'\n// No minis on the board yet. Press "Add to board" on one above.\n';
+  out+='// ^ goes in index.html, just above <script src="projects.js">\n';
+  for(const [list,i] of used)out+=`\n// Scene ${i+1} (${NAMES[i]}): add to the end of its w:()=>...\n`+list.map(m=>`+mini('${m.id}','${cssOf(m)}','${m.s}')`).join('\n')+'\n';
+  return out;
+};
+const output=()=>{$('bpOut').value=code();counts()};
+const copy=async()=>{
+  output();const t=$('bpOut');
+  try{await navigator.clipboard.writeText(t.value);say('Copied. It is also in the box at the bottom.')}
+  catch{t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}
+    say(ok?'Copied. It is also in the box at the bottom.':'The clipboard is blocked. The code is selected at the bottom: press Ctrl+C.');if(!ok)t.scrollIntoView({block:'center'})}
+};
+$('bpCopy').onclick=$('bpCopy2').onclick=copy;
+
+/* ---- the preview ---- */
+let at=0,sd=1,tid,z=5;
+const mine=()=>{const t=$('say').value.trim();$('h').innerHTML=cut(t||'Now you try',sd)};
+const records=new WeakMap();
+function counts(){
+  const n=board[at].length;
+  $('bpCount').textContent=`Scene ${at+1}: ${n} mini${n===1?'':'s'} added.`;
+  $('bpWarn').textContent=n>2?'Getting crowded: the real board also holds 2 windows. One or two minis per scene look best.':'';
+  [...$('bpScenes').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===at);b.textContent=`${i+1}. ${NAMES[i]}${board[i].length?` (${board[i].length})`:''}`});
+}
+/* give a mini on the board its remove button and remember which saved entry it is */
+function adopt(el,rec){
+  records.set(el,rec);
+  const x=document.createElement('button');x.type='button';x.className='bp-x';x.textContent='×';x.setAttribute('aria-label','Remove '+byId[rec.id].name);
+  x.onclick=e=>{e.stopPropagation();board[at].splice(board[at].indexOf(rec),1);el.remove();save();say(`Removed ${byId[rec.id].name} from scene ${at+1}.`)};
+  el.querySelector('.bar').append(x);
+}
+const show=i=>{at=(i+SC.length)%SC.length;const c=SC[at],st=$('st');$('h').innerHTML=cut(c.h);$('s').innerHTML=cut(c.s,1,4);
+  $('arch').style.setProperty('--c1',c.c);$('arch').innerHTML=c.art;$('pic').hidden=!c.pic;if(c.pic){$('pic').src=c.pic;$('pic').alt=c.alt;$('pic').style.cssText=c.css+(narrow()&&c.m?';'+c.m:'')}
+  $('ar').innerHTML=c.w()+board[at].map(m=>mini(m.id,cssOf(m),m.s)).join('');
+  $('ar').querySelectorAll('.mt-win').forEach((el,k)=>adopt(el,board[at][k]));
+  $('nx').textContent=at===SC.length-1?'Enter the station ↵':`Enter ↵ ${at+1}/${SC.length}`;$('bk').hidden=!at;
+  if($('ls'))mark();if($('say')){$('say').oninput=mine;$('shuf').onclick=()=>{sd++;mine()};$('send').onclick=e=>e.preventDefault();$('send').href='#stage'}
+  st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop');clearTimeout(tid);tid=setTimeout(()=>st.classList.remove('pop'),1600);counts()};
+const mark=()=>[...$('ls').children].forEach((b,i)=>{b.classList.toggle('on',i===pick);b.setAttribute('aria-pressed',i===pick)});
+$('nx').onclick=()=>show(at+1);$('bk').onclick=()=>show(at-1);
+$('stage').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){const t=w.dataset.t;let c=ST[(ST.indexOf(w.classList[1])+1)%ST.length];if(c==='flap'&&t.length>9)c='tag';w.outerHTML=word(t,c,Math.random()*8-4|0,0);return}
+  const p=e.target.closest('[data-i]');if(p){pick=+p.dataset.i;mark();$('pv').innerHTML=pv();return}
+  const r=e.target.closest('.bar button');if(r){const u=r.closest('.win').classList.toggle('up');r.textContent=u?'□':'_';r.setAttribute('aria-expanded',!u)}});
+$('ar').addEventListener('pointerdown',e=>{const w=e.target.closest('.win');if(!w)return;w.style.zIndex=++z;const b=e.target.closest('.bar');if(!b||e.target.closest('button')||innerWidth<=820)return;const x=e.clientX-w.offsetLeft,y=e.clientY-w.offsetTop;let moved=false;b.setPointerCapture(e.pointerId);
+  b.onpointermove=m=>{moved=true;w.style.right='auto';w.style.width=w.offsetWidth+'px';w.style.left=m.clientX-x+'px';w.style.top=Math.max(-140,m.clientY-y)+'px'};
+  b.onpointerup=b.onpointercancel=()=>{b.onpointermove=null;const rec=records.get(w);if(!rec||!moved)return;const ar=$('ar');
+    rec.x=round(clamp(w.offsetLeft/ar.clientWidth*100,-60,97));rec.y=round(clamp(w.offsetTop/ar.clientHeight*100,-30,95));save()}});
+$('ar').addEventListener('mini:style',e=>{const rec=records.get(e.target);if(rec){rec.s=e.detail;save()}});
+
+/* ---- where a new mini goes: the spot that covers the least ---- */
+/* the site's board at 1440x900, used when this screen shows the stacked phone layout */
+const NOMINAL={W:864,H:[636,675,630,682],nav:[[613,558,267,54],[516,597,363,54],[516,552,363,54],[523,604,356,54]],
+  win:[[[26,25,500,244],[455,242,400,188]],[[9,20,390,406],[432,81,423,322]],[[17,19,450,321],[485,126,370,376]],[[26,27,500,266],[559,177,270,277]]]};
+function geometry(){
+  if(narrow())return {W:NOMINAL.W,H:NOMINAL.H[at],taken:[...NOMINAL.win[at],[...NOMINAL.nav[at],20],...board[at].map(m=>{const s=byId[m.id].size;return [m.x/100*NOMINAL.W,m.y/100*NOMINAL.H[at],s.width,s.height]})]};
+  const ar=$('ar'),a=ar.getBoundingClientRect(),n=$('nav').getBoundingClientRect();
+  return {W:ar.clientWidth,H:ar.clientHeight,taken:[...[...ar.querySelectorAll('.win')].map(e=>[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]),[n.left-a.left,n.top-a.top,n.width,n.height,20]]};
+}
+function spot(w,h){
+  const {W,H,taken}=geometry();let best=null;
+  const maxX=Math.max(0,W-w),maxY=Math.max(0,H-h-12);   /* the 12px leaves room for the tilt */
+  const covered=(x,y,g)=>taken.reduce((n,[a,b,c,d,weight=1])=>n+weight*Math.max(0,Math.min(x+w+g,a+c)-Math.max(x-g,a))*Math.max(0,Math.min(y+h+g,b+d)-Math.max(y-g,b)),0);
+  for(let y=0;;y=Math.min(maxY,y+4)){
+    for(let x=0;;x=Math.min(maxX,x+4)){
+      /* real overlap counts most, then breathing room, then low and to the left */
+      const score=covered(x,y,0)*1000+covered(x,y,10)-y+x*.05;
+      if(!best||score<best.score)best={x,y,score};
+      if(x>=maxX)break;
+    }
+    if(y>=maxY)break;
+  }
+  return {x:round(best.x/W*100),y:round(best.y/H*100)};
+}
+function addToBoard(id,styleId){
+  const p=byId[id];
+  if(board[at].length>=12){say('That scene is full. Remove one first.');return}
+  const {x,y}=spot(p.size.width,p.size.height);
+  const rec={id,x,y,r:[-2,1.5,-1,2,-1.5,1][board[at].length%6],s:styleId};
+  board[at].push(rec);
+  $('ar').insertAdjacentHTML('beforeend',mini(id,cssOf(rec),rec.s));
+  adopt($('ar').lastElementChild,rec);save();
+  say(`Added ${p.name} to scene ${at+1}.`+(board[at].length>2?' That scene is getting crowded.':''));
+}
+
+/* ---- scene switch, reset ---- */
+$('bpScenes').innerHTML=SC.map(()=>'<button type="button" class="bp-btn"></button>').join('');
+[...$('bpScenes').children].forEach((b,i)=>b.onclick=()=>show(i));
+$('bpReset').onclick=()=>{board=empty();try{localStorage.removeItem(KEY)}catch{}show(at);output();say('Board reset: only the site\'s own windows are left.')};
+$('bpJump').onclick=()=>$('bpBoardTitle').scrollIntoView({block:'start'});
+
+/* ---- the shelf ---- */
+const projects=[...new Set(mini.list.map(m=>m.project))];
+$('bpGroups').innerHTML=projects.map(p=>`<div class="bp-group" data-p="${esc(p)}"><h3>${esc(p)}</h3><div class="bp-pair">${mini.list.filter(m=>m.project===p).map((m,k)=>
+  `<figure class="bp-item" data-id="${m.id}">${mini(m.id,`--r:${k?1.2:-1.2}deg`,m.style)}<figcaption><span><b>${m.id} ${m.name}</b> · ${esc(m.about)}</span><span class="bp-style">Style: ${esc(m.styles.find(s=>s.id===m.style).name)}</span><button type="button" class="bp-btn" aria-label="Add ${m.name} to the board">Add to board</button></figcaption></figure>`).join('')}</div></div>`).join('');
+$('bpGroups').addEventListener('click',e=>{
+  const add=e.target.closest('figcaption button');
+  if(add){const item=add.closest('.bp-item');addToBoard(item.dataset.id,item.querySelector('.mt-win').dataset.style);return}
+  const r=e.target.closest('.bar button');if(r){const u=r.closest('.win').classList.toggle('up');r.textContent=u?'□':'_';r.setAttribute('aria-expanded',!u)}
+});
+$('bpGroups').addEventListener('mini:style',e=>{const item=e.target.closest('.bp-item');item.querySelector('.bp-style').textContent='Style: '+byId[item.dataset.id].styles.find(s=>s.id===e.detail).name});
+$('bpFilter').innerHTML=['All',...projects].map((p,i)=>`<button type="button" class="bp-btn" aria-pressed="${!i}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+$('bpFilter').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  [...$('bpFilter').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.bp-group').forEach(g=>{g.hidden=b.dataset.p!=='All'&&g.dataset.p!==b.dataset.p})};
+
+/* ---- motion ---- */
+let moving=!CALM;
+const motion=()=>{mini.motion(moving);document.documentElement.classList.toggle('bp-still',!moving);$('bpMotion').setAttribute('aria-pressed',moving);$('bpMotion').textContent='Motion: '+(moving?'on':'off')};
+$('bpMotion').onclick=()=>{moving=!moving;motion()};
+motion();show(0);output();
+addEventListener('load',()=>document.fonts.ready.then(counts));
+}</script>
+</body>
+</html>
