@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Project windows, set B, Harry International</title>
+<meta name="description" content="A mockup of ten small windows, two for each of five projects. Poke them and pick favourites.">
+<meta name="robots" content="noindex"><link rel="icon" href="../website/assets/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=JetBrains+Mono:wght@600;700&family=VT323&family=Besley:ital,wght@1,900&display=swap">
+<style>
+/* ---- same as index.html ---- */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--m:'JetBrains Mono',Consolas,monospace;--v:VT323,Consolas,monospace;--a:Archivo,'Segoe UI',sans-serif}
+body{margin:0;background:#23262d radial-gradient(#4c525f 1.5px,#0000 1.5px) 0 0/24px 24px;color:#1b1b1f;font:600 16px/1.6 var(--m)}
+.w{color:#1b1b1f;display:inline-block;line-height:1.2;padding:.05em .2em;rotate:var(--r);filter:drop-shadow(2px 3px 0 #0006);white-space:nowrap}
+.diff{background:#d7f5dd;color:#0f4d22;font-family:var(--m);border-left:.12em solid #2f9e4f}.code{background:#1e1e2e;color:#f5c2e7;font-family:var(--m);border-radius:4px}
+.sel{background:#b4d5fe;color:#111;font:700 1em/1.2 var(--a)}.dos{background:#0a2a8c;color:#fff;font:1.12em/1.05 var(--v)}.link{background:#fff;color:#1446c8;font-family:var(--m);text-decoration:underline;text-underline-offset:.14em}
+.term{background:#0c0f0c;color:#4dff88;font:1.12em/1.05 var(--v);border-radius:2px}.term::after{content:"_"}.win9{background:#e4e4e4;color:#111;font:1.08em/1.05 var(--v);border:2px solid #555;border-top:.2em solid #0a2a8c}
+.key{background:#f4f4f2;font:700 .94em/1.2 var(--a);border-radius:.2em;border:1px solid #b9b9bf;box-shadow:0 .11em 0 #8d8d95;padding:.04em .32em;margin-bottom:.1em}
+.err{background:#fff;color:#1b1b1f;font-family:var(--m);text-decoration:underline wavy #e5301b .06em;text-underline-offset:.12em}.at{background:#5865f2;color:#fff;font:600 .96em/1.2 var(--a);border-radius:.16em}
+.sign{background:#ffc82c;color:#0b0b0c;font:800 1em/1.2 var(--a);font-stretch:112%;border-radius:.16em;box-shadow:inset 0 0 0 .05em #ffc82c,inset 0 0 0 .08em #0b0b0c55;padding:.09em .3em}
+.flap{background:#d9d9dc;padding:.07em;border-radius:.1em;display:inline-flex;gap:.05em}.flap b{background:linear-gradient(#26262a 48%,#000 48% 52%,#17171a 52%);color:#fff;font:700 .92em/1.32 var(--m);padding:0 .1em;border-radius:.08em}
+.tag{background:#f7f8fa;color:#0b0b0c;font:800 .98em/1.2 var(--a);clip-path:polygon(.32em 0,100% 0,100% 100%,.32em 100%,0 72%,0 28%);padding:.07em .28em .07em .62em;background-image:radial-gradient(circle at .33em 50%,#23262d .09em,#e5484d .1em .15em,#0000 .16em)}
+.pass{background:#fff;color:#123f86;font:800 1em/1.2 var(--a);border-top:.17em solid #1f5fbf;border-right:.09em dotted #23262d;padding:.02em .3em}
+.stmp{color:#c8321f;background:#fff8e6;font:800 .9em/1.15 var(--a);border:.07em solid;outline:.03em solid;outline-offset:-.15em;border-radius:.12em;padding:.12em .34em}
+.air{background:#fff;color:#0b2a6f;font:italic 900 .92em/1.25 Besley,Georgia,serif;border:.13em solid;border-image:repeating-linear-gradient(-45deg,#1f5fbf 0 .2em,#fff .2em .3em,#e5301b .3em .5em,#fff .5em .6em) 9;padding:0 .26em}
+.win{position:relative;border:2px solid #555;border-radius:8px;overflow:hidden;box-shadow:8px 10px 0 #0007;rotate:var(--r);background:#f4f4f2}.win:hover,.win:focus-within{rotate:0deg}.mo .win{transition:rotate .2s}
+.bar{display:flex;align-items:center;gap:8px;background:var(--b,#333);color:#fff;font:24px/1 var(--v);padding:0 0 0 14px;user-select:none}.bar span{flex:1}.bar button{width:44px;height:40px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.bar button:hover{background:#fff3}
+.in{padding:14px 18px 18px}.up .in{display:none}.in p{margin:0 0 10px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;background:#fff;color:#111;border:1px solid #b9b9bf;border-bottom:5px solid #8d8d95;border-radius:9px;font:700 16px var(--a);text-decoration:none;cursor:pointer}.b:hover{background:#ffc82c}.b:active{border-bottom-width:2px;margin-top:3px}.rw{display:flex;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid #ffc82c;outline-offset:2px}
+/* ---- this page only ---- */
+.in{font-size:15px;line-height:1.45}.in svg{display:block;width:100%;height:auto}.in .st{margin:12px 0 0;min-height:44px}.b[aria-pressed=true]{background:#ffc82c;border-bottom-width:2px;margin-top:3px}.b.p{background:var(--b);color:#fff;border-color:#0004}.b.p:hover{background:#ffc82c;color:#111}.in input{font:600 16px var(--m);color:#111}
+main{max-width:1240px;margin:auto;padding:44px 28px 130px;color:#f4f4f2}
+header{text-align:center}h1,h2{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 11px}h1{justify-content:center;font-size:clamp(36px,5vw,68px)}h2{font-size:clamp(28px,3.4vw,44px)}
+header p{margin:22px 0 16px}#mo i{width:38px;height:22px;border-radius:11px;background:#6b6b75;margin-left:10px;padding:3px}#mo i::after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff}#mo[aria-checked=true] i{background:#14713a}#mo[aria-checked=true] i::after{margin-left:16px}
+section.pr{margin-top:84px}.pr>p{margin:14px 0;max-width:70ch}.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:38px;align-items:start}
+article{display:grid;justify-items:center}article .win{width:min(var(--w),100%)}:where(.win){color:#1b1b1f}.cap{width:min(var(--w),100%);margin-top:30px;font-size:15px}
+.cap h3{margin:0 0 6px;font:700 17px var(--m);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.cap h3 b{color:#ffc82c}.kind{font:700 14px/1 var(--a);padding:5px 9px;border-radius:5px;background:#9fd8ff;color:#0b2a4f}.kind.s{background:#ffb3d1;color:#4f0b2a}
+.cap p{margin:0 0 10px}.cap .why{color:#c9cdd6}
+#picks{position:fixed;z-index:50;left:0;right:0;bottom:0;background:#f4f4f2;border-top:3px solid #ffc82c;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding:8px 14px}#picks input{width:min(420px,100%);min-height:44px;border:2px solid #555;border-radius:6px;padding:0 10px;font:600 15px var(--m)}
+@media(max-width:1000px){.duo{grid-template-columns:1fr}}
+@media(max-width:820px){main{padding:30px 14px 150px}.win{box-shadow:5px 6px 0 #0007}article .win,.cap{width:100%}.in{padding:12px 13px 15px}section.pr{margin-top:64px}#picks{gap:4px 12px}}
+</style></head><body><main><header><h1 id="h"></h1><p>Two windows for each of five projects. Poke them all, then pick the ones worth keeping.</p><button class="b" id="mo" role="switch">Motion<i></i></button></header><div id="all"></div></main>
+<aside id="picks" aria-label="Your picks"><span id="n" role="status"></span><button class="b" id="copy">Copy my picks</button><input id="fall" readonly hidden aria-label="Your picks, ready to copy by hand"></aside>
+<noscript><p style="color:#fff;padding:20px">These windows are made of JavaScript. Without it there is only this sentence.</p></noscript>
+<script src="../website/projects.js"></script><script>{
+const ST=['diff','code','sel','dos','link','term','win9','key','err','at','sign','flap','tag','pass','stmp','air'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const word=(t,c,r,n)=>`<span class="w ${c}" style="--r:${r}deg;--n:${n}" data-t="${esc(t)}">${c==='flap'?[...t].map(q=>`<b>${esc(q)}</b>`).join(''):esc(t)}</span>`;
+const cut=(txt,seed=0,n0=0)=>{let last='';return txt.trim().split(/\s+/).filter(Boolean).map((p,i)=>{const m=p.match(/^(.+)::(\w+)$/);let t=m?m[1]:p,c=m?m[2]:null;if(!c){let h=seed*7+i*5;for(const q of t)h=(h*31+q.codePointAt(0))%9973;do c=ST[h++%ST.length];while(c===last||(c==='flap'&&t.length>9))}last=c;return word(t,c,((i*37+seed*13)%7)-3,n0+i)}).join('')};
+const win=(t,col,css,body,cls='')=>`<section class="win ${cls}" style="--b:${col};${css}" aria-label="${t}"><div class="bar"><span>${t}</span><button aria-label="Roll up ${t}" aria-expanded="true">_</button></div><div class="in">${body}</div></section>`;
+
+/* ---- what every window shares ---- */
+let motion=!CALM;                       // the switch at the top changes this; <html class="mo"> lets css animate
+const IDEAS=[],idea=o=>IDEAS.push(o);
+const any=a=>a[Math.random()*a.length|0];
+const btn=(f,t,x='')=>`<button class="b" data-f="${f}" ${x}>${t}</button>`,main=(f,t)=>btn(f,t).replace('"b"','"b p"');  // main() is the coloured one
+// Fills a window: a picture that gets repainted (keeping keyboard focus), fixed html below it, and one spoken status line.
+// Every button carries data-f, and act(f) is called when it is pressed.
+const stage=(el,act,fixed='')=>{el.innerHTML=`<div class="v"></div>${fixed}<p class="st" role="status"></p>`;
+  const v=el.querySelector('.v'),st=el.querySelector('.st');
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)act(b.dataset.f)});
+  return{paint(h){const a=document.activeElement,f=v.contains(a)&&a.dataset.f;v.innerHTML=h;if(f)(v.querySelector(`[data-f="${f}"]`)||v.querySelector('[data-f]'))?.focus({preventScroll:true})},say(t){st.textContent=t}}};
+
+/* ==== terra@home ==== */
+// B1. The server is disposable, the plug-in drive is not. State: which files sit where, and whether the playbook has run.
+idea({k:'rebuild',p:'terra@home',kind:'shows',t:'rebuild_day.exe',col:'#1f6b45',w:530,
+does:'Tap a file to move it between the server and the plug-in drive, then press Recreate and see what is left.',
+why:'Terraform can delete the server and build it again from the same files, because the data lives on a separate virtual drive. An Ansible playbook then opens that drive and sets up the services.',
+css:`.rebuild{background:#e6f2dc;
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .box{border:2px solid #1f6b45;border-radius:10px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:6px}
+ .box.dr{border-style:dashed;border-color:#8a5a00;background:#fff6dc}.two .shut .f{background:repeating-linear-gradient(45deg,#ffeebf 0 8px,#fff6dc 8px 16px);cursor:not-allowed}
+ b{font:800 16px/1.2 var(--a)}small{font-size:14px;line-height:1.3;min-height:37px}
+ .f{min-height:42px;border:0;border-radius:6px;background:#1f6b45;color:#fff;font:600 14px/1.2 var(--m);padding:5px 9px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.f:hover{background:#134a2e}
+ .dr .f{background:#ffd873;color:#3a2600}.dr .f:hover{background:#ffc82c}
+ .files{display:grid;gap:6px;align-content:start;min-height:90px}.rw{margin-top:12px}
+ .mo & .new{animation:rebuild-pop .5s cubic-bezier(.2,1.6,.5,1) backwards;transform-origin:50% 100%;transform-box:fill-box}
+}@keyframes rebuild-pop{from{transform:scale(1,0)}}`,
+go(el){
+  const NAMES=['212 photos of one pigeon','soup_FINAL_final2','list of lists','apology to the printer','passport of a goose','song about Tuesday'];
+  let no=1,ready=true,next=4,fresh=false,files=[{n:NAMES[0],on:'dr'},{n:NAMES[1],on:'vm'},{n:NAMES[2],on:'vm'}];
+  const art=()=>`<svg viewBox="0 2 500 104" role="img" aria-label="Server number ${no} standing on a small planet, with a drive plugged into it">
+    <circle cx="140" cy="222" r="150" fill="#4aa3df"/><path d="M40 112q40-34 80-32t30 24H40zM170 90q40 0 62 24h-70z" fill="#5fbf6a"/>
+    <path d="M190 74c60 30 90 30 158 4" fill="none" stroke="#333" stroke-width="5"/>
+    <g class="${fresh?'new':''}"><rect x="98" y="8" width="92" height="74" rx="7" fill="#2b3a33"/>${N(3,i=>`<rect x="107" y="${17+i*20}" width="74" height="14" rx="3" fill="#4a6156"/><circle cx="172" cy="${24+i*20}" r="4.5" fill="${ready?'#7dff9b':'#ff8a5c'}"/>`)}</g>
+    <rect x="344" y="44" width="110" height="48" rx="8" fill="#ffc82c" stroke="#8a5a00" stroke-width="3"/><path d="M358 60h52M358 74h34" stroke="#8a5a00" stroke-width="4"/><circle cx="436" cy="68" r="6" fill="${ready?'#14713a':'#8a5a00'}"/></svg>`;
+  const list=on=>`<div class="files">${files.map((f,i)=>f.on===on?`<button class="f" data-f="f${i}" aria-label="${f.n}, on the ${on==='vm'?'server':'drive'}. Move it">${f.n}</button>`:'').join('')||'<span>Nothing here.</span>'}</div>`;
+  const draw=()=>{paint(`${art()}<div class="two">
+    <div class="box"><b>Server no. ${no}</b><small>${ready?'Set up, with every service running.':'Brand new and empty. Nothing set up.'}</small>${list('vm')}</div>
+    <div class="box dr ${ready?'':'shut'}"><b>Plug-in drive</b><small>${ready?'Open. Has outlived every server so far.':'Plugged in, not opened yet.'}</small>${list('dr')}</div></div>
+    <div class="rw">${main('make','Recreate')}${btn('play','Run the playbook')}${btn('more','New file')}</div>`);fresh=false};
+  const act=f=>{
+    if(f==='make'){const lost=files.filter(x=>x.on==='vm').map(x=>x.n);files=files.filter(x=>x.on==='dr');no++;ready=false;fresh=true;draw();
+      say(`Server no. ${no-1} is gone, no. ${no} is built. ${lost.length?'Lost: '+lost.join(', ')+'.':'Nothing was lost.'} Now run the playbook.`)}
+    else if(f==='play'){const was=ready;ready=true;draw();say(was?'Already set up. Running it again does your files no harm.':`Drive opened, services set up. ${files.length} file${files.length===1?'':'s'} waiting, as if nothing happened.`)}
+    else if(f==='more'){if(files.length>5)return say('That is plenty of files for one planet.');
+      let n;do n=NAMES[next++%NAMES.length];while(files.some(x=>x.n===n));files.push({n,on:'vm'});draw();say(`Saved "${n}" on the server. Risky.`)}
+    else{const x=files[+f.slice(1)];if(!ready)return say('The new server has not opened the drive yet. Run the playbook first.');
+      x.on=x.on==='vm'?'dr':'vm';draw();say(x.on==='dr'?`"${x.n}" is safe on the drive.`:`"${x.n}" now lives and dies with server no. ${no}.`)}};
+  const{paint,say}=stage(el,act);draw();say('Two files are on the server. One is on the drive. Feeling lucky?')}});
+
+// B2. Bake, eat, repeat; only the jar has to last. State: grams in the jar, its age, the loaf on the table.
+idea({k:'bread',p:'terra@home',kind:'sideways',t:'sunday_bread.txt',col:'#8a4b1f',w:410,
+does:'Slide to choose how much of the jar goes into the dough, bake, eat, feed the jar, and do it all again.',
+why:'The loaf is the server: made from a written recipe, used up, and baked again the same way without tears. The jar is the separate drive: the one thing you keep, because no recipe can bring back what is in it.',
+css:`.bread{background:#fbe6c8;
+ .in{background:linear-gradient(#c8321f22 50%,#0000 50%) 0 0/28px 28px,linear-gradient(90deg,#c8321f22 50%,#0000 50%) 0 0/28px 28px}
+ .card{background:#fffdf5;border:1px solid #d8b98a;padding:8px 12px;font-size:14px;rotate:-1deg;box-shadow:2px 3px 0 #8a4b1f44}
+ label{display:block;background:#fffdf5;border-radius:8px;padding:6px 12px 0;margin:10px 0}
+ input{width:100%;height:40px;margin:0;accent-color:#8a4b1f;cursor:pointer}
+ .st{background:#fffdf5;border-radius:8px;padding:8px 12px}
+ .mo & .loaf{animation:bread-up .7s cubic-bezier(.2,1.5,.5,1) backwards;transform-origin:50% 100%;transform-box:fill-box}
+ .mo & .bub{animation:bread-bub 2.4s infinite ease-in-out}
+}@keyframes bread-up{from{transform:scale(.7,.2)}}@keyframes bread-bub{50%{transform:translateY(-5px)}}`,
+go(el){
+  let jar=120,age=9,loaf=0,ate=0,crumbs=false;
+  const act=f=>{
+    if(f==='bake'){if(!jar)return say('The jar is empty. Mix flour and water and wait. This is the sad part.');if(loaf)return say('There is already a loaf on the table. Eat that one first.');
+      loaf=Math.min(+sl.value,jar);jar-=loaf;age++;crumbs=false;draw();say(jar?`Out of the oven. Same card, same loaf. ${jar} g stays in the jar.`:'Enormous loaf! But that was the whole jar, so there is nothing to start the next one from.')}
+    else if(f==='eat'){if(!loaf)return say('You eat a crumb and look around for more.');loaf=0;ate++;crumbs=true;draw();say(`Gone. ${ate} loa${ate===1?'f':'ves'} eaten, nobody mourns ${ate===1?'it':'them'}. ${jar?'The jar carries on.':'The empty jar, however.'}`)}
+    else{if(jar){const was=jar;jar=Math.min(240,jar*2);age++;draw();say(was===240?'Fed. It climbed out a little. It is full.':`Fed. ${was} g became ${jar} g. It burped.`)}
+      else{jar=40;age=1;draw();say('A new jar, day 1. It will taste of flour until it has lived a bit.')}}};
+  const{paint,say}=stage(el,act,`<label><span></span><input type="range" min="20" step="20" aria-label="Grams of starter for the dough"></label><div class="rw">${main('bake','Bake')}${btn('eat','Eat the loaf')}${btn('feed','Feed the jar')}</div>`);
+  const sl=el.querySelector('input'),lab=el.querySelector('label span');
+  const mark=()=>{lab.textContent=jar?`Into the dough: ${sl.value} of ${jar} g`+(+sl.value===jar?' (all of it?)':''):'Nothing to scoop'};
+  const draw=()=>{const h=jar?16+jar*.42:0,s=.55+loaf/300;sl.max=Math.max(20,jar);sl.disabled=!jar;mark();el.querySelector('[data-f=feed]').textContent=jar?'Feed the jar':'Start a new jar';
+    paint(`<p class="card">Flour, water, salt, a scoop of jar.</p>
+    <svg viewBox="0 5 370 150" role="img" aria-label="A jar with ${jar} grams of starter, day ${age}, and ${loaf?'a loaf':crumbs?'crumbs':'an empty board'}">
+      <rect y="140" width="370" height="24" rx="5" fill="#a8652f"/><path d="M0 150h370" stroke="#8a4b1f" stroke-width="2"/>
+      <rect x="28" y="20" width="96" height="120" rx="14" fill="#fff" stroke="#6b8a94" stroke-width="4"/>${jar?`<rect x="33" y="${135-h}" width="86" height="${h}" rx="9" fill="#e9cf9f"/>${N(7,i=>`<circle class="bub" style="animation-delay:${-i*.4}s" cx="${44+i*11}" cy="${131-(i*37%Math.max(8,h-14))}" r="${2.5+i%3}" fill="#fff8e6"/>`)}`:''}
+      <rect x="22" y="8" width="108" height="16" rx="5" fill="#c8321f"/><rect x="44" y="50" width="64" height="28" fill="#fffdf5" stroke="#d8b98a"/><text x="76" y="70" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#5a2c0c">day ${age}</text>
+      <rect x="166" y="130" width="186" height="10" rx="5" fill="#d9a05f"/>
+      ${loaf?`<g transform="translate(259 131) scale(${s})"><g class="loaf"><path d="M-78 0q-14-62 78-64T78 0z" fill="#b8641f"/><path d="M-70-8q0-48 70-50t70 50q-70-14-140 0z" fill="#d98a3a"/><path d="M-38-22q8-18 24-26M-8-20q8-20 24-28M24-20q6-16 18-24" fill="none" stroke="#ffe7bd" stroke-width="7" stroke-linecap="round"/></g></g>`:crumbs?N(9,i=>`<circle cx="${190+i*47%140}" cy="${127-i%3*2}" r="${2+i%2}" fill="#b8641f"/>`):''}</svg>`)};
+  sl.oninput=mark;draw();sl.value=60;mark();say('The jar is nine days old and slightly alive.')}});
+
+/* ==== devops-capstone ==== */
+// B3. The API as a hotel desk. handle() follows service/routes.py and models.py, including the order of its checks.
+idea({k:'desk',p:'devops-capstone',kind:'shows',t:'front_desk.exe',col:'#8c1d40',w:560,
+does:'Choose what to ask, who to ask about and how to fill in the form, then ring the bell. The desk answers with a number.',
+why:'These are the service’s real rules: the same four requests, the same required fields, and the same status codes for each mistake. Removing an account that does not exist really does answer 204.',
+css:`.desk{background:#f7c9cb;
+ .top{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+ .holes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#6b2f1a;padding:7px;border-radius:8px;height:162px}
+ .hole{background:#3c170b;color:#ffe3c2;border-radius:16px 16px 3px 3px;padding:6px 4px 2px;text-align:center;font:700 14px/1.1 var(--a);overflow:hidden}.hole i{display:block;font:20px/1 var(--v);color:#ffc82c}
+ .ans{background:#fffaf0;border:3px double #8c1d40;border-radius:8px;display:grid;place-content:center;text-align:center;padding:4px}.ans b{font:800 58px/1 var(--a);color:#8c1d40}.ans.ok b{color:#14713a}.ans span{font:700 15px/1.2 var(--a)}
+ .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pick .b{padding:0 11px;font-size:15px}
+ select{font:600 15px var(--m);min-height:44px;border:2px solid #8c1d40;border-radius:6px;background:#fff;color:#111;padding:0 6px;flex:1 1 190px}
+ .slip{display:flex;flex-wrap:wrap;gap:0 14px;background:#fffaf0;border-radius:8px;padding:2px 12px;margin-top:10px;font-size:14px}.slip label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}.slip input{width:20px;height:20px;accent-color:#8c1d40}
+ .mo & .ding{animation:desk-ding .4s}
+ @media(max-width:480px){.top{grid-template-columns:1fr}.holes{height:142px}.ans{grid-auto-flow:column;gap:12px;align-items:center;min-height:62px}.ans b{font-size:44px}}
+}@keyframes desk-ding{30%{transform:rotate(-3deg) scale(1.05)}65%{transform:rotate(2deg)}}`,
+go(el){
+  const VERBS={GET:'look up',POST:'move in',PUT:'change',DELETE:'move out'},WORDS={200:'OK',201:'Created',204:'No Content',400:'Bad Request',404:'Not Found',405:'Method not Allowed',415:'Unsupported media type'};
+  const QUEUE=['Sir Spoon','A Moth','Count Down','Lost Glove','Dr Pudding','Two Owls'],slips={name:1,email:1,address:1,phone_number:0,paper:1};
+  let guests=new Map([[1,'Gus the Goose'],[2,'Lady Teapot'],[3,'A Lamp']]),next=4,verb='GET',id='',ans=null,ding=false;
+  // One request in, [status, plain words] out.
+  const BELL='<svg viewBox="0 0 80 56" style="width:80px" aria-hidden="true"><path d="M36 4h8v10h-8z" fill="#8a5a00"/><path d="M10 44a30 30 0 0 1 60 0z" fill="#ffc82c" stroke="#8a5a00" stroke-width="3"/><path d="M4 46h72v8H4z" fill="#6b2f1a"/><path d="M22 36q3-10 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+  const handle=()=>{const who=guests.get(+id),missing=['name','email','address'].find(x=>!slips[x]);
+    const form=()=>!slips.paper?[415,'Written on a napkin. The desk reads JSON and nothing else.']:missing?[400,`Invalid Account: missing ${missing}. It stops at the first gap it finds.`]:null;
+    if(!id){
+      if(verb==='GET')return[200,`Everyone staying here: ${[...guests.values()].join(', ')||'nobody. An empty list is still an answer'}.`];
+      if(verb!=='POST')return[405,`You cannot ${VERBS[verb]} the entire hotel at once. Pick a room.`];
+      const bad=form();if(bad)return bad;const n=QUEUE[(next-4)%QUEUE.length];guests.set(next,n);return[201,`${n} moved in and got number ${next++}.${slips.phone_number?'':' No phone, no problem.'}`]}
+    if(verb==='POST')return[405,'New guests ask at the desk itself, not at somebody’s door.'];
+    if(verb==='DELETE'){guests.delete(+id);return[204,who?`${who} has left. The desk says nothing more about it.`:'Nobody was there. The desk calls that done anyway.']}
+    if(!who)return[404,`Account with id [${id}] could not be found.`];
+    if(verb==='GET')return[200,`Number ${id} is ${who}. Seems nice.`];
+    const bad=form();if(bad)return bad;const n=who.endsWith(' in a hat')?who.slice(0,-9):who+' in a hat';guests.set(+id,n);return[200,`Number ${id} is now ${n}.`]};
+  const act=f=>{if(f==='ring'){ans=handle();ding=true;draw();say(ans[1])}else if(VERBS[f]){verb=f;if(f==='POST')id='';else if(!id&&f!=='GET')id='1';ans=null;draw();say(`Ready to ${VERBS[f]}. Ring when you are.`)}};
+  const draw=()=>{const g=[...guests].slice(-6),ids=Array.from({length:next-1},(_,i)=>i+1).slice(-8);paint(`<div class="top"><div class="holes">${N(6,i=>`<div class="hole">${g[i]?`<i>${g[i][0]}</i>${g[i][1]}`:''}</div>`)}</div>
+    <div class="ans ${ans&&ans[0]<300?'ok':''} ${ding?'ding':''}"><b>${ans?ans[0]:BELL}</b><span>${ans?WORDS[ans[0]]:'Please ring'}</span></div></div>
+    <div class="pick">${Object.keys(VERBS).map(v=>btn(v,v,`aria-pressed="${v===verb}" title="${VERBS[v]}"`)).join('')}
+    <select data-s aria-label="Who is it about?"><option value="">/accounts (the desk)</option>${[...ids,99].map(i=>`<option value="${i}" ${id==i?'selected':''}>/accounts/${i}${guests.has(i)?'':' (nobody)'}</option>`).join('')}</select></div>
+    ${verb==='POST'||verb==='PUT'?`<div class="slip">${Object.keys(slips).map(s=>`<label><input type="checkbox" data-c="${s}" ${slips[s]?'checked':''}>${{paper:'written as JSON',phone_number:'phone (optional)'}[s]||s}</label>`).join('')}</div>`:''}
+    <div class="pick">${main('ring','Ring the bell')}</div>`);ding=false};
+  el.addEventListener('change',e=>{if(e.target.dataset.c)slips[e.target.dataset.c]=+e.target.checked;else if('s'in e.target.dataset)id=e.target.value});
+  const{paint,say}=stage(el,act);draw();say('GET looks up, POST moves in, PUT changes, DELETE moves out.')}});
+
+// B4. Look inside every egg before the crate leaves. State: five eggs, the lamp position, which ones are sent back.
+idea({k:'eggs',p:'devops-capstone',kind:'sideways',t:'egg_candling.exe',col:'#7a2e00',w:470,
+does:'Slide the lamp behind the eggs to see inside, mark the bad ones Back, then close the crate.',
+why:'Every change pushed to this project’s main branch is held up to the same light: an automatic check reads the code for faults, then the tests look at how it behaves. One bad egg and the whole crate is marked failed, and nothing had to break in front of a customer.',
+css:`.eggs{background:#1a1310;color:#ffe3c2;
+ svg{touch-action:pan-y;cursor:ew-resize;border-radius:8px;background:#0d0907}
+ input{width:100%;height:40px;margin:4px 0;accent-color:#ff9a3c;cursor:ew-resize}
+ .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.row button{min-height:44px;border:2px solid #7a5a3c;border-radius:8px;background:#33251c;color:#ffe3c2;font:700 15px var(--a);padding:0;cursor:pointer}.row button[aria-pressed=true]{background:#ffb35c;color:#1a1310;border-color:#ffb35c}
+ .mo & .lit{animation:eggs-flick 3s infinite}.mo & .duck{animation:eggs-bob 1.6s infinite ease-in-out}
+}@keyframes eggs-flick{47%{opacity:1}50%{opacity:.86}53%{opacity:1}}@keyframes eggs-bob{50%{transform:translateY(-3px)}}`,
+go(el){
+  const EGG='M0-42C20-42 31-12 31 8C31 28 17 40 0 40S-31 28-31 8C-31-12-20-42 0-42Z';
+  const KIND={one:['one calm yolk',1,'<circle cy="8" r="14" fill="#d9480f"/>'],two:['two yolks, both polite',1,'<circle cx="-9" cy="2" r="11" fill="#d9480f"/><circle cx="9" cy="15" r="11" fill="#d9480f"/>'],
+    crack:['a crack all the way round',0,'<circle cy="8" r="14" fill="#d9480f"/><path d="M-30-2l12 7 6-12 12 11 9-12 9 11 13-8" fill="none" stroke="#4a1500" stroke-width="3.5"/>'],none:['nothing in it at all',0,'<ellipse cy="-24" rx="15" ry="7" fill="#fff3c4"/>'],
+    duck:['a rubber duck',0,'<g class="duck" fill="#5a2000"><ellipse cy="16" rx="17" ry="11"/><circle cx="7" cy="-2" r="9"/><path d="M14-4l11 4-10 4z"/></g>'],clock:['a small clock, running late',0,'<circle cy="6" r="16" fill="none" stroke="#5a2000" stroke-width="5"/><path d="M0-4V6l8 5" fill="none" stroke="#5a2000" stroke-width="4"/>']};
+  let eggs,back,done,clean=0,lamp=0;
+  const at=i=>47+i*84,name=i=>KIND[eggs[i]][0];
+  const deal=()=>{const bad=['crack','none','duck','clock'].sort(()=>Math.random()-.5).slice(0,1+(Math.random()*3|0));eggs=[...bad,...N(5-bad.length,()=>any(['one','one','two'])+' ').trim().split(' ')].sort(()=>Math.random()-.5);back=new Set;done=false};
+  const move=v=>{lamp=Math.max(0,Math.min(100,v));const x=20+lamp*3.9;sl.value=lamp;el.querySelector('.spot')?.setAttribute('cx',x);el.querySelector('.lamp')?.setAttribute('transform',`translate(${x} 0)`);
+    const i=[0,1,2,3,4].find(n=>Math.abs(at(n)-x)<26);sl.setAttribute('aria-valuetext',i===undefined?'Between eggs':`Egg ${i+1}: ${name(i)}`)};
+  const draw=()=>{paint(`<svg viewBox="0 0 430 170" role="img" aria-label="Five eggs in a dark room with a lamp behind them"><defs><radialGradient id="eg-g"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="eg-l"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient><mask id="eg-m" maskUnits="userSpaceOnUse" x="0" y="0" width="430" height="170">${done?'<rect width="430" height="170" fill="#fff"/>':'<circle class="spot" cy="78" r="56" fill="url(#eg-g)"/>'}</mask></defs>
+    <g mask="url(#eg-m)"><rect width="430" height="170" fill="#5c2a08"/></g>${eggs.map((_,i)=>`<path transform="translate(${at(i)} 78)" d="${EGG}" fill="#54382a" stroke="#6b4a39" stroke-width="2"/>`).join('')}
+    <g mask="url(#eg-m)" class="lit">${eggs.map((k,i)=>`<g transform="translate(${at(i)} 78)"><path d="${EGG}" fill="url(#eg-l)"/>${KIND[k][2]}</g>`).join('')}</g>
+    ${eggs.map((_,i)=>back.has(i)?`<path transform="translate(${at(i)} 78)" d="M-22-30L22 30M22-30L-22 30" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`:'').join('')}
+    <path d="M0 122h430v10H0z" fill="#7a5a3c"/><g class="lamp" ${done?'opacity="0"':''}><path d="M-9 168v-18h18v18z" fill="#c9cdd6"/><path d="M0 134q11 10 0 17q-11-7 0-17z" fill="#ffc82c"/></g></svg>`);
+    el.querySelector('.row').innerHTML=eggs.map((_,i)=>`<button data-f="e${i}" aria-pressed="${back.has(i)}" aria-label="Egg ${i+1}, send back">${back.has(i)?'Back':'Keep'}</button>`).join('');el.querySelector('[data-f=go]').textContent=done?'Next five eggs':'Close the crate';move(lamp)};
+  const act=f=>{if(f==='go'){if(done){deal();draw();return say('Five new eggs. They all say they are fine.')}
+      const slip=eggs.findIndex((k,i)=>!KIND[k][1]&&!back.has(i)),fuss=[...back].find(i=>KIND[eggs[i]][1]);done=true;draw();
+      if(slip>=0){clean=0;say(`Crate stopped. Egg ${slip+1} had ${name(slip)}. One is enough to hold all five.`)}else{clean++;say(`Crate approved. Clean crates in a row: ${clean}.`+(fuss===undefined?' Not one egg was broken to find out.':` Though egg ${fuss+1} was fine: ${name(fuss)}.`))}}
+    else{if(done)return say('That crate is closed. Take the next five.');const i=+f[1];back.has(i)?back.delete(i):back.add(i);const b=()=>el.querySelector(`[data-f=e${i}]`);const had=document.activeElement===b();draw();if(had)b().focus({preventScroll:true})}};
+  const{paint,say}=stage(el,act,`<input type="range" value="0" min="0" max="100" step="2" aria-label="Lamp position"><div class="row"></div><div class="rw">${main('go','Close the crate')}</div>`);
+  const sl=el.querySelector('input');sl.oninput=()=>move(+sl.value);
+  const drag=e=>{if(e.pointerType==='mouse'||e.buttons){const s=el.querySelector('svg'),r=s.getBoundingClientRect();if(e.target.closest('svg'))move(((e.clientX-r.left)/r.width*430-20)/3.9)}};el.addEventListener('pointermove',drag);el.addEventListener('pointerdown',drag);
+  deal();draw();say('One yolk or two is fine. Cracks, gaps and lodgers go back.')}});
+
+/* ==== az-opencode-serverless ==== */
+// B5. What the robot knows against what is stored outside its box. State: awake or not, the live chats, how many are saved.
+idea({k:'robot',p:'az-opencode-serverless',kind:'shows',t:'sleepy_robot.gif',col:'#3546b8',w:540,
+does:'Give the robot small jobs, let a minute pass or don’t, then put it to sleep or pull the plug. Knock to see what it remembers.',
+why:'The agent’s container can shut down completely when nobody is using it. Conversations are copied to outside storage about once a minute and once more on a normal shutdown, then loaded back before it starts. After a sudden stop, anything newer than the last copy can be lost.',
+css:`.robot{background:#dde4ff;
+ .scene{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center}
+ .notes{display:grid;gap:5px;align-content:start;height:196px;margin:0;padding:0;list-style:none;overflow:hidden}.notes li{border-radius:6px;padding:4px 9px;font-size:14px;line-height:1.3;background:#fff;border:2px solid #3546b8}.notes li:not(:has(b)){border:0;background:none;padding:0 9px}.notes li.un{border:2px dashed #a3195b;background:#fff0f6}
+ .notes b{float:right;font:700 14px/1.3 var(--a);color:#3546b8;margin-left:8px}.notes .un b{color:#a3195b}
+ .rw .b{padding:0 12px;font-size:15px}
+ .clock{height:14px;border-radius:7px;background:#b7c2f5;overflow:hidden;margin:10px 0 12px}.clock i{display:block;height:100%;width:0;background:#3546b8}
+ .mo & .z{animation:robot-z 2.4s infinite}.mo & .z+.z{animation-delay:.8s}.mo & .fresh{animation:robot-in .3s}
+ @media(max-width:480px){.scene{grid-template-columns:1fr;justify-items:center}.scene svg{width:120px}.notes{width:100%;height:184px}}
+}@keyframes robot-z{from{opacity:0;transform:translateY(8px)}60%{opacity:1}to{opacity:0;transform:translateY(-10px)}}@keyframes robot-in{from{opacity:0;translate:20px 0}}`,
+go(el){
+  const JOBS=[['Name this variable','Kevin.'],['Fix the bug','Found two. Kept the nicer one.'],['Write a test','It passed. Suspicious.'],['Tidy the folder','Hid the folder.'],['Explain this code','It was here when I arrived.'],['Make it faster','Removed the loading bar.']];
+  let awake=true,chats=[JOBS[0],JOBS[1]],saved=1,next=2,sec=0,fresh=false;
+  const face=()=>`<svg viewBox="0 0 190 190" role="img" aria-label="${awake?'A robot at work in a cardboard box':'A cardboard box with a sleeping robot in it'}">
+    ${awake?`<path d="M95 34V16" stroke="#3546b8" stroke-width="5"/><circle cx="95" cy="13" r="8" fill="#ffc82c"/><rect x="45" y="34" width="100" height="78" rx="18" fill="#8b9bf0" stroke="#3546b8" stroke-width="4"/><rect x="58" y="50" width="74" height="40" rx="12" fill="#16205e"/><circle cx="78" cy="70" r="7" fill="#7dffce"/><circle cx="112" cy="70" r="7" fill="#7dffce"/>`
+    :`<rect x="45" y="78" width="100" height="60" rx="18" fill="#a9b0cc" stroke="#59628f" stroke-width="4"/><path d="M68 98q8 7 16 0M106 98q8 7 16 0" fill="none" stroke="#2a3158" stroke-width="4" stroke-linecap="round"/><g fill="#3546b8" font-family="VT323,monospace"><text class="z" x="128" y="66" font-size="34">z</text><text class="z" x="148" y="42" font-size="46">z</text></g>`}
+    <path d="M18 108h154l-12 74H30z" fill="#d9a05f" stroke="#7a4b17" stroke-width="4"/><path d="M18 108l-14 22 20 8M172 108l14 22-20 8" fill="#c48a48" stroke="#7a4b17" stroke-width="4" stroke-linejoin="round"/><path d="M80 132h30v16H80z" fill="#fff3d9"/></svg>`;
+  const draw=()=>{const shown=chats.slice(-3),off=chats.length-shown.length;paint(`<div class="scene">${face()}<ul class="notes" aria-label="${awake?'What the robot knows':'What is in storage'}">
+    ${off?`<li>${off} older job${off>1?'s':''}</li>`:''}${shown.map((c,i)=>{const s=off+i<saved;return`<li class="${s?'':'un'} ${fresh&&i===shown.length-1?'fresh':''}"><b>${s?'saved':'in its head'}</b>${c[0]}: ${c[1]}</li>`}).join('')||'<li>Blank. It has never met you.</li>'}</ul></div>
+    <div class="clock" aria-hidden="true"><i></i></div><div class="rw">${awake?main('ask','Give it a job')+btn('min','A minute passes')+btn('nap','Let it sleep')+btn('plug','Pull the plug'):main('knock','Knock on the box')}</div>`);fresh=false;tick(0)};
+  const save=()=>{const n=chats.length-saved;saved=chats.length;return n};
+  const act=f=>{const s=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+    if(f==='ask'){chats.push(JOBS[next++%JOBS.length]);fresh=true;draw();say(`Done, apparently. ${s(chats.length-saved,'job')} not saved yet.`)}
+    else if(f==='min'){sec=0;const n=save();draw();say(n?`Copied ${s(n,'new job')} to storage outside the box.`:'Nothing new, so nothing to copy.')}
+    else if(f==='nap'){sec=0;const n=save();awake=false;draw();say(`Nobody around, so it shuts down.${n?` It saved ${s(n,'last job')} on the way.`:''} The box is off.`)}
+    else if(f==='plug'){const lost=chats.splice(saved);sec=0;awake=false;draw();say(lost.length?`No goodbye. Lost: ${lost.map(x=>x[0].toLowerCase()).join(', ')}.`:'Rude, but everything was already saved.')}
+    else{awake=true;draw();say(chats.length?`New box, same memories. Loaded ${s(chats.length,'job')} before opening its eyes.`:'Awake. Clean slate.')}};
+  const{paint,say}=stage(el,act);
+  const tick=d=>{sec+=d;const i=el.querySelector('.clock i');if(i)i.style.width=sec/60*100+'%'};
+  // With motion on, a pretend minute takes 20 seconds and saves by itself. With motion off, the button does it.
+  const t=setInterval(()=>{if(!el.isConnected)return clearInterval(t);if(motion&&awake&&saved<chats.length&&!document.hidden){tick(1.5);if(sec>=60)act('min')}},500);
+  draw();say('One job is saved. One is only in its head.')}});
+
+// B6. Rip back only as far as the lifeline. State: knitted rows, where the lifeline is, how close the cat is.
+idea({k:'knit',p:'az-opencode-serverless',kind:'sideways',t:'knitting.jpg',col:'#0b6262',w:450,
+does:'Knit twenty rows of scarf. Thread a lifeline now and then, because the cat is coming and it likes yarn.',
+why:'Knitters run a spare thread through a finished row, so a disaster only unravels the work down to that thread. The project does this with conversations: it saves a copy about once a minute, and after a sudden stop you are back at the last one, not at zero.',
+css:`.knit{background:#d3efe6;
+ svg{border-radius:8px;background:#fff7ec}
+ .rw{margin-top:12px}.rw+.rw{gap:14px;padding-left:4px}.yarn{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #0b6262;background:repeating-linear-gradient(40deg,#0002 0 3px,#0000 3px 7px),var(--c);cursor:pointer}.yarn[aria-pressed=true]{box-shadow:0 0 0 5px #0b6262}
+ .mo & .cat{animation:knit-cat .5s cubic-bezier(.2,1.5,.5,1)}.mo & .last{animation:knit-row .3s}.mo & .tail{animation:knit-tail 1.2s infinite;transform-origin:0 100%;transform-box:fill-box}
+}@keyframes knit-cat{from{transform:translateX(130px)}}@keyframes knit-row{from{opacity:0}}@keyframes knit-tail{50%{transform:rotate(-12deg)}}`,
+go(el){
+  const GOAL=20,YARN={red:'#c8321f',teal:'#0e8a86',mustard:'#d99a10',plum:'#6d2f7a'},PAT=[c=>1,c=>c%2,c=>c%4<2,c=>(c+2)%4<2,c=>c%2,c=>1,c=>c%6!==2,c=>c%6>0&&c%6<4,c=>c%6!==2];
+  let rows=['teal','teal','red'],line=0,yarn='red',cat=6,mess=0,visits=0;
+  const V=(x,y)=>`M${x} ${y}l7 5 7-5v5.5l-7 5-7-5z`;
+  const row=(c,r)=>{const y=212-r*10;let a='',b='';for(let i=0;i<18;i++)PAT[r%9](i)?a+=V(24+i*14,y):b+=V(24+i*14,y);return`<g class="${r===rows.length-1?'last':''}"><path d="${a}" fill="${YARN[c]}"/><path d="${b}" fill="#f3e3c3"/><path d="${a+b}" fill="none" stroke="#0002"/></g>`};
+  const body=(x,scarf)=>`<g transform="translate(${x} 224)"><g class="cat"><path class="tail" d="M28-8q34-6 22-40" fill="none" stroke="#4a4a55" stroke-width="11" stroke-linecap="round"/><path d="M-30 0q-4-56 30-58t32 58z" fill="#5a5a66"/><path d="M-26-96l4 26h44l4-26-16 14h-20z" fill="#5a5a66"/><circle cy="-66" r="27" fill="#5a5a66"/><circle cx="-10" cy="-69" r="5" fill="#ffe08a"/><circle cx="10" cy="-69" r="5" fill="#ffe08a"/><path d="M-10-73v8M10-73v8" stroke="#111" stroke-width="2.5"/><path d="M-4-59h8l-4 5z" fill="#ffb3d1"/>${scarf?`<path d="M-28-46q28 18 56 0v12q-28 18-56 0z" fill="${YARN[rows[19]]}"/><path d="M12-34h16v32H12z" fill="${YARN[rows[10]]}"/>`:''}</g></g>`;
+  const draw=()=>{const n=rows.length,done=n>=GOAL,y=212-n*10+10;paint(`<svg viewBox="0 0 414 232" role="img" aria-label="A scarf with ${n} of ${GOAL} rows, lifeline at row ${line}">
+    <path d="M0 224h414v8H0z" fill="#b98a5a"/>${rows.map(row).join('')}
+    ${line&&!done?`<path d="M8 ${213-line*10+7}q8-7 16 0h252q10 6 18-2" fill="none" stroke="#fff" stroke-width="6"/><path d="M8 ${213-line*10+7}q8-7 16 0h252q10 6 18-2" fill="none" stroke="#1446c8" stroke-width="3"/>`:''}
+    ${done?'':`<path d="M10 ${y-1}L296 ${y-5}" stroke="#8a4b1f" stroke-width="6" stroke-linecap="round"/><circle cx="298" cy="${y-5}" r="7" fill="#ffc82c"/>`}
+    ${mess?`<path d="M276 ${y}q40-30 34 20t34 30-20 40-50 8 60 34" fill="none" stroke="${YARN[yarn]}" stroke-width="4"/>${body(352)}`:done?body(352,1):cat<3?'<g fill="#5a5a66"><path d="M414 190q-34-8-26-44" fill="none" stroke="#5a5a66" stroke-width="11" stroke-linecap="round"/></g>':`<circle cx="354" cy="200" r="25" fill="${YARN[yarn]}"/><path d="M332 192q22-20 44 2M331 204q24-18 46 6M342 220q8-26 32-34" fill="none" stroke="#0003" stroke-width="3"/>`}</svg>
+    <div class="rw">${done?btn('new','Cast off, start another'):main('knit','Knit a row')+btn('line','Thread a lifeline')+btn('cat','Let the cat in')}</div>
+    <div class="rw">${Object.keys(YARN).map(c=>`<button class="yarn" data-f="y-${c}" style="--c:${YARN[c]}" aria-label="${c} yarn" aria-pressed="${c===yarn}"></button>`).join('')}</div>`)};
+  const pounce=()=>{const lost=rows.length-line;rows.length=line;mess=1;visits++;cat=5+(Math.random()*4|0);draw();say(lost?`The cat pulled a thread. ${lost} row${lost===1?'':'s'} gone, back to ${line?'the lifeline at row '+line:'the very beginning'}.`:line?'The cat pulled, the lifeline held. It looks offended.':'The cat found nothing to ruin yet. It will wait.')};
+  const act=f=>{if(f.startsWith('y-')){yarn=f.slice(2);return draw()}
+    if(f==='new'){rows=[];line=mess=visits=0;cat=6;draw();return say('Fresh needles. The cat pretends not to look.')}
+    if(f==='cat')return pounce();mess=0;
+    if(f==='knit'){rows.push(yarn);if(rows.length>=GOAL){draw();return say(`Finished! ${visits?`The cat came ${visits} time${visits===1?'':'s'} and `:'The cat never came and still '}gets the scarf.`)}}
+    else{if(line===rows.length)return say(line?'There is already a thread in this row.':'Knit something first. You cannot save nothing.');line=rows.length}
+    if(--cat<=0)return pounce();draw();say((f==='line'?`Lifeline through row ${line}. Everything below it is safe.`:`Row ${rows.length} of ${GOAL}. ${rows.length-line} above the ${line?'lifeline':'cast-on edge'}.`)+(cat<3?' A tail just went past the door.':''))};
+  const{paint,say}=stage(el,act);draw();say('Knit a row. Threading a lifeline takes as long as a row does.')}});
+
+/* ==== gcp-journey ==== */
+// B7. The AI proposes a tag and a rank, the visitor decides. State: one decision per card, and the map worked out from them.
+idea({k:'second',p:'gcp-journey',kind:'shows',t:'second_opinion.md',col:'#1a56b0',w:550,
+does:'Read what happened in each pretend lab, see how the AI ranked it, then agree, change it or leave the tag off.',
+why:'The four tag groups, the three evidence ranks and the rule are the atlas’s own: the AI recommends, the human has the final say. As in its map, a tag gets its colour from the strongest rank and grows when more labs use it.',
+css:`.second{background:#eaf1fb;
+ .map{display:grid;grid-template-columns:1fr 1.18fr 1fr 1fr;gap:6px;min-height:116px}.map div{background:#fff;border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.map h4{margin:0;font:700 14px/1.2 var(--a);color:#4a5568}
+ .t{background:var(--k);color:#111;border-radius:12px;padding:3px 7px;font:700 14px/1.15 var(--a)}.t.big{font-size:15px;padding:9px 6px;box-shadow:0 0 0 2px #111 inset}
+ .card{background:repeating-linear-gradient(#fff 0 23px,#cfe0f7 23px 24px);border:1px solid #9db8de;border-left:6px solid #e5484d;padding:9px 12px;margin:10px 0;min-height:132px;line-height:24px}.card b{font:800 17px/24px var(--a)}.card p{margin:0}.card mark{background:var(--k);color:#111;padding:0 6px;border-radius:4px}
+ .say{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.say .b{flex-direction:column;justify-content:center;padding:5px 3px;min-height:58px;font-size:15px;line-height:1.2;text-align:center}.say span{font:500 14px/1.15 var(--a)}
+ .mo & .hop{animation:second-hop .4s cubic-bezier(.2,1.6,.5,1)}
+ @media(max-width:480px){.map{grid-template-columns:1fr 1fr}.say{grid-template-columns:1fr 1fr}}
+}@keyframes second-hop{from{scale:0}}`,
+go(el){
+  const G=['topic','skill','service','context'],R=['','Exposure','Applied','Integrated'],COL=['#cbd5e1','#93c5fd','#fbbf24','#34d399'];
+  const LABS=[['Host a website for one duck',['cloud-storage',2,2,'Put the duck’s photo in storage and checked that it loads.'],['deployment',1,3,'Copied the command from the guide. It worked. Moved on.'],['iam',0,1,'It was in the course description. The duck has all the permissions.'],['production-security',3,1,'The duck has no visitors and no secrets.']],
+    ['Teach a cluster to count geese',['gke',2,2,'Started it, looked around, restarted one part on purpose.'],['troubleshooting',1,2,'It counted a swan. Worked out why, and fixed it.'],['observability',0,2,'Set up a goose graph and read it every morning.'],['cluster-management',3,1,'Pressed the resize button when the guide said so.']],
+    ['Alarm for when the soup is ready',['cloud-monitoring',2,2,'Made an alert and tested it with real soup.'],['troubleshooting',1,3,'It rang for toast too. Compared the readings, changed the rule.'],['observability',0,3,'Read one paragraph about it while stirring.'],['incident-response',3,1,'The soup boiled over. Traced it from logs to hob, changed the plan.']]];
+  // [tag, group number, the AI's rank, what happened]
+  const CARDS=LABS.flatMap(([lab,...c])=>c.map(x=>({lab,tag:x[0],g:x[1],ai:x[2],note:x[3]})));
+  let mine=[],hop='';
+  const map=()=>{const m={};mine.forEach((r,i)=>{if(!r)return;const c=CARDS[i];(m[c.tag]??={g:c.g,n:0,r:0}).n++;m[c.tag].r=Math.max(m[c.tag].r,r)});return m};
+  const draw=()=>{const c=CARDS[mine.length],m=map();paint(`<div class="map">${G.map((g,i)=>`<div><h4>${g}</h4>${Object.keys(m).filter(t=>m[t].g===i).map(t=>`<span class="t ${m[t].n>1?'big':''} ${t===hop?'hop':''}" style="--k:${COL[m[t].r]}" title="${R[m[t].r]}, in ${m[t].n} lab${m[t].n>1?'s':''}">${t}</span>`).join('')}</div>`).join('')}</div>
+    <div class="card">${c?`<p><b>${c.lab}</b></p><p>${c.note}</p><p>AI says: <mark style="--k:${COL[c.ai]}">${c.tag}, ${c.ai} ${R[c.ai]}</mark></p>`:`<p><b>record_status: reviewed</b></p><p>Three labs, ${CARDS.length} suggestions, ${mine.filter((r,i)=>r!==CARDS[i].ai).length} overruled. The map only shows what you signed off.</p>`}</div>
+    ${c?`<div class="say">${[1,2,3].map(r=>btn('r'+r,`${r} ${R[r]}<span>${['','followed along','used or checked it','fixed or adapted it'][r]}</span>`)).join('')}${btn('r0','Leave it off<span>not worth a tag</span>')}</div>`:`<div class="rw">${btn('again','Start again')}</div>`}`);hop=''};
+  const act=f=>{if(f==='again'){mine=[];draw();return say('Blank map. The AI has already forgotten that you disagreed.')}
+    const r=+f[1],c=CARDS[mine.length];mine.push(r);hop=r?c.tag:'';draw();say((r===c.ai?`Agreed on ${c.tag}.`:r?`AI said ${c.ai}, you said ${r}. Yours goes in the file.`:`${c.tag} is off the record. The AI took it well.`)+(mine.length<CARDS.length?` Card ${mine.length+1} of ${CARDS.length}.`:''))};
+  const{paint,say}=stage(el,act);draw();say('A rank says how much this lab shows, not how good you are.')}});
+
+// B8. Join the stars, hear a suggestion, decide the name. State: loose lines, finished shapes, the friend's current guess.
+idea({k:'stars',p:'gcp-journey',kind:'sideways',t:'stargazing.exe',col:'#3a2470',w:510,
+does:'Tap one star, then another, to join them. Your friend will say what it is. Agree, ask again or name it yourself.',
+why:'Each lab is a dot. Tags draw the lines between them, and an eager helper says what the picture might be. Only the name you approve is written on the map, which is how the atlas treats every suggestion its AI makes.',
+css:`.stars{background:#0d1033;color:#e9e6ff;
+ .sky{position:relative}.sky svg{border-radius:8px;background:linear-gradient(#0b0d2b,#2c2466 85%,#51357e)}
+ .s{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 var(--d),#0000 calc(var(--d) + 1px));cursor:pointer}.s:hover{background-color:#ffffff2e}.s.on{box-shadow:inset 0 0 0 3px #ffc82c}
+ .nm{position:absolute;translate:-50% -50%;background:#ffe08a;color:#2a1b4e;font:italic 900 14px/1.2 Besley,Georgia,serif;padding:2px 7px;border-radius:4px;pointer-events:none;max-width:46%;text-align:center;overflow-wrap:anywhere}
+ .rw{margin-top:10px}form{display:flex;gap:8px;margin-top:10px}form input{flex:1;min-height:44px;border:2px solid #8d7bd0;border-radius:6px;padding:0 10px;background:#fff}
+ .mo & .tw{animation:stars-tw 3s infinite}@media(max-width:480px){.rw .b{padding:0 10px;font-size:15px}}
+}@keyframes stars-tw{50%{opacity:.3}}`,
+go(el){
+  const S=[[38,46],[104,28],[172,58],[243,30],[318,52],[402,34],[72,112],[142,128],[216,108],[290,126],[362,104],[426,128],[42,186],[118,204],[196,182],[268,206],[344,180],[414,204]];
+  const LOOP=['a kettle with doubts','the Great Sandwich','a cat pretending to be a loaf','the Unpaid Parking Ticket','a very square moon'],OPEN=['the queue for the bus','a snake with an appointment','the Lost Shoelace','somebody’s to-do list','a goose, from far away'];
+  let lines=[],done=[],last=null,guess=0;
+  const same=(a,b)=>a[0]===b[0]&&a[1]===b[1],pts=l=>[...new Set(l.flat())];
+  // A closed loop has at least as many lines as stars. Loops look like things, open chains look like animals.
+  const hunch=()=>{const l=lines.length>=pts(lines).length?LOOP:OPEN;return l[(guess+lines.length)%l.length]};
+  const draw=()=>{const L=(l,c)=>l.map(([a,b])=>`<path d="M${S[a]}L${S[b]}" stroke="${c}" stroke-width="3"/>`).join('');paint(`<div class="sky"><svg viewBox="0 0 460 236" aria-hidden="true">${N(60,i=>`<circle class="${i%4?'':'tw'}" cx="${i*97%460}" cy="${i*61%236}" r="${.7+i%3*.4}" fill="#cfc8ff" opacity=".6"/>`)}${done.map(d=>L(d.l,'#ffc82c')).join('')}${L(lines,'#9fd8ff')}<path d="M0 236v-12q60-22 120-6t130-4 210 2v20z" fill="#080a1f"/></svg>
+    ${S.map((p,i)=>`<button class="s ${i===last?'on':''}" data-f="s${i}" style="left:${p[0]/4.6}%;top:${p[1]/2.36}%;--d:${3+i*7%4}px" aria-label="Star ${i+1}" aria-pressed="${i===last}"></button>`).join('')}
+    ${done.map(d=>{const q=pts(d.l),m=k=>q.reduce((s,i)=>s+S[i][k],0)/q.length;return`<span class="nm" style="left:${Math.max(24,Math.min(76,m(0)/4.6))}%;top:${m(1)/2.36}%">${esc(d.n)}</span>`}).join('')}</div>
+    <div class="rw">${btn('ok','Fair enough')}${btn('else','What else?')}${btn('undo','Undo')}${btn('clear','New sky')}</div>`)};
+  const name=n=>{done.push({l:lines,n});lines=[];last=null;guess++;draw();say(`Written on the map: ${n}. That is what it is now.`)};
+  const need=()=>lines.length<2?(say('Join at least three stars first. Two stars is just a line.'),true):false;
+  const act=f=>{
+    if(f==='ok'){if(!need())name(hunch())}
+    else if(f==='else'){if(!need()){guess++;say(`“Fine. Then it is ${hunch()}.”`)}}
+    else if(f==='undo'){if(lines.length){last=lines.at(-1).from;lines.pop();draw();say('One line fewer. The stars did not mind.')}else if(done.length){done.pop();draw();say('Name removed. It is just stars again.')}else{last=null;draw();say('Nothing to undo up here.')}}
+    else if(f==='clear'){lines=[];done=[];last=null;draw();say('Clear sky, no opinions.')}
+    else if(f[0]==='s'){const i=+f.slice(1);if(last===i){last=null;draw();return say('Pen lifted.')}
+      if(last===null){last=i;draw();return say('And from here to?')}
+      const l=[Math.min(last,i),Math.max(last,i)],old=lines.findIndex(x=>same(x,l));l.from=last;if(old>=0)lines.splice(old,1);else lines.push(l);last=i;draw();
+      say(lines.length<2?'Keep going. Your friend is squinting.':`“That is ${hunch()}. Definitely.”`)}};
+  const{paint,say}=stage(el,act,`<form><input maxlength="26" autocomplete="off" placeholder="No, it is..." aria-label="Your own name for it">${btn('mine','Name it','type="submit"')}</form>`);
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input'),n=i.value.trim();if(!n)return say('Your friend is waiting for your better idea.');if(!need()){name(n);i.value=''}};
+  draw();say('Pick a star to start from.')}});
+
+/* ==== README.md ==== */
+// B9. The message board's own rules from scripts/build_inbox.py. State: a list of issues; the board is redrawn from all of them.
+idea({k:'mail',p:'README.md',kind:'shows',t:'traveler_mail.svg',col:'#0b0b0c',w:560,
+does:'Post a message with your city, then play staff: tap a row to reply, close or label it, and see the board redraw.',
+why:'The board on the profile is a picture. A script reads every message issue and draws it again, newest six on top. Status, airport code and baggage belt all follow its real rules, and invented cities get their first three letters.',
+css:`.mail{background:#161618;color:#f2f2f3;
+ .hd{background:#ffc82c;color:#0b0b0c;font:italic 900 23px/1.4 Besley,Georgia,serif;padding:0 12px;border-radius:6px;margin-bottom:6px}
+ .r{display:grid;grid-template-columns:52px 1fr 88px;gap:8px;align-items:center;width:100%;height:40px;margin-bottom:3px;padding:0 8px;border:0;border-radius:4px;background:linear-gradient(#2e2e34 50%,#222226 50%);color:#f2f2f3;font:600 14px/1.2 var(--m);text-align:left;cursor:pointer}.r:hover{background:#3a3a42}.r[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffc82c}
+ .r b{color:#ffc82c;font-size:16px}.r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r i{font-style:normal;color:var(--k)}
+ .rows{min-height:215px}.b{padding:0 11px;font-size:15px}
+ form{display:grid;grid-template-columns:1fr 1.7fr auto;gap:6px;margin-top:10px}form input{width:100%;min-height:44px;border:2px solid #ffc82c;border-radius:6px;background:#fff;padding:0 9px;font-size:16px}
+ .mo & .r.go{animation:mail-flap .45s calc(var(--n)*50ms) backwards}
+ @media(max-width:480px){.b{padding:0 9px;font-size:14px}.r{grid-template-columns:36px 1fr 82px;padding:0 6px}form{grid-template-columns:1fr auto}form input+input{grid-row:2;grid-column:1/3}}
+}@keyframes mail-flap{from{transform:rotateX(90deg)}}`,
+go(el){
+  const CODES=Object.fromEntries('osaka KIX,sao paulo GRU,helsinki HEL,madrid MAD,london LHR,paris CDG,berlin BER,new york JFK,san francisco SFO,los angeles LAX,tokyo HND,singapore SIN,sydney SYD,toronto YYZ,mumbai BOM,delhi DEL,hanoi HAN,ho chi minh city SGN,saigon SGN,bangkok BKK,seoul ICN,dubai DXB,amsterdam AMS,dublin DUB,lisbon LIS,rome FCO,istanbul IST,cairo CAI,lagos LOS,nairobi NBO,mexico city MEX,buenos aires EZE,chicago ORD,seattle SEA,boston BOS,stockholm ARN,copenhagen CPH,oslo OSL,zurich ZRH,vienna VIE,warsaw WAW,prague PRG,jakarta CGK,manila MNL,taipei TPE,hong kong HKG,shanghai PVG,beijing PEK,melbourne MEL,vancouver YVR,montreal YUL,munich MUC,barcelona BCN,milan MXP,brussels BRU,athens ATH'.split(',').map(x=>[x.slice(0,-4),x.slice(-3)]));
+  const COL={LANDED:'#2fd27a',CLEARED:'#38bdf8',DELAYED:'#ff8080','AT BELT':'#b4bdc8'};
+  const code=city=>{const k=city.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim(),l=k.replace(/[^a-z]/g,'').toUpperCase();return CODES[k]||(l?l.slice(0,3).padEnd(3,'X'):'---')};
+  const status=m=>m.closed?`AT BELT ${m.no%4+1}`:m.delayed?'DELAYED':m.reply?'CLEARED':'LANDED';
+  let msgs=[{no:4,city:'Osaka',msg:'Is the cat staff?',reply:1},{no:5,city:'Atlantis',msg:'Damp flight, good soup',closed:1},{no:6,city:'',msg:'I am a suitcase. Help'},{no:7,city:'Paris',msg:'Waved at a cloud. It left',delayed:1}],sel=6,go=true;
+  const board=()=>msgs.filter(m=>!m.hidden).slice(-6).reverse();
+  const draw=()=>{const m=msgs.find(x=>x.no===sel),hid=msgs.filter(x=>x.hidden).length;paint(`<div class="hd">traveler mail</div><div class="rows">${board().map((x,i)=>{const s=status(x),t=x.msg.length>28?x.msg.slice(0,27).trimEnd()+'…':x.msg;return`<button class="r ${go?'go':''}" style="--n:${i};--k:${COL[s.replace(/ \d/,'')]}" data-f="m${x.no}" aria-pressed="${x.no===sel}" aria-label="From ${code(x.city)}: ${esc(t)}. ${s}"><b>${code(x.city)}</b><span>${esc(t)}</span><i>${s}</i></button>`}).join('')||'<p>NO ARRIVALS YET. Be the first.</p>'}</div>
+    <div class="rw">${m?btn('reply','Staff reply')+btn('close',m.closed?'Reopen':'Close it')+btn('delayed','Delayed',`aria-pressed="${!!m.delayed}"`)+btn('hide','Hide'):''}${hid?btn('show',`Unhide ${hid}`):''}</div>`);go=false};
+  const act=f=>{const m=msgs.find(x=>x.no===sel);if(f==='post')return;if(f[0]==='m'){sel=+f.slice(1);draw();return say(`Message no. ${sel}. You are staff now. Try to look tired.`)}
+    go=true;if(f==='show'){msgs.forEach(x=>x.hidden=0);draw();return say('Everything is back where it was. The messages were never deleted.')}
+    if(f==='reply')m.reply=1;if(f==='close')m.closed=!m.closed;if(f==='delayed')m.delayed=!m.delayed;
+    if(f==='hide'){m.hidden=1;sel=board()[0]?.no;draw();return say('Labelled hidden, so the next drawing leaves it out.')}
+    draw();const s=status(m);say(f==='reply'&&s!=='CLEARED'?`Reply noted, but ${m.closed?'a closed message stays on its belt':'the delayed label wins'}.`:s.startsWith('AT')?`Closed. Collect it at belt ${m.no%4+1}, because it is message no. ${m.no}.`:`Whole board redrawn. No. ${m.no} is now ${s}.`)};
+  const{paint,say}=stage(el,act,`<form><input name="city" maxlength="30" autocomplete="off" placeholder="City" aria-label="Your city"><input name="msg" maxlength="60" autocomplete="off" placeholder="Message" aria-label="Your message">${btn('post','Post','type="submit"')}</form>`);
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const[c,t]=e.target.querySelectorAll('input'),no=msgs.at(-1).no+1;msgs.push({no,city:c.value,msg:t.value.replace(/\s+/g,' ').trim()||'Stopped by to say hello.'});sel=no;go=true;const k=code(c.value);t.value='';draw();say(`You landed from ${k==='---'?'nowhere in particular':k}. Nothing was really sent, this is a rehearsal.`)};
+  draw();say('Nobody types on the board. They post, and it gets redrawn.')}});
+
+// B10. Look, do not touch; to change it, post a note. State: notes in the box, and the notes the display was last built from.
+idea({k:'shop',p:'README.md',kind:'sideways',t:'shop_window.bmp',col:'#7a2a12',w:456,
+does:'Post notes through the letterbox, then drop the blind. The window is set up again from every note in the box.',
+why:'A GitHub profile is a shop window: pictures behind glass, and visitors cannot run or press anything inside them. On the message board you leave a note, a robot reads all the notes, and the whole picture is made again while nobody is looking.',
+css:`.shop{background:#e98a5f;
+ svg{border-radius:6px;background:#9c4a2c}.ns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:12px 0}@media(max-width:480px){.ns{grid-template-columns:1fr 1fr}}.ns button{min-height:44px;border:0;background:#fff8e6;color:#3a1408;font:600 14px/1.2 var(--m);padding:6px 9px;text-align:left;cursor:pointer;box-shadow:2px 3px 0 #7a2a1277}.ns button:nth-child(odd){rotate:-.8deg}.ns button[aria-pressed=true]{background:#7a2a12;color:#fff8e6}.ns button:hover{outline:2px solid #7a2a12}
+ .st{background:#fff8e6;padding:5px 12px;border-radius:6px}
+ .blind{transform:translateY(-150px)}.mo & .blind.go{animation:shop-up 1.3s ease-in-out}.mo & .choo{animation:shop-choo 6s infinite alternate ease-in-out}
+}@keyframes shop-up{0%,35%{transform:none}}@keyframes shop-choo{to{transform:translateX(150px)}}`,
+go(el){
+  const NOTES={moon:'Needs a moon',scarf:'The dummy looks cold',ducks:'More ducks, please',lamp:'I cannot see a thing',train:'My son wants a train',pigeon:'Where is my pigeon?'};
+  let box=new Set(['pigeon']),shown=new Set(['pigeon']),go=false,knocks=0;
+  const duck=(x,s)=>`<g transform="translate(${x} 176)"><ellipse rx="17" ry="11" cy="-10" fill="#ffc82c"/><circle cx="11" cy="-25" r="9" fill="#ffc82c"/><path d="M19-27l10 3-10 4z" fill="#e5301b"/><circle cx="13" cy="-27" r="2"/>${s?'<path d="M3-18h15v5H3z" fill="#c8321f"/>':''}</g>`;
+  const bird=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-20 0q-8-26 12-30 2-12 12-12t10 14 0 28z" fill="#8a93a8"/><path d="M14-34l9 4-9 3z" fill="#ffb52e"/><circle cx="7" cy="-34" r="2.5" fill="#c8321f"/><path d="M-20 0l-16-4 14-10z" fill="#5a6378"/></g>`;
+  const draw=()=>{const h=k=>shown.has(k),lit=h('lamp');paint(`<svg viewBox="0 6 440 200" role="img" aria-label="A shop window with a tailor's dummy${[...shown].map(k=>', '+({scarf:'a scarf on it',moon:'a paper moon',ducks:'three ducks',lamp:'a lamp',train:'a toy train',pigeon:'a pigeon'}[k])).join('')}">
+    <defs><clipPath id="sh-c"><rect x="24" y="44" width="330" height="146"/></clipPath></defs>${N(28,i=>`<rect x="${i%7*66-(i/7&1)*30}" y="${(i/7|0)*60}" width="60" height="24" fill="#b05a38"/>`)}
+    <g clip-path="url(#sh-c)"><rect x="24" y="44" width="330" height="146" fill="${lit?'#ffe9b0':'#3b3557'}"/><rect x="24" y="172" width="330" height="18" fill="#6b2f1a"/>
+      ${h('moon')?`<path d="M58 40v24M88 40v14" stroke="#aaa"/><path d="M84 58a28 28 0 1 0 14 50 34 34 0 0 1-14-50z" fill="#fff3b8" stroke="#c9a227" stroke-width="2"/>`:''}
+      ${h('train')?`<path d="M24 172h330" stroke="#222" stroke-width="3"/><g class="choo"><path d="M40 146h48v20H40zM66 128h22v20H66zM46 134h9v12h-9z" fill="#c8321f"/><path d="M94 148h38v18H94z" fill="#1f5fbf"/><g fill="#111"><circle cx="50" cy="167" r="6"/><circle cx="78" cy="167" r="6"/><circle cx="103" cy="167" r="6"/><circle cx="123" cy="167" r="6"/></g>${h('pigeon')?bird(115,149):''}</g>`:h('pigeon')?bird(142,172):''}
+      <path d="M200 134v40M182 174h36" stroke="#2a1b12" stroke-width="6"/><path d="M176 86q24-12 48 0l-6 28 8 26h-52l8-26z" fill="#d8b48c" stroke="#7a5230" stroke-width="2"/><path d="M194 66h12v18h-12z" fill="#d8b48c"/><circle cx="200" cy="63" r="7" fill="#7a5230"/>
+      ${h('scarf')?'<path d="M184 76q16 12 32 0v11q-16 12-32 0z" fill="#0e8a86"/><path d="M206 84h12v42h-12z" fill="#0e8a86"/><path d="M206 98h12M206 110h12" stroke="#fff" stroke-width="4"/>':''}
+      ${h('ducks')?duck(248,h('scarf'))+duck(280,h('scarf'))+duck(312,h('scarf')):''}
+      ${lit?'<path d="M300 44v24" stroke="#333" stroke-width="3"/><path d="M276 88l12-22h24l12 22z" fill="#c8321f"/><circle cx="300" cy="90" r="7" fill="#fff"/>':''}
+      <path d="M50 190L130 44M70 190L150 44" stroke="#fff" stroke-width="7" opacity=".16"/><g class="blind ${go?'go':''}"><rect x="24" y="44" width="330" height="146" fill="#f3e3c3"/><path d="${N(9,i=>`M24 ${58+i*15}h330`)}" stroke="#d2b98c" stroke-width="3"/></g></g>
+    <rect x="24" y="44" width="330" height="146" fill="none" stroke="#3a1408" stroke-width="8"/>${N(11,i=>`<path d="M${10+i*33} 14h33v26q-16 18-33 0z" fill="${i%2?'#fff8e6':'#14713a'}"/>`)}
+    <rect x="374" y="96" width="56" height="102" rx="4" fill="#14713a" stroke="#3a1408" stroke-width="4"/><rect x="384" y="138" width="36" height="9" rx="2" fill="#111"/>${N(Math.min(4,box.size),i=>`<rect x="${386+i*3}" y="${128-i*3}" width="26" height="13" fill="#fff8e6" stroke="#7a2a12"/>`)}</svg>
+    <div class="ns">${Object.keys(NOTES).map(k=>`<button data-f="n-${k}" aria-pressed="${box.has(k)}">${NOTES[k]}</button>`).join('')}</div><div class="rw">${main('blind','Drop the blind')}${btn('knock','Knock on the glass')}</div>`);go=false};
+  const act=f=>{if(f==='knock')return say(['It is a window. Nothing in there can hear you.','The dummy has no comment.','Fingerprints. Lovely. There is a letterbox, you know.'][knocks++%3]);
+    if(f==='blind'){const same=[...box].sort().join()===[...shown].sort().join();shown=new Set(box);go=true;draw();return say(same?'Taken apart, put back exactly the same. Same notes, same window.':box.size?`Read all ${box.size} note${box.size===1?'':'s'} and built the window again from nothing.`:'No notes, so just the dummy. It enjoys the quiet.')}
+    const k=f.slice(2),had=box.has(k);had?box.delete(k):box.add(k);draw();say(had?'Note taken back. The window has not noticed yet.':'Posted. The window has not noticed yet.')};
+  const{paint,say}=stage(el,act);draw();say('There is one note in the box. It is about a pigeon.')}});
+
+/* ---- the page around them ---- */
+const css=document.createElement('style');css.textContent=IDEAS.map(o=>o.css).join('\n');document.head.append(css);
+IDEAS.forEach((o,i)=>o.id='B'+(i+1));
+$('h').innerHTML=cut('Pick::flap your::sel favourite::sign windows::win9');$('h').setAttribute('aria-label','Pick your favourite windows');
+const caption=o=>`<div class="cap"><h3><b>${o.id}</b>${o.t}<span class="kind ${o.kind==='shows'?'':'s'}">${o.kind==='shows'?'Shows it':'Sideways'}</span></h3><p>${o.does}</p>
+  ${o.kind==='shows'?`<p class="why">What it shows: ${o.why}</p>`:''}<div class="rw"><button class="b" data-pick="${o.k}" aria-label="Pick ${o.id} ${o.t}"></button>${o.kind==='shows'?'':`<button class="b" data-why="${o.k}" aria-expanded="false" aria-controls="why-${o.k}">What does this have to do with it?</button>`}</div>
+  ${o.kind==='shows'?'':`<p class="why" id="why-${o.k}" style="margin-top:12px" hidden>${o.why}</p>`}</div>`;
+$('all').innerHTML=[...new Set(IDEAS.map(o=>o.p))].map((p,s)=>{const x=[...PROJECTS,README].find(q=>q.n===p);return`<section class="pr"><h2 aria-label="${p}">${cut(p.replace(/-(?=.)/g,'- '),s+4)}</h2><p>${x.d}</p><div class="rw">${x.live?`<a class="b" href="${x.live}" aria-label="Try ${p} live">Try it live</a>`:''}<a class="b" href="${x.u}" aria-label="Open the ${p} repo">Open the repo</a></div>
+  <div class="duo">${IDEAS.filter(o=>o.p===p).map((o,i)=>`<article style="--w:${o.w}px">${win(o.t,o.col,`--r:${(i?1:-1)*(s%2?.7:1)}deg`,'',o.k)}${caption(o)}</article>`).join('')}</div></section>`}).join('');
+IDEAS.forEach(o=>o.go(document.querySelector(`.win.${o.k} .in`)));
+
+const setMotion=on=>{motion=on;document.documentElement.classList.toggle('mo',on);$('mo').setAttribute('aria-checked',on)};
+$('mo').onclick=()=>setMotion(!motion);setMotion(motion);
+let picks=[];try{const p=JSON.parse(localStorage['hry.project-picks-b']||'[]');if(Array.isArray(p))picks=p.filter(k=>IDEAS.some(o=>o.k===k))}catch{}
+const list=()=>IDEAS.filter(o=>picks.includes(o.k)).map(o=>`${o.id} ${o.t}`).join(', ');
+const showPicks=()=>{document.querySelectorAll('[data-pick]').forEach(b=>{const on=picks.includes(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?'Picked':'Pick'});$('n').textContent=`${picks.length} of ${IDEAS.length} picked`;$('fall').hidden=true};
+$('copy').onclick=async()=>{const t=list();if(!t)return $('n').textContent='Nothing picked yet';
+  try{await navigator.clipboard.writeText(t);$('n').textContent='Copied'}catch{$('n').textContent='Copy this by hand:';$('fall').value=t;$('fall').hidden=false;$('fall').focus();$('fall').select()}};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),y=e.target.closest('[data-why]'),r=e.target.closest('.bar button');
+  if(p){const k=p.dataset.pick;picks=picks.includes(k)?picks.filter(x=>x!==k):[...picks,k];try{localStorage['hry.project-picks-b']=JSON.stringify(picks)}catch{}showPicks()}
+  if(y){const t=$('why-'+y.dataset.why);t.hidden=!t.hidden;y.setAttribute('aria-expanded',!t.hidden)}
+  if(r){const u=r.closest('.win').classList.toggle('up');r.textContent=u?'□':'_';r.setAttribute('aria-expanded',!u)}});
+showPicks();
+}</script></body></html>
