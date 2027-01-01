@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Harry, off duty</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#FFC82C;color:#0B0B0C;font:600 17px/1.5 Archivo,'Segoe UI',sans-serif;display:grid;grid-template-columns:minmax(280px,1fr) auto;align-items:end;overflow-x:hidden}
+#side{align-self:center;padding:32px 24px 32px clamp(24px,6vw,96px);max-width:560px}
+h1{font:900 clamp(48px,6.4vw,104px)/.92 Archivo,sans-serif;font-stretch:125%;margin:0 0 18px;letter-spacing:-.02em}p{margin:0 0 22px;max-width:34ch}
+#list{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:2px solid #0B0B0C;border-radius:6px;background:#0000;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#0B0B0C;color:#FFC82C}#tidy{margin-top:14px;background:#fff}
+#stage{position:relative;height:min(98vh,calc(58vw*1.3247));aspect-ratio:1232/1632;margin-right:clamp(0px,4vw,70px)}
+#fig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 5px 0 #0003)}
+.s{position:absolute;translate:-50% -50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}.s.free{filter:drop-shadow(4px 5px 0 #0003)}.s:active{cursor:grabbing}.s[hidden]{display:none}
+:focus-visible{outline:3px solid #1446c8;outline-offset:3px}
+@media(max-width:860px){body{display:flex;flex-direction:column}#side{align-self:stretch}#side{padding:28px 20px 8px}#stage{margin:auto auto 0;height:auto;width:min(96vw,74vh)}}
+</style></head><body>
+<main id="side"><h1>Harry, off duty</h1><p>Drag the stickers around, or switch them on and off.</p><div id="list"></div><button id="tidy">Put everything back</button></main>
+<div id="stage"><img id="fig" src="portrait/harry-open-shirt-1.png" alt="Harry in glasses and an open navy shirt, a canvas tote on one shoulder"></div>
+<script>
+// x and y are the sticker's center, w its width, all in pixels of the 1232 x 1632 portrait. r is the tilt. clip hides the part inside the pocket.
+const S=[
+{f:'boarding-pass',n:'Boarding pass',x:826,y:822,w:62,r:-7,clip:'inset(-5% -5% 14% -5%)'},
+{f:'code-patch',n:'Code patch',x:822,y:962,w:54,r:4},
+{f:'cat',n:'Cat',x:985,y:945,w:138,r:5},
+{f:'gate-a',n:'Gate A',x:972,y:1145,w:84,r:5},
+{f:'luggage-tag',n:'Luggage tag',x:1096,y:1128,w:128,r:-6},
+{f:'terminal',n:'Terminal',x:245,y:400,w:400,r:-6,free:1},
+{f:'cursor',n:'Cursor',x:1010,y:420,w:230,r:0,free:1},
+{f:'plane',n:'Plane',x:1070,y:690,w:220,r:-8,free:1}];
+const st=document.getElementById('stage'),W=1232,H=1632;
+S.forEach(s=>{const e=s.e=new Image;e.src=`portrait/stickers/${s.f}.svg`;e.alt=s.n+' sticker';e.className='s'+(s.free?' free':'');e.tabIndex=0;e.draggable=false;e.style.width=s.w/W*100+'%';e.style.rotate=s.r+'deg';
+const put=(x,y)=>{s.cx=Math.max(0,Math.min(W,x));s.cy=Math.max(0,Math.min(H,y));e.style.left=s.cx/W*100+'%';e.style.top=s.cy/H*100+'%';e.style.clipPath=s.clip&&s.cx===s.x&&s.cy===s.y?s.clip:''};
+s.home=()=>{put(s.x,s.y);show(true)};const b=document.createElement('button');b.textContent=s.n;const show=v=>{e.hidden=!v;b.setAttribute('aria-pressed',v)};b.onclick=()=>show(e.hidden);
+e.onpointerdown=d=>{const k=W/st.clientWidth,ox=s.cx-d.clientX*k,oy=s.cy-d.clientY*k;e.setPointerCapture(d.pointerId);e.onpointermove=m=>put(ox+m.clientX*k,oy+m.clientY*k);e.onpointerup=e.onpointercancel=()=>e.onpointermove=null};
+e.onkeydown=k=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[k.key];if(d){k.preventDefault();put(s.cx+d[0],s.cy+d[1])}};
+st.append(e);document.getElementById('list').append(b);s.home()});
+document.getElementById('tidy').onclick=()=>S.forEach(s=>s.home());
+</script></body></html>

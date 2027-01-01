@@ -1,0 +1,9 @@
+{
+  "model": { "id": "2088487252071792482", "name": "Tsubaki 3.5 Flash" },
+  "loras": ["messy art style", "rough"],
+  "images": 4,
+  "size": "XL",
+  "ratio": "3:4",
+  "lowPriority": true,
+  "maxPrice": 2200
+}
